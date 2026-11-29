@@ -1,9 +1,20 @@
 {{/* Media of Decap CMS, read by Netlify and Static CMS as well: the image
-  folders and, with `media.cloud`, the media library of a cloud service */}}
+  folders and, with `media.cloud`, the media library of a cloud service.
+  Decap CMS takes one, Cloudinary or Uploadcare: the first of them when
+  `cloud` lists several services for Sveltia CMS, buckets included */}}
 media_folder: {{ site.Params.admin.media.media_folder | default "/assets/images/uploads" }}
 public_folder: {{ site.Params.admin.media.public_folder | default "/images/uploads" }}
 
+{{- $library := false }}
 {{- with site.Params.admin.media.cloud }}
+  {{- range cond (reflect.IsSlice .) . (slice .) }}
+    {{- if and (not $library) (in (slice "cloudinary" "uploadcare") .name) }}
+      {{- $library = . }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{- with $library }}
 media_library:
   name: "{{ .name }}"
   config:

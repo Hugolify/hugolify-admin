@@ -89,13 +89,15 @@ params:
       specific_filter: false # set true to add a selected filter by image
       video_max_file_size: 5000000 # 5Mo
 
-      # Cloud asset config (optional)
+      # Cloud asset config (optional), one service or a list of them
       cloud:
-        name: # cloudinary or uploadcare
+        name: # cloudinary or uploadcare, or a bucket: aws_s3, cloudflare_r2 (Sveltia CMS and Pages CMS)
         cloud_name: # for cloudinary
         api_key: # for cloudinary
         public_key: # for uploadcare
         tabs: # for uploadcare
+        # A bucket takes the keys of Sveltia CMS (access_key_id, bucket, region or account_id,
+        # public_url, prefix, default…) and `storage`, the Pages CMS connection ID
       providers: # for sveltia-cms
 
       # Conversion on upload (Sveltia CMS): HEIC photos from phones become WebP.

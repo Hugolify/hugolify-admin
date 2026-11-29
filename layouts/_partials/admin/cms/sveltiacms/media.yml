@@ -1,5 +1,12 @@
 {{/* Media of Sveltia CMS: the image folders, then the media libraries, with
-  the upload options shared by the default storage and the cloud services */}}
+  the upload options shared by the default storage and the cloud services.
+
+  Each service of `media.cloud` is offered next to the repository.
+  Cloudinary and Uploadcare take their settings under `config`, the way
+  Decap CMS reads them; the storage providers (`aws_s3`, `cloudflare_r2` and
+  the other S3-compatible ones) take theirs as they are written
+  (`access_key_id`, `bucket`, `region` or `account_id`, `public_url`,
+  `prefix`, `default`…), but `storage`, the bucket connection of Pages CMS. */}}
 {{- with site.Params.admin.media.media_folder }}
 media_folder: {{ . }}
 {{- end }}
@@ -48,6 +55,18 @@ media_libraries:
   {{- with $media.cloud }}
   {{- $cloud := cond (reflect.IsSlice .) . (slice .) }}
   {{- range $cloud }}
+  {{- if not (in (slice "cloudinary" "uploadcare") .name) }}
+    {{- $options := dict }}
+    {{- range $key, $value := . }}
+      {{- if not (in (slice "name" "storage") $key) }}
+        {{- if eq $key "public_url" }}
+          {{- $value = strings.TrimSuffix "/" $value }}
+        {{- end }}
+        {{- $options = merge $options (dict $key $value) }}
+      {{- end }}
+    {{- end }}
+  {{ .name }}: {{ $options | jsonify }}
+  {{- else }}
   {{ .name }}:
     config:
       {{- with .cloud_name }}
@@ -66,6 +85,7 @@ media_libraries:
     settings:
       autoFilename: true
     {{- end }}
+  {{- end }}
   {{- end }}
   {{- end }}
 {{- end }}
