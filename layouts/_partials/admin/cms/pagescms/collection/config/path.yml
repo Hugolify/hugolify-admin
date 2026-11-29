@@ -1,13 +1,48 @@
+{{/* Pages CMS names a new entry from `filename` (v3: a path relative to the
+  folder the editor is in). It is the `path` of the other CMS, whose `{{slug}}`
+  stands for the `slug` template of the collection, as in
+  decapcms/collection/config/slug.yml: posts have
+  `{{year}}/{{month}}/{{slug}}` and `{{year}}-{{month}}-{{day}}-{{slug}}`,
+  so they get `{year}/{month}/{year}-{month}-{day}-{primary}.md`, the file
+  Decap CMS writes. The tokens then take the names of Pages CMS.
+
+  The template is relative to the folder where the editor clicks New entry,
+  which a nested collection needs: created from a folder, a page becomes a
+  child of it. Any other collection with folders in its template (date
+  folders, `{primary}/_index.md`) starts it with `/`, which anchors it to the
+  root of the collection: a post created from the `2026` folder would
+  otherwise land in `2026/2026/11/`.
+
+  A collection whose files sit at its root (`{primary}.md`) gets
+  `subfolders: false`: Pages CMS offers its New folder button to any
+  collection reading subfolders, and has no other way to turn it off. The
+  others keep their subfolders, where their entries live (date folders,
+  `{primary}/_index.md`). */}}
 {{- $custom_path := `{{slug}}/_index` -}}
+{{- $custom_slug := `{{slug}}` -}}
 {{- if (index site.Params.admin.collections .) -}}
   {{- with (index site.Params.admin.collections .).path -}}
     {{- $custom_path = . }}
   {{- end -}}
+  {{- with (index site.Params.admin.collections .).slug -}}
+    {{- $custom_slug = . }}
+  {{- end -}}
 {{- else -}}
   {{- $custom_path = . }}
 {{- end -}}
+{{- if site.Params.admin.config.id -}}
+  {{- $custom_slug = `{{id}}` -}}
+{{- end -}}
+{{- $custom_path = replace $custom_path "{{slug}}" $custom_slug }}
 {{- $custom_path = replace $custom_path "{{" "{" }}
 {{- $custom_path = replace $custom_path "}}" "}" }}
 {{- $custom_path = replace $custom_path "slug" "primary" }}
+{{- $folders := strings.Contains $custom_path "/" }}
+{{- if and $folders (le (partial "admin/func/GetNestedDepth.html" .) 1) }}
+  {{- $custom_path = print "/" $custom_path }}
+{{- end }}
 
 filename: "{{ $custom_path }}.md",
+{{- if not $folders }}
+subfolders: false,
+{{- end }}
