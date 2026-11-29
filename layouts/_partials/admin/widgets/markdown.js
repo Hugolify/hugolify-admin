@@ -53,7 +53,8 @@
   }
 }
 
-{{/* Pages CMS */}}
+{{/* Pages CMS: the visual editor keeps the Hugo shortcodes as they are
+     written, arguments and line breaks included (`preserve`) */}}
 {{ else if eq $cms "pagescms" }}
 
 {
@@ -67,7 +68,8 @@
   default: {{ $default }},
   {{ end }}
   options: {
-    media: false
+    media: false,
+    preserve: ['hugo-shortcodes']
   },
   {{ with $pattern }}
   pattern: {

@@ -20,16 +20,18 @@
   Input  : dict
     entry        (map)     the shared definition of the entry
     multilingual (boolean) the site has locales
+    store        (Scratch) handed to collection/fields.html, for the block types
   Output : map — the entry in the keys of Pages CMS
 */}}
 {{- $entry := .entry -}}
 {{- $multilingual := .multilingual -}}
+{{- $store := .store -}}
 {{- $out := dict -}}
 
 {{- if $entry.files -}}
   {{- $items := slice -}}
   {{- range $entry.files -}}
-    {{- $items = $items | append (partial "admin/cms/pagescms/collection/entry.html" (dict "entry" . "multilingual" $multilingual)) -}}
+    {{- $items = $items | append (partial "admin/cms/pagescms/collection/entry.html" (dict "entry" . "multilingual" $multilingual "store" $store)) -}}
   {{- end -}}
   {{- $out = dict "name" $entry.name "label" $entry.label "type" "group" "items" $items -}}
   {{- with $entry.description -}}
@@ -40,7 +42,7 @@
   {{- range $key, $value := $entry -}}
     {{- if not (in (slice "i18n" "label_singular") $key) -}}
       {{- if eq $key "fields" -}}
-        {{- $value = partial "admin/cms/pagescms/collection/fields.html" (dict "fields" $value) -}}
+        {{- $value = partial "admin/cms/pagescms/collection/fields.html" (dict "fields" $value "store" $store) -}}
       {{- end -}}
       {{- $out = merge $out (dict $key $value) -}}
     {{- end -}}

@@ -6,5 +6,8 @@ settings:
 {{ partial "admin/cms/pagescms/i18n.yml" . }}
 
 {{- /* Each collection converted from the keys of Decap CMS by
-  collection/convert.yml */}}
-{{ partial "admin/func/RemarshalCollections.html" (dict "key" "content") }}
+  collection/convert.yml, its block types gathered in the store, then written
+  once as components */}}
+{{- $store := newScratch }}
+{{ partial "admin/func/RemarshalCollections.html" (dict "key" "content" "store" $store) }}
+{{ partial "admin/cms/pagescms/components.yml" $store }}

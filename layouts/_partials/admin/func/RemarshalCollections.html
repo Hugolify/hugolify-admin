@@ -15,10 +15,14 @@
     (Sveltia CMS). Decap, Netlify and Static CMS would reject an item without
     a name, so they get the order alone. A divider goes through the same
     remarshal as a collection, so it comes out with the same indentation.
+  - `store`: a Scratch handed to every convert.yml call, where a CMS gathers
+    what its collections share, for its config to write once after the list
+    (Pages CMS: the block types, as components)
 
   A CMS whose keys are not those of Decap CMS converts each collection in
   `admin/cms/{cms}/collection/convert.yml`, called before the remarshal while
-  the collection is still flow text.
+  the collection is still flow text, with a dict: `item`, the flow text, and
+  `store`.
 
   Why not remarshal the whole list at once
   ----------------------------------------
@@ -40,7 +44,7 @@
   -----
     {{ partial "admin/func/RemarshalCollections.html" . }}
     {{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true) }}
-    {{ partial "admin/func/RemarshalCollections.html" (dict "key" "content") }}
+    {{ partial "admin/func/RemarshalCollections.html" (dict "key" "content" "store" $store) }}
 
   Input  : page context, or a dict of options
   Output : string — the key followed by one block YAML item per collection
@@ -48,6 +52,7 @@
 {{- $options := cond (reflect.IsMap .) . dict -}}
 {{- $key := $options.key | default "collections" -}}
 {{- $dividers := $options.dividers | default false -}}
+{{- $store := $options.store | default false -}}
 {{- $convert := print "admin/cms/" (site.Params.admin.cms | default "decapcms") "/collection/convert.yml" -}}
 {{- $converts := templates.Exists (printf "_partials/%s" $convert) -}}
 
@@ -60,7 +65,7 @@
   {{- range $group.collections -}}
     {{- $item := partial "admin/collections/collection.yml" . -}}
     {{- if $converts -}}
-      {{- $item = partial $convert $item -}}
+      {{- $item = partial $convert (dict "item" $item "store" $store) -}}
     {{- end -}}
     {{/* A collection that writes nothing, such as a files collection with no
          file, is left out: it would come back as an empty list */}}

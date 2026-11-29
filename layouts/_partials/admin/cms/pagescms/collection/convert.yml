@@ -8,10 +8,14 @@
   parsed and rebuilt by collection/entry.html, and written back as JSON, which
   is flow YAML too.
 
-  Input  : string — raw (flow style) YAML of one collection
+  Input  : dict
+    item  (string)  raw (flow style) YAML of one collection
+    store (Scratch) where the block types go, written once as components by
+                    cms/pagescms/components.yml
   Output : string — the collection in the keys of Pages CMS, as JSON
 */}}
-{{- $item := . -}}
+{{- $item := .item -}}
+{{- $store := .store -}}
 
 {{- $names := slice
   (dict "{{slug}}/_index" `{fields.title}/_index`)
@@ -32,7 +36,7 @@
 {{- $raw := printf "content: [%s]" (partial "admin/func/CurlyApostrophes.html" $item) -}}
 {{- $entries := slice -}}
 {{- range (transform.Unmarshal $raw).content -}}
-  {{- $entry := partial "admin/cms/pagescms/collection/entry.html" (dict "entry" . "multilingual" $multilingual) -}}
+  {{- $entry := partial "admin/cms/pagescms/collection/entry.html" (dict "entry" . "multilingual" $multilingual "store" $store) -}}
   {{- $entries = $entries | append (jsonify $entry) -}}
 {{- end -}}
 

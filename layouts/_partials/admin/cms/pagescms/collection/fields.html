@@ -8,22 +8,32 @@
   each block type with widgets/object.js, as Decap CMS takes it, so its `type`
   and `required` go; those of its fields stay.
 
+  With a store, each block type is then written once for the whole config, as a
+  component (collection/component.html), and its block field only refers to it
+  by name: `{ name: hero, component: hero }`.
+
   Input  : dict
     fields   (slice)   the fields, or the block types of a block field
     variants (boolean) true for block types
+    store    (Scratch) where the block types go as components, or false
   Output : slice — the same list, rebuilt
 */}}
-{{- $drop := cond .variants (slice "type" "required") slice -}}
+{{- $variants := .variants | default false -}}
+{{- $store := .store | default false -}}
+{{- $drop := cond $variants (slice "type" "required") slice -}}
 {{- $fields := slice -}}
 {{- range .fields -}}
   {{- $field := dict -}}
   {{- range $key, $value := . -}}
     {{- if not (in $drop $key) -}}
       {{- if in (slice "fields" "blocks") $key -}}
-        {{- $value = partial "admin/cms/pagescms/collection/fields.html" (dict "fields" $value "variants" (eq $key "blocks")) -}}
+        {{- $value = partial "admin/cms/pagescms/collection/fields.html" (dict "fields" $value "variants" (eq $key "blocks") "store" $store) -}}
       {{- end -}}
       {{- $field = merge $field (dict $key $value) -}}
     {{- end -}}
+  {{- end -}}
+  {{- if and $variants $store -}}
+    {{- $field = partial "admin/cms/pagescms/collection/component.html" (dict "variant" $field "store" $store) -}}
   {{- end -}}
   {{- $fields = $fields | append $field -}}
 {{- end -}}
