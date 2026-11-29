@@ -54,7 +54,8 @@
 }
 
 {{/* Pages CMS: the visual editor keeps the Hugo shortcodes as they are
-     written, arguments and line breaks included (`preserve`) */}}
+     written, arguments and line breaks included (`preserve`), and offers those
+     of `editor_components` as snippets, under `/` (cms/pagescms/snippets.html) */}}
 {{ else if eq $cms "pagescms" }}
 
 {
@@ -70,6 +71,9 @@
   options: {
     media: false,
     preserve: ['hugo-shortcodes']
+    {{- with partial "admin/cms/pagescms/snippets.html" $editorComponents }},
+    snippets: {{ jsonify (dict "noHTMLEscape" true) . }}
+    {{- end }}
   },
   {{ with $pattern }}
   pattern: {

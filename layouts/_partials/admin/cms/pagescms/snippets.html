@@ -1,0 +1,109 @@
+{{/*
+  The snippets of a Pages CMS rich-text field: one per shortcode the field
+  offers, which the editor inserts by typing `/` and its label. Called by
+  widgets/markdown.js.
+
+  Pages CMS has no editor components: a snippet is text inserted as is, so each
+  shortcode comes with its arguments to fill, in Source mode
+  (`options.preserve` keeps the shortcode whole in the visual editor). The text
+  between the tags of a paired shortcode stays editable in the visual editor.
+
+  Same shortcodes as Decap and Sveltia CMS:
+  - those of `admin.shortcodes.enable`, as the field offers them through its
+    `editor_components`: `true` for all of them, a list (`['blank_link']`, as a
+    string or a slice) for some, `false` for none
+  - their arguments from `admin/shortcodes/fields/{shortcode}.html`, the same
+    fields as their Decap editor components
+  - their labels from `admin.shortcodes.{shortcode}.label`
+
+  Values: the default of the field, else its first option (select), else
+  `false` (boolean), else empty (`text=""`): an example left in place would be
+  published. A boolean is written unquoted, as Decap writes it, so that Hugo
+  reads a boolean. The inner text of a paired shortcode is the label of its
+  `contents` field, prose for the editor to write over.
+
+  Syntax, as cms/decapcms/shortcodes/*.js writes it (toBlock), on one line:
+  - paired, with a `contents` field, its inner text:
+    {{< alert-block state="light" >}}Contents{{< /alert-block >}}
+  - positional, its one value bare, the field name in capitals:
+    {{< twitch ID >}}
+  - self-closing, for a shortcode reading .Inner such as Hugo's qr:
+    {{< qr text="…" />}}
+  - otherwise named arguments: {{< blank_link text="…" link="…" >}}
+
+  Input  : the `editor_components` of the field
+  Output : slice of { label, source }
+*/}}
+{{- $offered := . -}}
+{{- $positional := slice "dailymotion" "twitch" -}}
+{{- $selfClosing := slice "qr" -}}
+
+{{- $enabled := site.Params.admin.shortcodes.enable | default slice -}}
+{{- if not (reflect.IsSlice $enabled) -}}
+  {{- $enabled = slice -}}
+{{- end -}}
+
+{{- $names := slice -}}
+{{- if eq $offered true -}}
+  {{- $names = $enabled -}}
+{{- else if $offered -}}
+  {{- $list := $offered -}}
+  {{- if eq (printf "%T" $offered) "string" -}}
+    {{- $list = (transform.Unmarshal (printf "list: %s" $offered)).list -}}
+  {{- end -}}
+  {{- range $list -}}
+    {{- if in $enabled . -}}
+      {{- $names = $names | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $snippets := slice -}}
+{{- range $name := $names -}}
+  {{- $fieldsFile := printf "admin/shortcodes/fields/%s.html" $name -}}
+  {{- if templates.Exists (printf "_partials/%s" $fieldsFile) -}}
+    {{- $args := slice -}}
+    {{- $inner := "" -}}
+    {{- range $key := partialCached $fieldsFile $name $name -}}
+      {{- $fieldFile := printf "admin/fields/%s.yml" $key -}}
+      {{- if templates.Exists (printf "_partials/%s" $fieldFile) -}}
+        {{- $raw := partialCached $fieldFile $key $key | htmlUnescape -}}
+        {{/* In a list, as convert.yml reads a collection: the flow text may
+             start on a line of its own */}}
+        {{- $field := index (transform.Unmarshal (printf "field: [%s]" (partial "admin/func/CurlyApostrophes.html" $raw))).field 0 -}}
+        {{- $value := "" -}}
+        {{- if isset $field "default" -}}
+          {{- $value = $field.default -}}
+        {{- else if eq $field.type "select" -}}
+          {{- with $field.options.values -}}
+            {{- $first := index . 0 -}}
+            {{- $value = cond (reflect.IsMap $first) $first.value $first -}}
+          {{- end -}}
+        {{- else if eq $field.type "boolean" -}}
+          {{- $value = false -}}
+        {{- end -}}
+        {{- if eq $key "contents" -}}
+          {{- $inner = $field.label -}}
+        {{- else if in $positional $name -}}
+          {{- $args = $args | append (upper $field.name) -}}
+        {{- else if eq (printf "%T" $value) "bool" -}}
+          {{- $args = $args | append (printf "%s=%t" $field.name $value) -}}
+        {{- else -}}
+          {{- $value = print $value -}}
+          {{- $quote := cond (strings.Contains $value `"`) "`" `"` -}}
+          {{- $args = $args | append (printf "%s=%s%s%s" $field.name $quote $value $quote) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $open := delimit (slice $name | append $args) " " -}}
+    {{- $source := printf "{{< %s %s>}}" $open (cond (in $selfClosing $name) "/" "") -}}
+    {{- if $inner -}}
+      {{- $source = printf "%s%s{{< /%s >}}" $source $inner $name -}}
+    {{- end -}}
+    {{- $label := i18n (printf "admin.shortcodes.%s.label" (replace $name "-" "_")) | default (humanize $name) -}}
+    {{- $snippets = $snippets | append (dict "label" $label "source" $source) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $snippets -}}

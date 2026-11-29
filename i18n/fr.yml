@@ -1281,6 +1281,8 @@ admin:
       label: Icône
     map:
       label: Carte
+    qr:
+      label: QR code
     span_lang:
       label: "Langue (span)"
     twitch:
