@@ -1,4 +1,7 @@
 ---
+# Keeps this page, which only carries the admin files, out of RSS and lists
+build:
+  list: never
 sitemap:
   disable: true
 outputs:
