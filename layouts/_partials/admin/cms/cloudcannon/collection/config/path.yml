@@ -1,17 +1,14 @@
-{{- $custom_path := `{title|slugify}/_index.md` -}}
-{{- if (index site.Params.admin.collections .) -}}
-  {{- with (index site.Params.admin.collections .).path -}}
-    {{- $custom_path = . }}
-  {{- end -}}
-{{- else -}}
-  {{- $custom_path = . }}
-{{- end -}}
+{{/* The `path` of the collection with CloudCannon's placeholders, the extension
+  added last: `{{slug}}/_index` (the default) gives `{title|slugify}/_index.md`,
+  `{{year}}/{{slug}}` gives `{date|year}/{title|slugify}.md` */}}
+{{- $custom_path := (partial "admin/func/GetCollectionPath.html" .).path -}}
 {{- $custom_path = replace $custom_path "{{" "{" }}
 {{- $custom_path = replace $custom_path "}}" "}" }}
-{{- $custom_path = replace $custom_path "{slug}" "{title|slugify}.md" }}
+{{- $custom_path = replace $custom_path "{slug}" "{title|slugify}" }}
 {{- $custom_path = replace $custom_path "{year}" "{date|year}" }}
 {{- $custom_path = replace $custom_path "{month}" "{date|month}" }}
 {{- $custom_path = replace $custom_path "{day}" "{date|day}" }}
+{{- $custom_path = print $custom_path ".md" }}
 
 create: {
   path: "[relative_base_path]/{{$custom_path}}"

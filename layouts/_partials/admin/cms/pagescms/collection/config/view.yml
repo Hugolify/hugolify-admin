@@ -5,10 +5,15 @@
     becomes `title`, the field it links to the entry by default
   - `sortable_fields` → `sort`, and `default` for the field sorting the list by
     default. The commit metadata is left out, as it is no field of the entry
-  - the tree layout for a collection whose entries are branch bundles, a folder
+  - a `node` for a collection whose entries are branch bundles, a folder
     holding an `_index.md` (`path` ending in `/_index`, the default), and for
     a `nested` one, whose entries all are. The `_index.md` of a folder is its
     node and its folder is hidden, so the list shows the page, not a folder
+  - the tree layout for a `nested` collection alone. A tree gives each page an
+    *Add child* action, which the other collections must not offer: their
+    filename starts at the collection root (path.yml), so the child would land
+    at the root. Pages CMS reads the node on the server whatever the layout,
+    so they keep the default `list` layout and still show pages
 
   A `label` is dropped: Pages CMS heads a column with the label of its field. */}}
 {{ $view := newScratch }}
@@ -34,15 +39,12 @@
   {{ $view.Set "sort" . }}
 {{ end }}
 
-{{/* The same path as collection/config/path.yml */}}
-{{ $path := `{{slug}}/_index` }}
-{{ with index site.Params.admin.collections . }}
-  {{ with .path }}
-    {{ $path = . }}
-  {{ end }}
-{{ end }}
-{{ if or (strings.HasSuffix $path "/_index") (gt (partial "admin/func/GetNestedDepth.html" .) 1) }}
+{{ $path := (partial "admin/func/GetCollectionPath.html" .).path }}
+{{ $nested := gt (partial "admin/func/GetNestedDepth.html" .) 1 }}
+{{ if $nested }}
   {{ $view.Set "layout" "tree" }}
+{{ end }}
+{{ if or $nested (strings.HasSuffix $path "/_index") }}
   {{ $view.Set "node" (dict "filename" "_index.md" "hideDirs" "nodes") }}
 {{ end }}
 

@@ -18,18 +18,9 @@
   collection reading subfolders, and has no other way to turn it off. The
   others keep their subfolders, where their entries live (date folders,
   `{primary}/_index.md`). */}}
-{{- $custom_path := `{{slug}}/_index` -}}
-{{- $custom_slug := `{{slug}}` -}}
-{{- if (index site.Params.admin.collections .) -}}
-  {{- with (index site.Params.admin.collections .).path -}}
-    {{- $custom_path = . }}
-  {{- end -}}
-  {{- with (index site.Params.admin.collections .).slug -}}
-    {{- $custom_slug = . }}
-  {{- end -}}
-{{- else -}}
-  {{- $custom_path = . }}
-{{- end -}}
+{{- $templates := partial "admin/func/GetCollectionPath.html" . -}}
+{{- $custom_path := $templates.path -}}
+{{- $custom_slug := $templates.slug -}}
 {{- if site.Params.admin.config.id -}}
   {{- $custom_slug = `{{id}}` -}}
 {{- end -}}

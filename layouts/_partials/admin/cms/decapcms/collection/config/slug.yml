@@ -1,11 +1,4 @@
-{{- $custom_slug := `{{slug}}` -}}
-{{- if (index site.Params.admin.collections .) -}}
-  {{- with (index site.Params.admin.collections .).slug -}}
-    {{- $custom_slug = . }}
-  {{- end -}}
-{{- else -}}
-  {{- $custom_slug = . }}
-{{- end -}}
+{{- $custom_slug := (partial "admin/func/GetCollectionPath.html" .).slug -}}
 {{- $slug := cond site.Params.admin.config.id `{{id}}` $custom_slug -}}
 
 slug: "{{$slug}}",
