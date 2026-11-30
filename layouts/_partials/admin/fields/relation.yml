@@ -32,8 +32,12 @@
   a plain string, so the title is stored instead: it stays the same whether the
   target page is a leaf or a branch bundle. The field name is checked too, because
   a taxonomy can be filled from a regular section (persons_expertises from the
-  expertises collection) and not only from a taxonomy collection. */}}
-{{- if eq site.Params.admin.cms "cloudcannon" "decapcms" "netlifycms" "staticcms" -}}
+  expertises collection) and not only from a taxonomy collection.
+  Pages CMS has no token for the slug at all ({slug} reads a field of that name,
+  missing from the entries, and an option without a value is dropped), so it
+  takes the title too. It reads it in the language of the entry being edited, so
+  a translated term (a category, a tag) gets a different key in each language. */}}
+{{- if eq site.Params.admin.cms "cloudcannon" "decapcms" "netlifycms" "pagescms" "staticcms" -}}
   {{- range slice $name $collection -}}
     {{- with site.GetPage . -}}
       {{- if eq .Kind "taxonomy" -}}

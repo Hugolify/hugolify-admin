@@ -1,4 +1,22 @@
-{{/* File names Pages CMS leaves out of the collection, e.g. `_index.md` */}}
-{{- with (index site.Params.admin.collections .).exclude }}
+{{/* File names Pages CMS leaves out of the collection, e.g. `_index.md`
+
+  A site lists them in `admin.collections.{name}.exclude`. Otherwise a
+  collection whose entries are files (`{primary}.md`, dated files) leaves out
+  `_index.md`, the page of the section: the other CMS hide it too (the isIndex
+  filter, Sveltia CMS's index_file), it has the fields of the indexes
+  collection, where it is edited, and not those of the entries. Pages CMS
+  compares the name without its language, so `_index.fr.md` goes as well.
+
+  A collection whose entries are `_index.md` files (`{primary}/_index.md`)
+  keeps it: the name is compared at every level, so excluding it would hide
+  every entry. */}}
+{{- $exclude := false -}}
+{{- $params := index (site.Params.admin.collections | default dict) . -}}
+{{- if and $params (isset $params "exclude") -}}
+  {{- $exclude = $params.exclude -}}
+{{- else if not (strings.HasSuffix (partial "admin/func/GetCollectionPath.html" .).path "_index") -}}
+  {{- $exclude = slice "_index.md" -}}
+{{- end -}}
+{{- with $exclude }}
 exclude: {{ . | jsonify }},
 {{- end -}}

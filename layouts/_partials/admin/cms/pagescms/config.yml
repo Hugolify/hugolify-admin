@@ -1,5 +1,11 @@
+{{- /* Pages CMS 3 saves only the keys its fields describe and removes the
+  others. A Hugolify entry may hold keys no field covers (`url`, `weight`,
+  `aliases`, `build`, `cascade`…), or be opened with the fields of another
+  collection (a section index in the pages tree), so the other keys are kept */}}
 settings:
   hide: {{ site.Params.admin.settings.hide | default true }}
+  content:
+    merge: true
 
 {{ partialCached "admin/cms/pagescms/media.yml" . }}
 
