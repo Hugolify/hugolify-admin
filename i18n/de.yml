@@ -689,7 +689,7 @@ admin:
       choose: 'Auswählen'
       close: 'Schließen'
       empty: 'Kein Icon passt zu dieser Suche'
-      hint: 'Icon-Name (z. B. phone). Siehe https://lucide.dev/ oder https://icons.getbootstrap.com/'
+      hint: 'Icon-Name (z. B. phone). Siehe https://lucide.dev/ oder die von Ihnen verwendete Icon-Bibliothek'
       hint_picker: 'Installierte Icons:'
       label: Icon
       remove: 'Icon entfernen'

@@ -689,7 +689,7 @@ admin:
       choose: 'Velg'
       close: 'Lukk'
       empty: 'Ingen ikoner samsvarer med søket'
-      hint: 'Ikonnavn (f.eks. phone). Se https://lucide.dev/ eller https://icons.getbootstrap.com/'
+      hint: 'Ikonnavn (f.eks. phone). Se https://lucide.dev/ eller ikonbiblioteket du bruker'
       hint_picker: 'Installerte ikoner:'
       label: Ikon
       remove: 'Fjern ikonet'

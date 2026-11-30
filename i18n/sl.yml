@@ -689,7 +689,7 @@ admin:
       choose: 'Izberi'
       close: 'Zapri'
       empty: 'Iskanju ne ustreza nobena ikona'
-      hint: 'Ime ikone (npr. phone). Glejte https://lucide.dev/ ali https://icons.getbootstrap.com/'
+      hint: 'Ime ikone (npr. phone). Glejte https://lucide.dev/ ali knjižnico ikon, ki jo uporabljate'
       hint_picker: 'Nameščene ikone:'
       label: Ikona
       remove: 'Odstrani ikono'

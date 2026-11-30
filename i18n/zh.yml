@@ -689,7 +689,7 @@ admin:
       choose: '选择'
       close: '关闭'
       empty: '没有与此搜索匹配的图标'
-      hint: '图标名称（例: phone）。参见 https://lucide.dev/ 或 https://icons.getbootstrap.com/'
+      hint: '图标名称（例: phone）。参见 https://lucide.dev/ 或你使用的图标库'
       hint_picker: '已安装的图标：'
       label: 图标
       remove: '移除图标'

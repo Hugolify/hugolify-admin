@@ -689,7 +689,7 @@ admin:
       choose: 'Избор'
       close: 'Затвори'
       empty: 'Няма икона, отговаряща на търсенето'
-      hint: 'Име на икона (напр. phone). Вижте https://lucide.dev/ или https://icons.getbootstrap.com/'
+      hint: 'Име на икона (напр. phone). Вижте https://lucide.dev/ или библиотеката с икони, която използвате'
       hint_picker: 'Инсталирани икони:'
       label: Икона
       remove: 'Премахни иконата'

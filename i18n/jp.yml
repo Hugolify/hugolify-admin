@@ -689,7 +689,7 @@ admin:
       choose: '選択'
       close: '閉じる'
       empty: '検索に一致するアイコンはありません'
-      hint: 'アイコン名（例: phone）。https://lucide.dev/ または https://icons.getbootstrap.com/ を参照'
+      hint: 'アイコン名（例: phone）。https://lucide.dev/ または使用しているアイコンライブラリを参照'
       hint_picker: 'インストール済みのアイコン：'
       label: アイコン
       remove: 'アイコンを削除'

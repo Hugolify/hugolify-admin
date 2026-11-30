@@ -689,7 +689,7 @@ admin:
       choose: 'Elegir'
       close: 'Cerrar'
       empty: 'Ningún icono coincide con esta búsqueda'
-      hint: 'Nombre del icono (p. ej. phone). Consulta https://lucide.dev/ o https://icons.getbootstrap.com/'
+      hint: 'Nombre del icono (p. ej. phone). Consulta https://lucide.dev/ o la biblioteca de iconos que uses'
       hint_picker: 'Iconos instalados:'
       label: Icono
       remove: 'Quitar el icono'

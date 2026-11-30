@@ -689,7 +689,7 @@ admin:
       choose: 'Kiválasztás'
       close: 'Bezárás'
       empty: 'Egy ikon sem felel meg a keresésnek'
-      hint: 'Ikon neve (pl. phone). Lásd https://lucide.dev/ vagy https://icons.getbootstrap.com/'
+      hint: 'Ikon neve (pl. phone). Lásd https://lucide.dev/ vagy a használt ikonkönyvtárat'
       hint_picker: 'Telepített ikonok:'
       label: Ikon
       remove: 'Ikon eltávolítása'

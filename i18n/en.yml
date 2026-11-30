@@ -683,7 +683,7 @@ admin:
       choose: 'Choose'
       close: 'Close'
       empty: 'No icon matches this search'
-      hint: 'Icon name (e.g. phone). See https://lucide.dev/ or https://icons.getbootstrap.com/'
+      hint: 'Icon name (e.g. phone). See https://lucide.dev/ or the icon library you use'
       hint_picker: 'Installed icons:'
       label: Icon
       remove: 'Remove the icon'

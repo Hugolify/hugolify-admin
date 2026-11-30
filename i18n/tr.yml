@@ -689,7 +689,7 @@ admin:
       choose: 'Seç'
       close: 'Kapat'
       empty: 'Bu aramayla eşleşen simge yok'
-      hint: 'İkon adı (örn. phone). Bkz. https://lucide.dev/ veya https://icons.getbootstrap.com/'
+      hint: 'İkon adı (örn. phone). Bkz. https://lucide.dev/ veya kullandığınız ikon kütüphanesi'
       hint_picker: 'Yüklü simgeler:'
       label: İkon
       remove: 'Simgeyi kaldır'

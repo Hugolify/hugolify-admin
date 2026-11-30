@@ -689,7 +689,7 @@ admin:
       choose: 'Pilih'
       close: 'Tutup'
       empty: 'Tidak ada ikon yang cocok dengan pencarian ini'
-      hint: 'Nama ikon (mis. phone). Lihat https://lucide.dev/ atau https://icons.getbootstrap.com/'
+      hint: 'Nama ikon (mis. phone). Lihat https://lucide.dev/ atau pustaka ikon yang Anda gunakan'
       hint_picker: 'Ikon yang terpasang:'
       label: Ikon
       remove: 'Hapus ikon'

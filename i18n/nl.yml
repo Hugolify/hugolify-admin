@@ -689,7 +689,7 @@ admin:
       choose: 'Kiezen'
       close: 'Sluiten'
       empty: 'Geen icoon komt overeen met deze zoekopdracht'
-      hint: 'Pictogramnaam (bijv. phone). Zie https://lucide.dev/ of https://icons.getbootstrap.com/'
+      hint: 'Pictogramnaam (bijv. phone). Zie https://lucide.dev/ of de pictogrambibliotheek die je gebruikt'
       hint_picker: 'Geïnstalleerde iconen:'
       label: Pictogram
       remove: 'Icoon verwijderen'

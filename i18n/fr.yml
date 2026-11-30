@@ -683,7 +683,7 @@ admin:
       choose: 'Choisir'
       close: 'Fermer'
       empty: 'Aucune icône ne correspond à cette recherche'
-      hint: 'Nom de l’icon (p. ex. phone). Voir https://lucide.dev/ ou https://icons.getbootstrap.com/'
+      hint: 'Nom de l’icône (p. ex. phone). Voir https://lucide.dev/ ou la bibliothèque d’icônes que vous utilisez'
       hint_picker: 'Icônes installées :'
       label: Icone
       remove: 'Retirer l’icône'
