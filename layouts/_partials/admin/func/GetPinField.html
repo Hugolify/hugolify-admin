@@ -1,0 +1,13 @@
+{{/*
+  Partial to get the field that pins a place on a map
+
+  `location` is the map widget, saved as a GeoJSON string. CloudCannon, Pages
+  CMS and Tina CMS have no map widget (see the branches of widgets/map.js), so
+  they get `coordinates`, an object with `lat` and `lng`. The theme reads both.
+
+  Listed by fields/address.yml and blocks/fields/map.html.
+
+  Returns: string, `location` or `coordinates`
+*/}}
+
+{{- return cond (in (slice "cloudcannon" "pagescms" "tinacms") site.Params.admin.cms) "coordinates" "location" -}}

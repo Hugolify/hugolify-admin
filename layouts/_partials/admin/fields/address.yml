@@ -5,7 +5,7 @@
      field back adds it to its fields list.
 */}}
 
-{{- $pin := cond (or (eq site.Params.admin.cms "decapcms") (eq site.Params.admin.cms "sveltiacms")) "location" "coordinates" -}}
+{{- $pin := partial "admin/func/GetPinField.html" -}}
 
 {{- $fields := slice 
   "street" 

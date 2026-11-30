@@ -1,5 +1,4 @@
-{{/* DecapCMS, NetlifyCMS and SveltaCMS use "location" while CloudCannon, PagesCMS and TinaCMS use "coordinates" */}}
-{{- $pin := cond (or (eq site.Params.admin.cms "decapcms") (eq site.Params.admin.cms "netlifycms") (eq site.Params.admin.cms "sveltiacms")) "location" "coordinates" -}}
+{{- $pin := partial "admin/func/GetPinField.html" -}}
 
 {{- $fields := slice 
   "heading" 
