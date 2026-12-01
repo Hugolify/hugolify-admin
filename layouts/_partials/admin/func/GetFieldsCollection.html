@@ -23,4 +23,26 @@
   {{ end }}
 {{ end }}
 
+{{/* A relation of the fields of a collection fills a taxonomy (see
+  func/GetTaxonomies.html), which a module of its own declares: posts_expertises
+  comes with hugolify-theme-posts-expertises, not with the expertises section.
+  Without that module the theme never reads the key (it checks the same
+  `isset site.Taxonomies`), so the field is left out rather than offered for
+  nothing. A taxonomy declared without any term counts as declared. */}}
+{{ if reflect.IsSlice $fields }}
+  {{ $kept := slice }}
+  {{ range $fields }}
+    {{ $taxonomy := "" }}
+    {{ if reflect.IsMap . }}
+      {{ with .relation }}
+        {{ $taxonomy = .name | default .collection }}
+      {{ end }}
+    {{ end }}
+    {{ if or (not $taxonomy) (isset site.Taxonomies $taxonomy) }}
+      {{ $kept = $kept | append . }}
+    {{ end }}
+  {{ end }}
+  {{ $fields = $kept }}
+{{ end }}
+
 {{ return $fields }}
