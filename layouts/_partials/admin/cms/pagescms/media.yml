@@ -1,46 +1,76 @@
-media:
-  - name: images
-    label: '{{ i18n "admin.fields.image.label" }}'
-    input: {{ site.Params.admin.media.media_folder | strings.TrimPrefix "/" | default "assets/images/uploads" }}
-    output: {{ site.Params.admin.media.public_folder | default "/images/uploads" }}
-    categories: [ image ]
-  
-  {{- if eq site.Params.admin.media.audio_folders true }}
-  - name: audios
-    label: '{{ i18n "admin.fields.audio.label" }}'
-    input: {{ site.Params.admin.media.audio_media_folder | strings.TrimPrefix "/" | default "static/assets/audios" }}
-    output: {{ site.Params.admin.media.audio_public_folder | default "/assets/audios" }}
-    categories: [ audio ]
-  {{ end }}
-  
-  {{- if eq site.Params.admin.media.document_folders true }}
-  - name: documents
-    label: '{{ i18n "admin.fields.document.label" }}'
-    input: {{ site.Params.admin.media.document_media_folder | strings.TrimPrefix "/" | default "static/assets/documents" }}
-    output: {{ site.Params.admin.media.document_public_folder | default "/assets/documents" }}
-    categories: [ document ]
-  {{ end }}
-  
-  {{- if eq site.Params.admin.media.file_folders true }}
-  - name: files
-    label: '{{ i18n "admin.fields.file.label" }}'
-    input: {{ site.Params.admin.media.file_media_folder | strings.TrimPrefix "/" | default "static/assets/files" }}
-    output: {{ site.Params.admin.media.file_public_folder | default "/assets/files" }}
-    categories: [ file ]
-  {{ end }}
+{{/* Media libraries of Pages CMS, one per kind of file: images always, the
+  others when their `*_folders` param turns them on, so that their fields
+  upload there. The library of any file (`files`) takes no category, as
+  Pages CMS knows no `file` one.
 
-  {{- if eq site.Params.admin.media.pdf_folders true }}
-  - name: pdf
-    label: '{{ i18n "admin.fields.pdf.label" }}'
-    input: {{ site.Params.admin.media.pdf_media_folder | strings.TrimPrefix "/" | default "static/pdf" }}
-    output: {{ site.Params.admin.media.pdf_public_folder | default "/pdf" }}
-    categories: [ document ]
-  {{ end }}
-  
-  {{- if eq site.Params.admin.media.video_folders true }}
-  - name: videos
-    label: '{{ i18n "admin.fields.video.label" }}'
-    input: {{ site.Params.admin.media.video_media_folder | strings.TrimPrefix "/" | default "static/assets/videos" }}
-    output: {{ site.Params.admin.media.video_public_folder | default "/assets/videos" }}
-    categories: [ video ]
-  {{ end }}
+  Bucket
+  ------
+  A service of `media.cloud` with a `storage` key moves every library to an
+  S3-compatible bucket (AWS S3, Cloudflare R2), through the cloud storage
+  connection of that ID, made in Pages CMS (hosted, Pro plan). `input` becomes
+  the `prefix` of the service, the folder inside the bucket, and `output` its
+  `public_url` followed by that prefix, which is what content stores: the
+  same URLs Sveltia CMS writes with the same service. */}}
+{{- $media := site.Params.admin.media -}}
+
+{{- $libraries := slice (dict
+  "name" "images"
+  "label" (i18n "admin.fields.image.label")
+  "input" ($media.media_folder | strings.TrimPrefix "/" | default "assets/images/uploads")
+  "output" ($media.public_folder | default "/images/uploads")
+  "categories" (slice "image")
+) -}}
+{{- $optional := slice
+  (dict "param" "audio" "name" "audios" "input" "static/assets/audios" "output" "/assets/audios" "categories" (slice "audio"))
+  (dict "param" "document" "name" "documents" "input" "static/assets/documents" "output" "/assets/documents" "categories" (slice "document"))
+  (dict "param" "file" "name" "files" "input" "static/assets/files" "output" "/assets/files" "categories" slice)
+  (dict "param" "pdf" "name" "pdf" "input" "static/pdf" "output" "/pdf" "categories" (slice "document"))
+  (dict "param" "video" "name" "videos" "input" "static/assets/videos" "output" "/assets/videos" "categories" (slice "video"))
+-}}
+{{- range $optional -}}
+  {{- if eq (index $media (print .param "_folders")) true -}}
+    {{- $libraries = $libraries | append (dict
+      "name" .name
+      "label" (i18n (print "admin.fields." .param ".label"))
+      "input" (index $media (print .param "_media_folder") | strings.TrimPrefix "/" | default .input)
+      "output" (index $media (print .param "_public_folder") | default .output)
+      "categories" .categories
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $bucket := false -}}
+{{- with $media.cloud -}}
+  {{- range cond (reflect.IsSlice .) . (slice .) -}}
+    {{- if and .storage (not $bucket) -}}
+      {{- if .public_url -}}
+        {{- $bucket = . -}}
+      {{- else -}}
+        {{- warnidf "admin-media-storage" "admin.media.cloud: %q has a Pages CMS storage but no public_url, the media stay in the repository" .name -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
+
+media:
+{{- range $libraries }}
+  {{- $input := .input }}
+  {{- $output := .output }}
+  {{- with $bucket }}
+    {{- $input = strings.Trim (.prefix | default "") "/" }}
+    {{- $output = strings.TrimSuffix "/" .public_url }}
+    {{- with $input }}
+      {{- $output = print $output "/" . }}
+    {{- end }}
+  {{- end }}
+  - name: {{ .name }}
+    label: {{ .label | jsonify }}
+    {{- with $bucket }}
+    storage: {{ .storage | jsonify }}
+    {{- end }}
+    input: {{ $input | jsonify }}
+    output: {{ $output | jsonify }}
+    {{- with .categories }}
+    categories: {{ . | jsonify }}
+    {{- end }}
+{{- end }}
