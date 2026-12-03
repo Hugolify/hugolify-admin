@@ -253,7 +253,10 @@ window.hugolifyIcons = (() => {
     bootstrap: (n, solid) =>
       `${cdn}/bootstrap-icons@1/icons/${bootstrapAliases[n] || n}${
         solid ? '-fill' : ''
-      }.svg`
+      }.svg`,
+    // Hugeicons publishes its SVGs on GitHub only (its npm packages hold JS)
+    hugeicons: (n) =>
+      `https://cdn.jsdelivr.net/gh/hugeicons/hugeicons@main/icons/${n}.svg`
   };
 
   const src = (icon) => {

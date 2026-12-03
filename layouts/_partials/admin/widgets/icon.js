@@ -49,7 +49,7 @@
        resources.GetMatch each stops at the first icon: the catalog itself isn't read here */}}
 {{- $default := partialCached "func/icons/GetDefaultSet.html" "icons" }}
 {{- $titles := slice }}
-{{- range uniq (slice $default "lucide" "bootstrap" "tabler" "brands") }}
+{{- range uniq (slice $default "lucide" "bootstrap" "tabler" "hugeicons" "brands") }}
   {{- if and (or $brands (ne . "brands")) (resources.GetMatch (printf "icons/%s/*.svg" .)) }}
     {{- $title := . }}
     {{- with index $catalogs . }}{{ $title = printf "[%s](%s)" .title .url }}{{ end }}
