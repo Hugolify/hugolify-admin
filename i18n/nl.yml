@@ -812,7 +812,7 @@ admin:
     map:
       label: Kaart
     markers:
-      hint: 'JSON-coördinaten. bv. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON-coördinaten. bv. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Markeringen
     mpn:
       hint: "Artikelnummer van de fabrikant (Manufacturer Part Number), gepubliceerd in de gestructureerde gegevens."
