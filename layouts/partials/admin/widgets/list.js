@@ -98,7 +98,7 @@
   {{ if or $min $max }}
   list: {
     collapsible: {
-      collapsed:{{ $collapsed }},
+      collapsed: {{ $collapsed }},
       {{ with $summary }}
       summary: "{{ replace (replace . "{{" "{") "}}" "}" }}",
       {{ end }}
@@ -113,7 +113,7 @@
   {{ else }}
   list: {
     collapsible: {
-      collapsed:{{ $collapsed }},
+      collapsed: {{ $collapsed }},
       {{ with $summary }}
       summary: "{{ replace (replace . "{{" "{") "}}" "}" }}",
       {{ end }}
