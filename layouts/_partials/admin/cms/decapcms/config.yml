@@ -29,8 +29,10 @@ display_url: "{{ site.BaseURL }}"
 
 local_backend: {{ site.Params.admin.local_backend | default true }}
 locale: {{ site.Params.admin.locale | default site.Language.Lang | default "en" }}
+{{- /* Absolute, like the stylesheets: Netlify serves the admin at /admin without the trailing
+       slash, where a relative path points to /assets/ */}}
 logo:
-  src: "./assets/logo.svg"
+  src: "/admin/assets/logo.svg"
   show_in_header: true
 
 {{ partial "admin/cms/decapcms/media.yml" . }}
