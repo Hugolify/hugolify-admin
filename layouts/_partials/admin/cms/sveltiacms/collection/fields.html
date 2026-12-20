@@ -3,7 +3,7 @@
   the `fieldsets` of the config. Called by collection/convert.yml on the
   collection, and by itself through every option that holds fields (`fields`,
   `types`, `files`, `index_file`, `field`), so a list of variable types is
-  found at any depth.
+  found at any depth. The seo field becomes a SEO field on the way (seo.html).
 
   Why
   ---
@@ -44,6 +44,11 @@
         {{- $value = index (partial "admin/cms/sveltiacms/collection/fields.html" (dict "fields" (slice $value) "store" $store)) 0 -}}
       {{- end -}}
       {{- $item = merge $item (dict $key $value) -}}
+    {{- end -}}
+
+    {{- /* The seo field becomes a SEO field, see seo.html */ -}}
+    {{- if and (eq $item.widget "object") (eq $item.name "seo") -}}
+      {{- $item = partial "admin/cms/sveltiacms/collection/seo.html" $item -}}
     {{- end -}}
 
     {{- if and (in (slice "list" "object") $item.widget) (reflect.IsSlice $item.types) $item.types -}}

@@ -4,7 +4,8 @@
      func/GetSchemaWebPage.html in the theme, each one standing in for the
      title, description and featured image of the page. Placed just before the
      slug, which comes last in the collections. The slug stays out of it: Hugo
-     only reads it at the root of the front matter.
+     only reads it at the root of the front matter. Sveltia CMS gets it as a
+     SEO field, found by its name (cms/sveltiacms/collection/seo.html).
 */}}
 {{- $fields := slice "seo_title" "seo_description" "seo_image" -}}
 {{- $fields = partial "admin/func/GetFields.html" (dict "field" . "fields" $fields) -}}
