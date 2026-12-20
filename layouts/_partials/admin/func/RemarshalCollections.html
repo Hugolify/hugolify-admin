@@ -17,12 +17,13 @@
     remarshal as a collection, so it comes out with the same indentation.
   - `store`: a Scratch handed to every convert.yml call, where a CMS gathers
     what its collections share, for its config to write once after the list
-    (Pages CMS: the block types, as components)
+    (Pages CMS: the block types, as components; Sveltia CMS: the lists of
+    block types, as fieldsets)
 
-  A CMS whose keys are not those of Decap CMS converts each collection in
-  `admin/cms/{cms}/collection/convert.yml`, called before the remarshal while
-  the collection is still flow text, with a dict: `item`, the flow text, and
-  `store`.
+  A CMS that does not take a collection as Decap CMS writes it converts each
+  collection in `admin/cms/{cms}/collection/convert.yml`, called before the
+  remarshal while the collection is still flow text, with a dict: `item`, the
+  flow text, and `store`.
 
   Why not remarshal the whole list at once
   ----------------------------------------

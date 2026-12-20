@@ -54,4 +54,9 @@ slug:
   clean_accents: false
   sanitize_replacement: "-"
 
-{{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true) }}
+{{- /* The lists of variable types of the collections (the block types),
+  gathered in the store by collection/convert.yml, then written once as
+  fieldsets */}}
+{{- $store := newScratch }}
+{{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true "store" $store) }}
+{{ partial "admin/cms/sveltiacms/fieldsets.yml" $store }}

@@ -1,0 +1,44 @@
+{{/*
+  ShareDefinition
+  ===============
+  Keeps a definition once in a Scratch, for a CMS config that writes the parts
+  its collections share in one place and refers to them by name: the
+  components of Pages CMS (cms/pagescms/collection/component.html), the
+  fieldsets of Sveltia CMS (cms/sveltiacms/collection/fields.html).
+
+  The same definition always gets the same name, found by a hash of its JSON.
+  It is named after what it defines (`hero`, `blocks`); another definition of
+  the same name, by a module or a site, gets the next free name (`hero-2`).
+
+  Input  : dict
+    name       (string)  the name of what the definition defines
+    definition (any)     what is kept
+    key        (string)  the map of the store that keeps the definitions
+                         (`components`, `fieldsets`)
+    store      (Scratch) that map, and `hashes` (hash: name)
+  Output : string — the name the definition is kept under
+*/}}
+{{- $key := .key -}}
+{{- $store := .store -}}
+{{- $definition := .definition -}}
+
+{{- $hash := printf "%s %s" $key ($definition | jsonify) | md5 -}}
+{{- $name := index ($store.Get "hashes" | default dict) $hash | default "" -}}
+{{- if not $name -}}
+  {{- $kept := $store.Get $key | default dict -}}
+  {{- $name = .name -}}
+  {{- if index $kept $name -}}
+    {{- $free := "" -}}
+    {{- range seq 2 99 -}}
+      {{- $candidate := printf "%s-%d" $.name . -}}
+      {{- if and (not $free) (not (index $kept $candidate)) -}}
+        {{- $free = $candidate -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $name = $free -}}
+  {{- end -}}
+  {{- $store.SetInMap $key $name $definition -}}
+  {{- $store.SetInMap "hashes" $hash $name -}}
+{{- end -}}
+
+{{- return $name -}}

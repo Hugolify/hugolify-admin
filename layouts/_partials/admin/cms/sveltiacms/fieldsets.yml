@@ -1,0 +1,24 @@
+{{/*
+  The `fieldsets` of the Sveltia CMS config: every list of variable types,
+  written once, that the List and Object fields of the collections include by
+  name (`types: [{ include: blocks }]`). Gathered while collection/convert.yml
+  converts the collections (collection/fields.html), so called after
+  admin/func/RemarshalCollections.html.
+
+  Needs Sveltia CMS 5.11 or later, the release that brought fieldsets.
+
+  One remarshal per fieldset, as RemarshalCollections does per collection:
+  remarshalled whole, the fieldsets would trip the YAML alias guard of Hugo.
+
+  Input  : Scratch — the store filled by collection/fields.html
+  Output : the `fieldsets` key, or nothing when no field has variable types
+*/}}
+{{- with .Get "fieldsets" }}
+  {{- $fieldsets := slice }}
+  {{- range $name, $fields := . }}
+    {{- $yaml := partial "admin/func/RemarshalYaml.html" (printf "fieldsets: %s" (dict $name $fields | jsonify)) | strings.TrimSpace }}
+    {{- $fieldsets = $fieldsets | append ($yaml | strings.TrimPrefix "fieldsets:" | strings.TrimPrefix "\n") }}
+  {{- end }}
+fieldsets:
+{{ delimit $fieldsets "\n" }}
+{{- end }}

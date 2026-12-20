@@ -18,10 +18,9 @@
   gives a block type with fields once resolved. The block type becomes
   `{ name, component }`; Pages CMS merges the component back into it.
 
-  The same definition always gets the same component, found by a hash of its
-  JSON. The component is named after the block type (`hero`); a block type of
-  the same name defined otherwise elsewhere, by a module or a site, gets the
-  next free name (`hero-2`).
+  The same definition always gets the same component, named after the block
+  type (`hero`), or `hero-2` for a block type of the same name defined
+  otherwise elsewhere, by a module or a site: see admin/func/ShareDefinition.html.
 
   Input  : dict
     variant (map)     the block type, as collection/fields.html rebuilt it
@@ -38,23 +37,6 @@
   {{- end -}}
 {{- end -}}
 
-{{- $hash := $definition | jsonify | md5 -}}
-{{- $component := index ($store.Get "hashes" | default dict) $hash | default "" -}}
-{{- if not $component -}}
-  {{- $components := $store.Get "components" | default dict -}}
-  {{- $component = $variant.name -}}
-  {{- if index $components $component -}}
-    {{- $free := "" -}}
-    {{- range seq 2 99 -}}
-      {{- $candidate := printf "%s-%d" $variant.name . -}}
-      {{- if and (not $free) (not (index $components $candidate)) -}}
-        {{- $free = $candidate -}}
-      {{- end -}}
-    {{- end -}}
-    {{- $component = $free -}}
-  {{- end -}}
-  {{- $store.SetInMap "components" $component $definition -}}
-  {{- $store.SetInMap "hashes" $hash $component -}}
-{{- end -}}
+{{- $component := partial "admin/func/ShareDefinition.html" (dict "name" $variant.name "definition" $definition "key" "components" "store" $store) -}}
 
 {{- return dict "name" $variant.name "component" $component -}}
