@@ -1,7 +1,8 @@
 {{/*
   The `fieldsets` of the Sveltia CMS config: every list of variable types,
   written once, that the List and Object fields of the collections include by
-  name (`types: [{ include: blocks }]`). Gathered while collection/convert.yml
+  name (`types: [{ include: blocks }]`), and the subfields of the hero
+  (`fields: [{ include: hero }]`). Gathered while collection/convert.yml
   converts the collections (collection/fields.html), so called after
   admin/func/RemarshalCollections.html.
 

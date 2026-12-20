@@ -1,7 +1,7 @@
 {{/*
-  Moves the variable types of a Sveltia CMS collection to the `fieldsets` of
-  the config. Called by admin/func/RemarshalCollections.html on each collection
-  before its remarshal.
+  Moves the variable types of a Sveltia CMS collection, and the subfields of
+  its hero, to the `fieldsets` of the config. Called by
+  admin/func/RemarshalCollections.html on each collection before its remarshal.
 
   The keys stay those of Decap CMS, which Sveltia CMS reads: the collection is
   only parsed, its fields rebuilt by collection/fields.html, and written back
@@ -9,13 +9,13 @@
 
   Input  : dict
     item  (string)  raw (flow style) YAML of one collection
-    store (Scratch) where the variable types go, written once as fieldsets by
-                    cms/sveltiacms/fieldsets.yml
+    store (Scratch) where the variable types and the hero subfields go,
+                    written once as fieldsets by cms/sveltiacms/fieldsets.yml
   Output : string — the collection, as JSON
 */}}
 {{- $raw := printf "collections: [%s]" (partial "admin/func/CurlyApostrophes.html" .item) -}}
 {{- $collections := (transform.Unmarshal $raw).collections -}}
-{{- $fields := partial "admin/cms/sveltiacms/collection/fields.html" (dict "fields" $collections "store" .store) -}}
+{{- $fields := partial "admin/cms/sveltiacms/collection/fields.html" (dict "fields" $collections "store" .store "entries" true) -}}
 
 {{- $entries := slice -}}
 {{- range $fields -}}

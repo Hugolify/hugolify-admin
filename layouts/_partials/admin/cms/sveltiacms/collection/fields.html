@@ -13,6 +13,10 @@
   Object field can include a fieldset, each Object field of which becomes a
   variable type, as if written in place.
 
+  The hero came next: the same object in every collection and index file,
+  about 5.7 KB each, 40 % of what the collections still held. The `fields` of
+  an Object field can include a fieldset too.
+
   How
   ---
   The list of types goes to the store, named after its field (`blocks`), or
@@ -22,15 +26,27 @@
   subfields as an included type, so a list holding anything else stays where
   it is.
 
+  The subfields of a shared object of an entry (`$shared`: the hero) go to the
+  store the same way, and the object keeps its own options with an include:
+  `fields: [{ include: hero }]`. Only at the first level of an entry, so a
+  block type named `hero` stays whole in the block types.
+
   Input  : dict
-    fields (slice)   collections, files, fields or variable types
-    store  (Scratch) where the lists of types go, written once as fieldsets by
-                     cms/sveltiacms/fieldsets.yml
+    fields  (slice)   collections, files, fields or variable types
+    store   (Scratch) where the lists of types go, written once as fieldsets
+                      by cms/sveltiacms/fieldsets.yml
+    entries (boolean) true when the items are entries: collections, the files
+                      of a collection, its index file
+    entry   (boolean) true when the items are the fields of an entry
   Output : slice — the same list, rebuilt
 */}}
 {{- $store := .store -}}
+{{- $entries := .entries | default false -}}
+{{- $entry := .entry | default false -}}
 {{- $lists := slice "fields" "types" "files" -}}
 {{- $single := slice "field" "index_file" -}}
+{{- /* Object fields of an entry whose subfields are written once */ -}}
+{{- $shared := slice "hero" -}}
 
 {{- $items := slice -}}
 {{- range .fields -}}
@@ -38,10 +54,14 @@
   {{- if reflect.IsMap . -}}
     {{- $item = dict -}}
     {{- range $key, $value := . -}}
+      {{- $args := dict
+        "store" $store
+        "entries" (in (slice "files" "index_file") $key)
+        "entry" (and $entries (eq $key "fields")) -}}
       {{- if and (in $lists $key) (reflect.IsSlice $value) -}}
-        {{- $value = partial "admin/cms/sveltiacms/collection/fields.html" (dict "fields" $value "store" $store) -}}
+        {{- $value = partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" $value)) -}}
       {{- else if and (in $single $key) (reflect.IsMap $value) -}}
-        {{- $value = index (partial "admin/cms/sveltiacms/collection/fields.html" (dict "fields" (slice $value) "store" $store)) 0 -}}
+        {{- $value = index (partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" (slice $value)))) 0 -}}
       {{- end -}}
       {{- $item = merge $item (dict $key $value) -}}
     {{- end -}}
@@ -49,6 +69,11 @@
     {{- /* The seo field becomes a SEO field, see seo.html */ -}}
     {{- if and (eq $item.widget "object") (eq $item.name "seo") -}}
       {{- $item = partial "admin/cms/sveltiacms/collection/seo.html" $item -}}
+    {{- end -}}
+
+    {{- if and $entry (eq $item.widget "object") (in $shared $item.name) (reflect.IsSlice $item.fields) $item.fields -}}
+      {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $item.name "definition" $item.fields "key" "fieldsets" "store" $store) -}}
+      {{- $item = merge $item (dict "fields" (slice (dict "include" $fieldset))) -}}
     {{- end -}}
 
     {{- if and (in (slice "list" "object") $item.widget) (reflect.IsSlice $item.types) $item.types -}}
