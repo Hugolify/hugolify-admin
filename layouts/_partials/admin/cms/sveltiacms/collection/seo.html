@@ -19,9 +19,9 @@
     image keeps it, an ordinary field with the options of widgets/image.js.
   - The bar of the title takes off ` | Site name`, which the theme adds after
     it, from the 50 to 60 characters of the whole title tag. A very long site
-    name still leaves the page 10 to 20. The site name is the one of the logo:
-    the title of data/seo.yml, read by func/GetSeoData.html of the theme, else
-    the title of the site. It also names the site in the search preview.
+    name still leaves the page 10 to 20. The site name is the one the theme
+    prints (func/GetSiteName.html), or the title of the site with a theme
+    older than that partial. It also names the site in the search preview.
   - No `required: false`: Sveltia CMS would hide the group behind an Add
     checkbox, and the bars with it. It saves nothing as long as it is empty.
     `collapsed: auto` folds it once a property is filled in.
@@ -34,8 +34,8 @@
 */}}
 {{- $properties := slice "title" "description" -}}
 {{- $siteName := site.Title -}}
-{{- if templates.Exists "_partials/func/GetSeoData.html" -}}
-  {{- $siteName = partial "func/PrepareData.html" (partial "func/GetSeoData.html" "title" | default site.Title) -}}
+{{- if templates.Exists "_partials/func/GetSiteName.html" -}}
+  {{- $siteName = partial "func/GetSiteName.html" -}}
 {{- end -}}
 {{- $max := int (math.Max 20 (sub 60 (strings.RuneCount (printf " | %s" $siteName)))) -}}
 {{- $length := slice (sub $max 10) $max -}}
