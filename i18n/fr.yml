@@ -315,6 +315,13 @@ admin:
       label:
         one: Tag
         other: Tags
+  field_groups:
+    content:
+      label: "Contenu"
+    relations:
+      label: "Relations"
+    seo:
+      label: "Référencement"
   fields:
     address:
       city:

@@ -89,6 +89,21 @@ params:
     auth:
       netlify_identity: true
     preview: false
+    # Tabs of the entry form, in their order, for a CMS that has them (Sveltia
+    # CMS 5.12+). Fields by front matter key, every field filling a taxonomy
+    # with `taxonomies: true`, every field left with `others: true`. A group
+    # holding fewer fields than its `min_fields` gives them to the others. A
+    # label comes from `label`, else admin.field_groups.<name>.label.
+    # admin.collections.<name>.field_groups replaces the list for a collection.
+    # false: no tabs
+    field_groups:
+      - name: content
+        others: true
+      - name: relations
+        taxonomies: true
+        min_fields: 3
+      - name: seo
+        fields: [seo, slug, noIndex]
 
     # CMS
     cloudcannon:

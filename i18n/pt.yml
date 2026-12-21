@@ -313,6 +313,13 @@ admin:
       label:
         one: Tag
         other: Tags
+  field_groups:
+    content:
+      label: "Conteúdo"
+    relations:
+      label: "Relações"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:

@@ -313,6 +313,13 @@ admin:
       label:
         one: Oznaka
         other: Oznake
+  field_groups:
+    content:
+      label: "Vsebina"
+    relations:
+      label: "Relacije"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:

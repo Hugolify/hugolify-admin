@@ -3,7 +3,9 @@
   the `fieldsets` of the config. Called by collection/convert.yml on the
   collection, and by itself through every option that holds fields (`fields`,
   `types`, `files`, `index_file`, `field`), so a list of variable types is
-  found at any depth. The seo field becomes a SEO field on the way (seo.html).
+  found at any depth. The seo field becomes a SEO field on the way (seo.html),
+  and the fields of an entry are split into tabs, its `field_groups`, after
+  the groups shared by every CMS (admin/func/GetFieldGroups.html).
 
   Why
   ---
@@ -32,15 +34,18 @@
   block type named `hero` stays whole in the block types.
 
   Input  : dict
-    fields  (slice)   collections, files, fields or variable types
-    store   (Scratch) where the lists of types go, written once as fieldsets
-                      by cms/sveltiacms/fieldsets.yml
-    entries (boolean) true when the items are entries: collections, the files
-                      of a collection, its index file
-    entry   (boolean) true when the items are the fields of an entry
+    fields     (slice)   collections, files, fields or variable types
+    store      (Scratch) where the lists of types go, written once as
+                         fieldsets by cms/sveltiacms/fieldsets.yml
+    collection (string)  the key of the collection under admin.collections,
+                         for its field groups
+    entries    (boolean) true when the items are entries: collections, the
+                         files of a collection, its index file
+    entry      (boolean) true when the items are the fields of an entry
   Output : slice — the same list, rebuilt
 */}}
 {{- $store := .store -}}
+{{- $collection := .collection -}}
 {{- $entries := .entries | default false -}}
 {{- $entry := .entry | default false -}}
 {{- $lists := slice "fields" "types" "files" -}}
@@ -56,12 +61,20 @@
     {{- range $key, $value := . -}}
       {{- $args := dict
         "store" $store
+        "collection" $collection
         "entries" (in (slice "files" "index_file") $key)
         "entry" (and $entries (eq $key "fields")) -}}
       {{- if and (in $lists $key) (reflect.IsSlice $value) -}}
         {{- $value = partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" $value)) -}}
       {{- else if and (in $single $key) (reflect.IsMap $value) -}}
         {{- $value = index (partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" (slice $value)))) 0 -}}
+      {{- end -}}
+      {{- /* The fields of an entry shown as tabs, see GetFieldGroups.html */ -}}
+      {{- if and $args.entry (reflect.IsSlice $value) -}}
+        {{- with partial "admin/func/GetFieldGroups.html" (dict "fields" $value "collection" $collection) -}}
+          {{- $key = "field_groups" -}}
+          {{- $value = . -}}
+        {{- end -}}
       {{- end -}}
       {{- $item = merge $item (dict $key $value) -}}
     {{- end -}}

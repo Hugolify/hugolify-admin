@@ -313,6 +313,13 @@ admin:
       label:
         one: タグ
         other: タグ
+  field_groups:
+    content:
+      label: "コンテンツ"
+    relations:
+      label: "関連"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:

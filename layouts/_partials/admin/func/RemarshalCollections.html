@@ -23,7 +23,8 @@
   A CMS that does not take a collection as Decap CMS writes it converts each
   collection in `admin/cms/{cms}/collection/convert.yml`, called before the
   remarshal while the collection is still flow text, with a dict: `item`, the
-  flow text, and `store`.
+  flow text, `store`, and `collection`, its key under admin.collections (its
+  name in the config can differ: posts_categories is written as categories).
 
   Why not remarshal the whole list at once
   ----------------------------------------
@@ -66,7 +67,7 @@
   {{- range $group.collections -}}
     {{- $item := partial "admin/collections/collection.yml" . -}}
     {{- if $converts -}}
-      {{- $item = partial $convert (dict "item" $item "store" $store) -}}
+      {{- $item = partial $convert (dict "item" $item "store" $store "collection" .) -}}
     {{- end -}}
     {{/* A collection that writes nothing, such as a files collection with no
          file, is left out: it would come back as an empty list */}}

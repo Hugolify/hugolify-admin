@@ -313,6 +313,13 @@ admin:
       label:
         one: Етикет
         other: Етикети
+  field_groups:
+    content:
+      label: "Съдържание"
+    relations:
+      label: "Релации"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:

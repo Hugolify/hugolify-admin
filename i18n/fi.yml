@@ -315,6 +315,13 @@ admin:
       label:
         one: Tunniste
         other: Tunnisteet
+  field_groups:
+    content:
+      label: "Sisältö"
+    relations:
+      label: "Suhteet"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
