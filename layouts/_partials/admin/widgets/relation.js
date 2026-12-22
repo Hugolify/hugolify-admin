@@ -50,9 +50,23 @@
   }
 }
 
-{{/* Pages CMS */}}
+{{/* Pages CMS
+  Pages CMS has no token for the slug: `{slug}` reads a field of that name,
+  missing from the entries, and an option without a value is dropped, so the
+  list would stay empty. fields/relation.yml already gives `{{title}}` to the
+  relations of a taxonomy or of a nested collection; the others are picked
+  after the way the theme reads them. The items and parent of the selected
+  blocks are looked up as paths (blocks/templates/selected/GetItemPage.html
+  in the theme): they store `{path}`, the file in the repository, as Hugo's
+  GetPage finds a page from it whatever its extension or language suffix.
+  Any other relation is a key resolved by func/GetRealContext.html, which
+  matches a title: it stores `{title}`, like the taxonomies. */}}
 {{ else if eq $cms "pagescms" }}
 
+{{- $value := substr $value_field 1 -1 }}
+{{- if eq $value "{slug}" }}
+  {{- $value = cond (in (slice "items" "parent") $name) "{path}" "{title}" }}
+{{- end }}
 {
   label: '{{ $label }}',
   {{ with $hint }}
@@ -76,7 +90,7 @@
     {{ with $search_fields }}
     search: {{ delimit . "," }},
     {{ end }}
-    value: '{{ substr $value_field 1 -1 }}'
+    value: '{{ $value }}'
   },
   required: {{ $required }}
 }
