@@ -48,9 +48,17 @@
   }
 }
 
-{{/* Pages CMS */}}
+{{/* Pages CMS
+  Without a timezone, Pages CMS (3.5+) stores the time typed by the editor
+  as UTC (`10:00:00Z`), while Decap and Sveltia store it without an offset,
+  which Hugo reads in the site's `timeZone`: the same input lands one or two
+  hours apart. `timezone` gives the picker the site's clock, read from Hugo
+  (a date without an offset is parsed in `timeZone`, UTC when unset), and
+  needs the `XXX` offset: `X` writes `+01`, which Hugo refuses as a date.
+  `Local` is the machine's clock, which Pages CMS does not accept. */}}
 {{ else if eq $cms "pagescms" }}
 
+{{- $timezone := (time.AsTime "2000-01-01T00:00:00").Location.String }}
 {
   label: '{{ $label }}',
   {{ with $hint }}
@@ -59,7 +67,10 @@
   name: '{{ $name }}',
   type: 'date',
   options: {
-    format: "{{ cond $time "yyyy-MM-dd'T'HH:mm:ssX" "yyyy-MM-dd" }}",
+    format: "{{ cond $time "yyyy-MM-dd'T'HH:mm:ssXXX" "yyyy-MM-dd" }}",
+    {{- if and $time (ne $timezone "Local") }}
+    timezone: '{{ $timezone }}',
+    {{- end }}
     time: {{ $time }}
   },
   required: {{ $required }}
