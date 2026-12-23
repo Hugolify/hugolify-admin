@@ -309,12 +309,6 @@ admin:
         one: Tagg
         other: Tagger
   fields:
-    abbr:
-      label: Forkortelse
-    abbreviations:
-      label:
-        one: Forkortelse
-        other: Forkortelser
     address:
       city:
         label: By
@@ -1029,8 +1023,6 @@ admin:
     zoom:
       label: Zoom
   files:
-    abbr:
-      label: Forkortelser
     banner: Informasjonsbanner øverst på siden
     blocks: Blokker – Standard oppsett og utseende for hver blokktype
     credit: Kreditter nederst på siden
@@ -1056,8 +1048,6 @@ admin:
   group:
     year: År
   shortcodes:
-    abbr:
-      label: Forkortelse
     alert:
       label: Varsel
     alert_block:
