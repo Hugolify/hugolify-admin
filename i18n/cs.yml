@@ -309,12 +309,6 @@ admin:
         one: Štítek
         other: Štítky
   fields:
-    abbr:
-      label: Zkratka
-    abbreviations:
-      label:
-        one: Zkratka
-        other: Zkratky
     address:
       city:
         label: Město
@@ -1029,8 +1023,6 @@ admin:
     zoom:
       label: Zoom
   files:
-    abbr:
-      label: Zkratky
     banner: Informační banner v horní části webu
     blocks: Bloky – Výchozí rozložení a vzhled každého typu bloku
     credit: Kredity v dolní části webu
@@ -1056,8 +1048,6 @@ admin:
   group:
     year: Rok
   shortcodes:
-    abbr:
-      label: Zkratka
     alert:
       label: Upozornění
     alert_block:
