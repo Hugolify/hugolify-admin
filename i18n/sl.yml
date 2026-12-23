@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Leto
   shortcodes:
-    alert:
+
+    abbr:
+      label: Okrajšava    alert:
       label: Opozorilo
     alert_block:
       label: Blok opozorilo

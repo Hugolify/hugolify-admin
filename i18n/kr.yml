@@ -1272,7 +1272,9 @@ admin:
   group:
     year: 년
   shortcodes:
-    alert:
+
+    abbr:
+      label: 약어    alert:
       label: 알림
     alert_block:
       label: 알림 블록

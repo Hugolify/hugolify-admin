@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Jaar
   shortcodes:
-    alert:
+
+    abbr:
+      label: Afkorting    alert:
       label: Waarschuwing
     alert_block:
       label: Waarschuwingsblok

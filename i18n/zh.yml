@@ -1272,7 +1272,9 @@ admin:
   group:
     year: 年份
   shortcodes:
-    alert:
+
+    abbr:
+      label: 缩写    alert:
       label: 警报
     alert_block:
       label: 警报块

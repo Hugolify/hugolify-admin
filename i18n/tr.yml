@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Yıl
   shortcodes:
-    alert:
+
+    abbr:
+      label: Kısaltma    alert:
       label: Uyarı
     alert_block:
       label: Uyarı bloğu

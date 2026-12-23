@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Anno
   shortcodes:
-    alert:
+
+    abbr:
+      label: Abbreviazione    alert:
       label: Avviso
     alert_block:
       label: Blocco avviso
