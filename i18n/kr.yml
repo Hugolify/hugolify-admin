@@ -169,6 +169,11 @@ admin:
       label:
         one: 태그
         other: 태그
+    menus:
+      _description: 모든 메뉴
+      label:
+        one: 메뉴
+        other: 메뉴
     pages:
       _description: 모든 페이지
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: 태그
         other: 태그
+  field_groups:
+    content:
+      label: "콘텐츠"
+    relations:
+      label: "관계"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: 국가
       country_code:
-        hint: "ISO 3166-1 alpha-2 국가 코드(FR, ES, BE…). 구조화된 데이터에 사용됩니다. 위의 국가 필드는 표시용 이름으로 유지됩니다."
-        label: "국가 코드"
+        hint: "페이지 언어로 표시되며, 구조화된 데이터에는 ISO 코드(FR, ES, BE 등)로 게시됩니다."
+        label: "국가"
         pattern: "두 글자의 ISO 3166-1 alpha-2 코드 (FR, ES, BE…)."
       label: 주소
       street:
@@ -330,6 +342,16 @@ admin:
         center: 가운데
         end: 끝
         start: 시작
+    alternate_name:
+      hint: "조직의 다른 이름(짧은 이름, 약칭, 이전 이름 등). 검색엔진이 사이트 제목 대신 표시할 수 있습니다."
+      label:
+        one: "다른 이름"
+        other: "다른 이름"
+    area_served:
+      hint: "활동하는 지역으로, 구조화된 데이터에 입력한 그대로 게시됩니다: 국가 코드(FR, DE), 지역, Worldwide 등."
+      label:
+        one: "서비스 지역"
+        other: "서비스 지역"
     arguments:
       label:
         one: 인수
@@ -348,6 +370,27 @@ admin:
       label: 저자
     autoplay:
       label: 자동 재생
+    availability:
+      hint: "페이지에 표시되고 구조화된 데이터에 게시됩니다. 비워 두면 재고 있음."
+      label: "재고 상태"
+      options:
+        InStock: "재고 있음"
+        LimitedAvailability: "재고 한정"
+        MadeToOrder: "주문 제작"
+        PreOrder: "예약 주문"
+        PreSale: "사전 판매"
+        BackOrder: "입고 대기"
+        OutOfStock: "재고 없음"
+        SoldOut: "품절"
+        Discontinued: "단종"
+    availability_starts:
+      hint: "예약 주문, 사전 판매 또는 입고 대기인 경우: 제품을 구매할 수 있게 되는 날."
+      label: "구매 가능일"
+    awards:
+      hint: "조직의 수상 내역과 순위(예: Chambers Global 2026)로, 구조화된 데이터에 게시됩니다."
+      label:
+        one: "수상 내역"
+        other: "수상 내역"
     background:
       label: 배경 있음?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: 블록
     body:
       label: 본문
+    brand:
+      hint: "제품의 브랜드로, 구조화된 데이터에 게시됩니다."
+      label: "브랜드"
     breakpoints:
       hint: 화면 크기
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: 데스크탑에 표시되는 열 수
       label: 열
+    condition:
+      hint: "구조화된 데이터에 게시됩니다."
+      label: "상품 상태"
+      options:
+        NewCondition: "새 상품"
+        RefurbishedCondition: "리퍼비시"
+        UsedCondition: "중고"
+        DamagedCondition: "손상"
     contact:
       label:
         one: 연락처
         other: 연락처
+    contact_page:
+      hint: "지점을 소개하는 페이지로, 각 지점이 구조화된 데이터로 설명됩니다. 비워 두면 /contact 페이지를 사용합니다."
+      label: "연락처 페이지"
     contents:
       label: 콘텐츠
     controls:
@@ -447,6 +504,9 @@ admin:
         label: 위도
       lng:
         label: 경도
+    countries:
+      hint: "적용되는 국가."
+      label: "국가"
     credit:
       label: 크레딧
     cta:
@@ -458,10 +518,19 @@ admin:
         one: 데이터
         other: 데이터
     date:
+      expiry:
+        hint: "이 날짜 이후 첫 게시 때 페이지가 사이트에서 사라집니다. 채용 공고라면 Google 채용정보에도 종료일이 전달됩니다."
+        label: "만료일"
+      founded:
+        hint: "연도(1924) 또는 전체 날짜(1924-03-01)."
+        label: "설립일"
+        pattern: "연도(1924) 또는 날짜(1924-03-01)를 입력하세요."
       from: 시작일
       label: 날짜
       sale: 판매일
       to: 종료일
+    days_range:
+      pattern: "일수(2) 또는 범위(2-4)"
     description:
       hint:
         탭, 검색 결과 및 SMS/메시지/소셜 네트워크
@@ -497,6 +566,17 @@ admin:
         other: 문서
     draft:
       label: 초안
+    education:
+      category:
+        label: 유형
+        options:
+          certificate: 수료증
+          degree: 학위
+      label:
+        one: 학력
+        other: 학력
+      school: 교육 기관
+      title: 명칭
     email:
       label: 이메일
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: '파일 필드에만 해당 (예: .pdf, .doc, .docx)'
         label: 허용 확장자
+      action:
+        hint: 'Netlify Forms 또는 사이트 전체 전송 URL을 사용하려면 비워 두세요. 그 외에는 이 폼을 전송할 전체 URL이며, 이 값이 우선합니다 (예: Brevo는 https://xxxx.sibforms.com/serve/…, Formspree는 https://formspree.io/f/xxxx)'
+        label: 전송 URL
       autocomplete:
+        hint: '필드를 미리 채우기 위해 브라우저가 제안할 저장된 데이터를 지정합니다'
         label: 자동 완성
         options:
           city: 도시
@@ -556,10 +640,13 @@ admin:
           one: 필드
           other: 필드
       label: 양식
+      maxlength:
+        hint: '입력 필드와 텍스트 영역에만 해당 (예: 500)'
+        label: 최대 글자 수
       name:
-        hint: '폼과 함께 전송되는 식별자입니다. Netlify는 이 값으로 제출을 묶고 열 이름을 정합니다. 의도적으로 모든 언어에서 공유됩니다. 비워두면 레이블 또는 블록 위치에서 결정됩니다.'
+        hint: '폼과 함께 전송되는 식별자입니다. 다국어 사이트에서는 모든 언어에서 동일해야 합니다.'
         label: 이름
-        pattern: '소문자, 숫자, 하이픈 및 밑줄만 포함하며 공백, 악센트 또는 특수 문자는 포함하지 않음'
+        pattern: '영문자, 숫자, 하이픈 및 밑줄만 포함하며 공백, 악센트 또는 특수 문자는 포함하지 않음'
       options:
         hint: 선택 필드만
         label:
@@ -591,6 +678,10 @@ admin:
         large: 큰
         medium: 중간
         small: 작은
+    gtin:
+      hint: "제품 바코드 아래의 번호(EAN-13, UPC, EAN-8, ITF-14)로, 구조화된 데이터에 게시됩니다. Google은 이 번호로 여러 쇼핑몰에서 제품을 식별합니다."
+      label: "GTIN (EAN / UPC)"
+      pattern: "공백 없이 8, 12, 13 또는 14자리 숫자"
     head_office:
       hint: "주소와 연락처가 조직의 것인 장소. 아래에 직접 입력하려면 비워 두세요."
       label: "본사"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: 호칭
     icon:
-      hint: '아이콘 이름 (예: phone). https://lucide.dev/ 또는 https://icons.getbootstrap.com/ 참조'
+      all: '전체'
+      choose: '선택'
+      close: '닫기'
+      empty: '검색과 일치하는 아이콘이 없습니다'
+      hint: '아이콘 이름 (예: phone). https://lucide.dev/ 또는 사용 중인 아이콘 라이브러리 참조'
+      hint_picker: '설치된 아이콘:'
       label: 아이콘
+      remove: '아이콘 제거'
+      search: '이름 또는 키워드(영어)로 검색'
+      title: '아이콘 선택'
+      unknown: '이 이름의 설치된 아이콘이 없습니다'
     id:
       label: ID
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: '현재 페이지 언어와 다른 경우 언어 코드 입력 (예: ko)'
       label: 언어
+    languages:
+      hint: "그 사람이 업무에 사용하는 언어로, 구조화된 데이터에 게시됩니다."
+      hint_organization: "조직의 업무 언어로, 구조화된 데이터에 게시됩니다. 비워 두면 사이트의 언어가 사용됩니다."
+      label: "언어"
     lastname:
       label: 성
     layout:
@@ -702,8 +806,10 @@ admin:
         one: 링크
         other: 링크
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: '기본 언어로만 입력하세요. 문서: https://llmstxt.org/'
+    llms_sections:
+      hint: "이 섹션들의 페이지가 Markdown 형식으로 텍스트 뒤에 추가됩니다."
+      label: "섹션"
     location:
       label: 위치
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: 지도
     markers:
-      hint: 'JSON 좌표. 예: {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON 좌표. 예: [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: 마커
+    mpn:
+      hint: "제조업체 부품 번호(Manufacturer Part Number)로, 구조화된 데이터에 게시됩니다."
+      label: "MPN"
     newsletter:
       form:
         label: 양식
+    no_index:
+      hint: "검색 엔진에 이 페이지를 색인하지 말고 링크도 따라가지 않도록 요청하며, 사이트맵과 사이트 검색에서 제외합니다. 페이지는 계속 게시됩니다."
+      label: "색인 안 함"
     notes:
       hint: '텍스트의 단어를 노트에 연결하려면 "[\\*]"를 추가하세요. 노트와 "[\\*]"는 순서로 연결됩니다.'
       label:
         one: 노트
         other: 노트
+    number_of_employees:
+      hint: "조직의 인원으로, 구조화된 데이터에 게시됩니다. 숫자(200) 또는 범위(150-250)로 입력하세요."
+      label: "직원 수"
+      pattern: "숫자(200) 또는 범위(150-250)를 입력하세요."
     offer:
       label:
         one: 제안
@@ -735,8 +851,11 @@ admin:
         end: 끝
         start: 시작
     organization:
-      hint: "구조화된 데이터에 게시되는 조직 정보. 이름, 로고, 소셜 프로필은 사이트에서 가져옵니다: 사이트 제목, 헤더 로고, 소셜 메뉴."
+      hint: "구조화된 데이터에서 조직을 설명하는 방식: schema.org 유형, 검색엔진이 읽을 수 있는 로고, 다른 사이트의 프로필. 정식 명칭, 본사, 수상 내역 등 기본 정보는 설정 › 조직에서 설정합니다."
       label: "조직"
+    other_places:
+      hint: "조직의 다른 지점. 해당 주소가 본사 주소에 추가됩니다."
+      label: "기타 지점"
     parent:
       label: 상위 페이지
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: 플레이스홀더
     poster:
       label: 포스터
-      hint: 동영상용 플레이스홀더 이미지
+      hint: "동영상의 대표 이미지로, 검색 결과의 썸네일로도 사용됩니다."
     prefix:
       label: 접두사
     press:
@@ -759,8 +878,14 @@ admin:
       hint: '예: 300000 (300,000€의 경우)'
       label: 가격
       sold: 판매 가격
+    price_valid_until:
+      hint: "가격의 마지막 날(예: 할인 종료일). 가격 아래에 표시되고 그날까지 구조화된 데이터에 게시됩니다."
+      label: "가격 유효 기간"
     quote:
       label: 인용
+    rating:
+      hint: "1~5점 평점, 소수점 입력 가능 (예: 4.5)"
+      label: 평점
     ratio:
       hint: 미디어의 종횡비 (1 = 정사각형)
       label: 비율
@@ -840,22 +965,67 @@ admin:
       label: 임대됨?
     required:
       label: 필수
+    return_category:
+      label: "정책 유형"
+      options:
+        MerchantReturnFiniteReturnWindow: "정해진 기간 내 반품"
+        MerchantReturnUnlimitedWindow: "기간 제한 없는 반품"
+        MerchantReturnNotPermitted: "반품 불가"
+    return_days:
+      label: "반품 기간(일)"
+    return_fees:
+      label: "반품 비용"
+      options:
+        FreeReturn: "무료"
+        ReturnFeesCustomerResponsibility: "고객 부담"
+        ReturnShippingFees: "고정 반품 배송비"
+    return_fees_amount:
+      hint: "사이트 통화 기준."
+      label: "반품 배송비 금액"
+    return_methods:
+      label: "반품 방법"
+      options:
+        ReturnByMail: "우편"
+        ReturnInStore: "매장"
+        ReturnAtKiosk: "키오스크 또는 픽업 장소"
+    return_policy:
+      hint: "온라인 판매 사이트용: 모든 제품에 대해 한 번만 입력하며 구조화된 데이터에 게시됩니다. 유형과 국가, 정책을 설명하는 페이지 또는 둘 다 입력하세요."
+      label: "반품 정책"
+    return_refund:
+      label: "환불"
+      options:
+        FullRefund: "전액 환불"
+        ExchangeRefund: "교환"
+        StoreCreditRefund: "적립금"
+    return_url:
+      hint: "사이트 경로(/terms/) 또는 전체 URL."
+      label: "반품 정책 페이지"
+    same_as:
+      hint: "다른 사이트에서 조직을 소개하는 페이지(Chambers 또는 Legal 500 프로필, 위키백과, 위키데이터 등). 검색엔진이 조직을 식별하는 데 도움이 됩니다. 소셜 프로필은 소셜 메뉴에서 가져옵니다."
+      label:
+        one: "외부 프로필"
+        other: "외부 프로필"
     schema_email:
       hint: "구조화된 데이터에 이메일 주소를 포함합니다. 자동 수집을 줄이려면 끄십시오."
       label: "이메일 주소를 공개할까요?"
     schema:
       hint: "이 페이지가 구조화된 데이터에서 스스로를 설명하는 방식입니다."
       label: "구조화된 데이터"
+    schema_logo:
+      hint: "헤더 로고가 SVG이거나 작은 경우 검색엔진용 로고: 흰색 배경에서도 잘 보이는 112 × 112 px 이상의 PNG 또는 JPG. 비워 두면 헤더 로고를 사용합니다."
+      label: "검색엔진용 로고"
     schema_type:
       options:
         Organization: "조직 (일반)"
         Corporation: "회사"
         LocalBusiness: "지역 사업체"
         ProfessionalService: "전문 서비스"
-        LegalService: "법률 서비스"
-        MedicalOrganization: "의료 기관"
         EducationalOrganization: "교육 기관"
         NGO: "NGO / 비영리 단체"
+        GovernmentOrganization: "정부 기관 / 공공 기관"
+        NewsMediaOrganization: "언론사 / 뉴스 미디어"
+        ResearchOrganization: "연구 기관"
+        SportsOrganization: "스포츠 클럽 / 단체"
         Place: "장소 (일반)"
         LandmarksOrHistoricalBuildings: "랜드마크 또는 역사적 건물"
         TouristAttraction: "관광 명소"
@@ -890,12 +1060,50 @@ admin:
         selection: 직접 선택
         taxonomies: 분류로 필터링
         toplevel: 최상위 페이지
+    seo:
+      label: "SEO – 검색 엔진 최적화"
+      hint: "선택 사항. 검색 결과와 링크 미리보기에서 페이지의 제목, 설명, 이미지를 대체하며 페이지 자체는 바뀌지 않습니다."
+      title:
+        label: "SEO 제목"
+        hint: "브라우저 탭, 검색 결과, 링크 미리보기에 표시되는 제목으로 뒤에 사이트 이름이 붙습니다. 전체 약 30자. 비워 두면 페이지 제목을 사용합니다."
+      description:
+        label: "SEO 설명"
+        hint: "검색 결과와 링크 미리보기에서 제목 아래에 표시되는 텍스트, 약 80자. 비워 두면 페이지 설명을 사용합니다."
+      image:
+        label: "공유 이미지"
+        hint: "소셜 네트워크와 메신저 미리보기 이미지로, 1200 × 630 px로 잘립니다. 비워 두면 주요 이미지를 사용합니다."
+    shipping:
+      hint: "온라인 판매 사이트용: 모든 제품에 대해 한 번만 입력하며 구조화된 데이터에 게시됩니다."
+      label: "배송"
+    shipping_free_above:
+      hint: "이 주문 금액부터 배송이 무료입니다."
+      label: "무료 배송 기준 금액"
+    shipping_handling:
+      hint: "주문이 출고되기 전까지: 숫자(1) 또는 범위(0-2)."
+      label: "출고 준비 기간(일)"
+    shipping_price:
+      hint: "무료 배송은 0."
+      label: "가격"
+    shipping_rates:
+      hint: "목적지마다 하나씩. 국가가 없는 요금은 모든 지역에 적용됩니다."
+      label:
+        one: "배송비"
+        other: "배송비"
+    shipping_transit:
+      hint: "숫자(2) 또는 범위(2-4)."
+      label: "배송 기간(일)"
     show_more:
       hint: 더 많은 항목을 보기 위한 버튼 표시
       label: 더 보기?
     show_places:
       hint: 이미 저장된 장소가 있는 경우에만 (아래 마커가 비활성화됩니다)
       label: 등록된 모든 장소 표시?
+    sku:
+      hint: "제품의 내부 관리 코드(Stock Keeping Unit)로, 페이지에 표시되고 구조화된 데이터에 게시됩니다."
+      label: "SKU"
+    slogan:
+      hint: "조직의 슬로건으로, 구조화된 데이터에 게시됩니다."
+      label: "슬로건"
     slug:
       hint: 제목으로 자동화하려면 비워 두세요. **SEO 영향에 주의하세요.**
       label: 슬러그
@@ -946,6 +1154,9 @@ admin:
       label: 요약
     surtitle:
       label: 상위 제목
+    tax_id:
+      hint: "조직의 세금 식별 번호(프랑스에서는 SIREN 번호)."
+      label: "세금 식별 번호"
     text:
       label: 텍스트
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: 값
+    vat_id:
+      hint: "부가가치세(VAT) 번호, 예: FR12345678901"
+      label: "VAT 번호"
     vertical_align:
       hint: 텍스트의 수직 정렬
       label: 수직 정렬
@@ -981,6 +1195,9 @@ admin:
         end: 끝
         start: 시작
     video:
+      description:
+        label: "설명"
+        hint: "검색 엔진을 위한 동영상 내용 설명입니다."
       embed:
         label: 임베드 비디오
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: 플랫폼
         hint: 비디오가 위치한 플랫폼
+      title:
+        label: "제목"
+        hint: "스크린 리더가 읽고 검색 엔진에 표시되는 동영상 이름입니다. 최대 60자."
+        pattern: "최대 60자"
       webm:
         label: WEBM
         hint: WEBM 동영상 파일
@@ -1027,6 +1248,8 @@ admin:
     blocks: 블록 – 각 블록 유형의 기본 레이아웃 및 모양
     credit: 사이트 하단의 크레딧
     footer: 사이트 하단의 정보 텍스트
+    llms: 'GEO – 언어 모델용 사이트 색인 (llms.txt)'
+    llms_full: 'GEO – 언어 모델용 사이트 전체 텍스트 (llms-full.txt)'
     nav:
       footer:
         primary: "푸터 – 기본 내비게이션"
@@ -1041,9 +1264,10 @@ admin:
       primary: 기본 내비게이션
       secondary: 보조 내비게이션
       social: 소셜 내비게이션
-    schema: "구조화된 데이터 – 조직 및 schema.org"
+    organization: "조직 – 기본 정보, 지점, 수상 내역"
+    schema: "구조화된 데이터 – schema.org"
     seo:
-      label: 글로벌 SEO
+      label: 'SEO – 검색 엔진용 사이트 메타데이터'
       title: 웹사이트 이름
   group:
     year: 년

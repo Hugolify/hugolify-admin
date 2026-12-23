@@ -1,0 +1,22 @@
+{{- $itemUi := dict "ui" (slice "align" "offset" "vertical_align" "is_darken" "is_card" "background_color" "color") -}}
+{{/* A push carries a full-width media like the hero: its video gets the mobile sources
+     that commons/video.html already renders */}}
+{{- $video := dict "video" (dict "has_mobile" true) -}}
+{{- $subfields := slice "surtitle" "title" "text" "cta" "image" $video $itemUi -}}
+{{- $items := dict "items" (dict "name" "pushes" "fields" $subfields) -}}
+{{- $layouts := partial "admin/func/GetLayouts.html" (slice "grid" "carousel") -}}
+{{- $uiFields := site.Params.admin.fields.ui.fields | append (dict "layout" $layouts) "scrollsnap" -}}
+{{- if in $layouts "carousel" -}}
+  {{- $uiFields = $uiFields | append "carousel" -}}
+{{- end -}}
+{{- $uiFields = $uiFields | append "column_simple" -}}
+{{- $ui := dict "ui" $uiFields -}}
+
+{{- $fields := slice 
+  "heading" 
+  $items 
+  $ui -}}
+
+{{- $fields = partial "admin/func/GetFields.html" (dict "block" . "fields" $fields) -}}
+
+{{- return $fields -}}

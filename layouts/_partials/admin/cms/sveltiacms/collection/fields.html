@@ -1,0 +1,108 @@
+{{/*
+  The fields of a Sveltia CMS collection, rebuilt with their variable types in
+  the `fieldsets` of the config. Called by collection/convert.yml on the
+  collection, and by itself through every option that holds fields (`fields`,
+  `types`, `files`, `index_file`, `field`), so a list of variable types is
+  found at any depth. The seo field becomes a SEO field on the way (seo.html),
+  and the fields of an entry are split into tabs, its `field_groups`, after
+  the groups shared by every CMS (admin/func/GetFieldGroups.html).
+
+  Why
+  ---
+  The block field of every collection used to carry the whole list of block
+  types: 35 to 45 of them, over 90 % of the config, the same in each
+  collection and index file. Since Sveltia CMS 5.11, the `types` of a List or
+  Object field can include a fieldset, each Object field of which becomes a
+  variable type, as if written in place.
+
+  The hero came next: the same object in every collection and index file,
+  about 5.7 KB each, 40 % of what the collections still held. The `fields` of
+  an Object field can include a fieldset too.
+
+  How
+  ---
+  The list of types goes to the store, named after its field (`blocks`), or
+  `blocks-2` for a field of the same name offering other types (see
+  admin/func/ShareDefinition.html), and the field keeps an include:
+  `types: [{ include: blocks }]`. Sveltia CMS only takes an Object field with
+  subfields as an included type, so a list holding anything else stays where
+  it is.
+
+  The subfields of a shared object of an entry (`$shared`: the hero) go to the
+  store the same way, and the object keeps its own options with an include:
+  `fields: [{ include: hero }]`. Only at the first level of an entry, so a
+  block type named `hero` stays whole in the block types.
+
+  Input  : dict
+    fields     (slice)   collections, files, fields or variable types
+    store      (Scratch) where the lists of types go, written once as
+                         fieldsets by cms/sveltiacms/fieldsets.yml
+    collection (string)  the key of the collection under admin.collections,
+                         for its field groups
+    entries    (boolean) true when the items are entries: collections, the
+                         files of a collection, its index file
+    entry      (boolean) true when the items are the fields of an entry
+  Output : slice — the same list, rebuilt
+*/}}
+{{- $store := .store -}}
+{{- $collection := .collection -}}
+{{- $entries := .entries | default false -}}
+{{- $entry := .entry | default false -}}
+{{- $lists := slice "fields" "types" "files" -}}
+{{- $single := slice "field" "index_file" -}}
+{{- /* Object fields of an entry whose subfields are written once */ -}}
+{{- $shared := slice "hero" -}}
+
+{{- $items := slice -}}
+{{- range .fields -}}
+  {{- $item := . -}}
+  {{- if reflect.IsMap . -}}
+    {{- $item = dict -}}
+    {{- range $key, $value := . -}}
+      {{- $args := dict
+        "store" $store
+        "collection" $collection
+        "entries" (in (slice "files" "index_file") $key)
+        "entry" (and $entries (eq $key "fields")) -}}
+      {{- if and (in $lists $key) (reflect.IsSlice $value) -}}
+        {{- $value = partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" $value)) -}}
+      {{- else if and (in $single $key) (reflect.IsMap $value) -}}
+        {{- $value = index (partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" (slice $value)))) 0 -}}
+      {{- end -}}
+      {{- /* The fields of an entry shown as tabs, see GetFieldGroups.html */ -}}
+      {{- if and $args.entry (reflect.IsSlice $value) -}}
+        {{- with partial "admin/func/GetFieldGroups.html" (dict "fields" $value "collection" $collection) -}}
+          {{- $key = "field_groups" -}}
+          {{- $value = . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $item = merge $item (dict $key $value) -}}
+    {{- end -}}
+
+    {{- /* The seo field becomes a SEO field, see seo.html */ -}}
+    {{- if and (eq $item.widget "object") (eq $item.name "seo") -}}
+      {{- $item = partial "admin/cms/sveltiacms/collection/seo.html" $item -}}
+    {{- end -}}
+
+    {{- if and $entry (eq $item.widget "object") (in $shared $item.name) (reflect.IsSlice $item.fields) $item.fields -}}
+      {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $item.name "definition" $item.fields "key" "fieldsets" "store" $store) -}}
+      {{- $item = merge $item (dict "fields" (slice (dict "include" $fieldset))) -}}
+    {{- end -}}
+
+    {{- if and (in (slice "list" "object") $item.widget) (reflect.IsSlice $item.types) $item.types -}}
+      {{- $includable := true -}}
+      {{- range $item.types -}}
+        {{- if not (and (reflect.IsMap .) (eq .widget "object") (reflect.IsSlice .fields)) -}}
+          {{- $includable = false -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if $includable -}}
+        {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" ($item.name | default "types") "definition" $item.types "key" "fieldsets" "store" $store) -}}
+        {{- $item = merge $item (dict "types" (slice (dict "include" $fieldset))) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+
+{{- return $items -}}

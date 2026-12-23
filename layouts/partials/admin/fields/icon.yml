@@ -1,8 +1,0 @@
-{{- $args := dict 
-  "label" (i18n "admin.fields.icon.label")
-  "hint" (i18n "admin.fields.icon.hint")
-  "name" "icon"
-  "i18n" "duplicate"
-  -}}
-
-{{ partial "admin/widgets/string.js" $args }}

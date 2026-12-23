@@ -1,0 +1,62 @@
+backend:
+  branch: {{ site.Params.admin.branch | default "main" }}
+  name: {{ site.Params.admin.git | default site.Params.admin.name | default "github" }}
+  {{ with site.Params.admin.repo }}
+  repo: {{ . }}
+  {{ end }}
+
+  {{- $skip_ci := true }}
+  {{- if isset site.Params.admin "skip_ci" }}
+    {{- $skip_ci = site.Params.admin.skip_ci }}
+  {{- end }}
+  skip_ci: {{ $skip_ci }}
+
+{{- with site.Params.admin.auth }}
+  {{- with .base_url }}
+  base_url: {{ . }}
+  {{- end }}
+  {{- with .app_id }}
+  app_id: {{ . }}
+  {{- end }}
+  {{- with .auth_type }}
+  auth_type: {{ . }}
+  {{- end }}
+  {{- with .api_root }}
+  api_root: {{ . }}
+  {{- end }}
+  {{- with .auth_endpoint }}
+  auth_endpoint: {{ . }}
+  {{- end }}
+{{- end }}
+
+app_title: {{ site.Params.admin.title | default "Hugolify CMS" }}
+display_url: {{ site.BaseURL }}
+
+{{ partial "admin/cms/sveltiacms/i18n.yml" . }}
+
+local_backend: {{ site.Params.admin.local_backend | default true }}
+locale: {{ site.Params.admin.locale | default site.Language.Lang | default "en" }}
+{{- /* Absolute, like the stylesheets: Netlify serves the admin at /admin without the trailing
+       slash, where a relative path points to /assets/ */}}
+logo:
+  src: /admin/assets/logo-picto.svg
+  show_in_header: true
+{{- /* A mode, or an object with `type`, `stages`, `direct_publish`… */}}
+publish_mode: {{ site.Params.admin.publish_mode | default "simple" | jsonify }}
+
+{{ partial "admin/cms/sveltiacms/media.yml" . }}
+
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: unicode
+  clean_accents: false
+  sanitize_replacement: "-"
+
+{{- /* The lists of variable types of the collections (the block types) and
+  the subfields of their hero, gathered in the store by
+  collection/convert.yml, then written once as fieldsets */}}
+{{- $store := newScratch }}
+{{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true "store" $store) }}
+{{ partial "admin/cms/sveltiacms/fieldsets.yml" $store }}

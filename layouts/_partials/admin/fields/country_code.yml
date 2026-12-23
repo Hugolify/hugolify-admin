@@ -1,0 +1,22 @@
+{{/* Country of an address, stored as its ISO 3166-1 alpha-2 code (FR, ES,
+     BE…) — what schema.org reads as the addressCountry — and shown under
+     its name in the language of the page. Listed by
+     func/GetCountryCodes.html and named by the theme, see
+     func/GetNamedOptions.html. Duplicated rather than translated: a
+     country has one code. */}}
+{{- $select := partial "admin/func/GetNamedOptions.html" (dict
+  "field" .
+  "codes" "admin/func/GetCountryCodes.html"
+  "name" "func/GetCountryName.html"
+) -}}
+
+{{- $args := dict
+  "label" (i18n "admin.fields.address.country_code.label")
+  "hint" (i18n "admin.fields.address.country_code.hint")
+  "name" "country_code"
+  "options" $select.options
+  "label_options" $select.labels
+  "i18n" "duplicate"
+  -}}
+
+{{ partial "admin/widgets/select.js" $args }}

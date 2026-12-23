@@ -169,6 +169,11 @@ admin:
       label:
         one: Etiket
         other: Etiketler
+    menus:
+      _description: Tüm menüler
+      label:
+        one: Menü
+        other: Menüler
     pages:
       _description: Tüm sayfalar
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: Etiket
         other: Etiketler
+  field_groups:
+    content:
+      label: "İçerik"
+    relations:
+      label: "İlişkiler"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: Ülke
       country_code:
-        hint: "ISO 3166-1 alpha-2 ülke kodu (FR, ES, BE…), yapılandırılmış veriler tarafından kullanılır. Yukarıdaki Ülke alanı görüntülenen etiket olarak kalır."
-        label: "Ülke kodu"
+        hint: "Sayfanın dilinde gösterilir ve yapılandırılmış verilerde ISO kodu (FR, ES, BE…) olarak yayımlanır."
+        label: "Ülke"
         pattern: "İki harf, ISO 3166-1 alpha-2 kodu (FR, ES, BE…)."
       label: Adres
       street:
@@ -330,6 +342,16 @@ admin:
         center: Orta
         end: Son
         start: Başlangıç
+    alternate_name:
+      hint: "Kuruluşun diğer adları: daha kısa bir ad, bir kısaltma, eski bir ad. Arama motorları site başlığı yerine bunlardan birini gösterebilir."
+      label:
+        one: "Alternatif ad"
+        other: "Alternatif adlar"
+    area_served:
+      hint: "Kuruluşun faaliyet gösterdiği yerler, yapılandırılmış verilerde yazıldığı gibi yayımlanır: ülke kodları (FR, DE), bölgeler, Worldwide…"
+      label:
+        one: "Hizmet bölgesi"
+        other: "Hizmet bölgeleri"
     arguments:
       label:
         one: Argüman
@@ -348,6 +370,27 @@ admin:
       label: Yazar
     autoplay:
       label: Otomatik Oynat
+    availability:
+      hint: "Sayfada gösterilir ve yapılandırılmış verilerde yayımlanır. Boş: stokta."
+      label: "Stok durumu"
+      options:
+        InStock: "Stokta"
+        LimitedAvailability: "Sınırlı stok"
+        MadeToOrder: "Siparişe özel üretim"
+        PreOrder: "Ön sipariş"
+        PreSale: "Ön satış"
+        BackOrder: "Tedarik bekleniyor"
+        OutOfStock: "Stokta yok"
+        SoldOut: "Tükendi"
+        Discontinued: "Üretimi durduruldu"
+    availability_starts:
+      hint: "Ön sipariş, ön satış veya tedarik bekleniyor: ürünün mevcut olacağı gün."
+      label: "Şu tarihten itibaren mevcut"
+    awards:
+      hint: "Kuruluşun ödülleri ve sıralamaları (ör. Chambers Global 2026), yapılandırılmış verilerde yayımlanır."
+      label:
+        one: "Ödül"
+        other: "Ödüller"
     background:
       label: Arka planlı mı?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Bloklar
     body:
       label: Gövde
+    brand:
+      hint: "Ürünün markası, yapılandırılmış verilerde yayımlanır."
+      label: "Marka"
     breakpoints:
       hint: Ekran boyutu
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Masaüstünde görüntülenen sütun sayısı
       label: Sütun
+    condition:
+      hint: "Yapılandırılmış verilerde yayımlanır."
+      label: "Durum"
+      options:
+        NewCondition: "Yeni"
+        RefurbishedCondition: "Yenilenmiş"
+        UsedCondition: "İkinci el"
+        DamagedCondition: "Hasarlı"
     contact:
       label:
         one: İletişim
         other: İletişimler
+    contact_page:
+      hint: "Ofisleri tanıtan sayfa: her biri orada yapılandırılmış verilerde açıklanır. /contact sayfası için boş bırakın."
+      label: "İletişim sayfası"
     contents:
       label: İçerikler
     controls:
@@ -447,21 +504,33 @@ admin:
         label: Enlem
       lng:
         label: Boylam
+    countries:
+      hint: "Geçerli olduğu ülkeler."
+      label: "Ülkeler"
     credit:
       label: Kredi
     cta:
       label:
         one: CTA
-        other: CTA'lar
+        other: CTA’lar
     datas:
       label:
         one: Veri
         other: Veriler
     date:
+      expiry:
+        hint: "Sayfa, bu tarihten sonraki ilk yayında siteden kalkar; iş ilanlarında Google İş İlanları da bitiş tarihini bilir."
+        label: "Son geçerlilik tarihi"
+      founded:
+        hint: "Bir yıl (1924) veya tam bir tarih (1924-03-01)."
+        label: "Kuruluş tarihi"
+        pattern: "Bir yıl (1924) veya bir tarih (1924-03-01) girin."
       from: Başlangıç
       label: Tarih
       sale: Satış tarihi
       to: Bitiş
+    days_range:
+      pattern: "Gün sayısı (2) veya aralık (2-4)"
     description:
       hint:
         Sekmelerde, arama sonuçlarında ve SMS/Mesajlar/Sosyal ağ önizlemelerinde görüntülenir
@@ -497,6 +566,17 @@ admin:
         other: Belge
     draft:
       label: Taslak
+    education:
+      category:
+        label: Tür
+        options:
+          certificate: Sertifika
+          degree: Diploma
+      label:
+        one: Eğitim
+        other: Eğitim
+      school: Eğitim kurumu
+      title: Ad
     email:
       label: E-posta
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Yalnızca dosya alanları için (ör.: .pdf, .doc, .docx)'
         label: Kabul edilen uzantılar
+      action:
+        hint: 'Netlify Forms veya tüm site için tanımlı gönderim URL’si için boş bırakın. Aksi halde bu formun gönderildiği tam URL, önceliklidir (ör.: Brevo için https://xxxx.sibforms.com/serve/…, Formspree için https://formspree.io/f/xxxx)'
+        label: Gönderim URL’si
       autocomplete:
+        hint: 'Tarayıcıya alanı doldurmak için hangi kayıtlı verileri önereceğini belirtir'
         label: Otomatik Tamamlama
         options:
           city: Şehir
@@ -556,10 +640,13 @@ admin:
           one: Alan
           other: Alanlar
       label: Form
+      maxlength:
+        hint: 'Yalnızca giriş alanları ve metin alanları için (ör.: 500)'
+        label: Azami karakter sayısı
       name:
-        hint: 'Formla birlikte gönderilen tanımlayıcı: Netlify gönderimleri gruplamak ve sütunları adlandırmak için bunu kullanır. Bilinçli olarak tüm diller arasında paylaşılır. Boş bırakılırsa etiketten veya bloğun konumundan türetilir.'
+        hint: 'Formla birlikte gönderilen tanımlayıcı. Çok dilli bir sitede tüm dillerde aynı olmalıdır.'
         label: İsim
-        pattern: 'Sadece küçük harfler, sayılar, tireler ve alt çizgiler içerir, boşluk, aksan veya özel karakterler içermez'
+        pattern: 'Sadece harfler, sayılar, tireler ve alt çizgiler içerir, boşluk, aksan veya özel karakterler içermez'
       options:
         hint: Sadece seçim alanları için
         label:
@@ -591,6 +678,10 @@ admin:
         large: Büyük
         medium: Orta
         small: Küçük
+    gtin:
+      hint: "Ürünün barkodunun altındaki numara (EAN-13, UPC, EAN-8, ITF-14), yapılandırılmış verilerde yayımlanır: Google ürünü mağazalar arasında bununla tanır."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 veya 14 rakam, boşluksuz"
     head_office:
       hint: "Adresi ve iletişim bilgileri kuruluşa ait olan yer. Aşağıda doldurmak için boş bırakın."
       label: "Merkez ofis"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Hitap
     icon:
-      hint: 'İkon adı (örn. phone). Bkz. https://lucide.dev/ veya https://icons.getbootstrap.com/'
+      all: 'Tümü'
+      choose: 'Seç'
+      close: 'Kapat'
+      empty: 'Bu aramayla eşleşen simge yok'
+      hint: 'İkon adı (örn. phone). Bkz. https://lucide.dev/ veya kullandığınız ikon kütüphanesi'
+      hint_picker: 'Yüklü simgeler:'
       label: İkon
+      remove: 'Simgeyi kaldır'
+      search: 'Ada veya anahtar kelimeye göre ara (İngilizce)'
+      title: 'Simge seçin'
+      unknown: 'Bu ada sahip yüklü simge yok'
     id:
       label: Kimlik
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: Geçerli sayfa dilinden farklıysa dil kodunu girin (örn. tr)
       label: Dil
+    languages:
+      hint: "Kişinin çalıştığı diller, yapılandırılmış verilerde yayımlanır."
+      hint_organization: "Kuruluşun çalışma dilleri, yapılandırılmış verilerde yayımlanır. Boş bırakılırsa: sitenin dilleri."
+      label: "Diller"
     lastname:
       label: Soyad
     layout:
@@ -702,8 +806,10 @@ admin:
         one: Bağlantı
         other: Bağlantılar
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Yalnızca varsayılan dilde doldurun. Belgeler: https://llmstxt.org/'
+    llms_sections:
+      hint: "Bu bölümlerin sayfaları metnin ardından Markdown olarak eklenir."
+      label: "Bölümler"
     location:
       label: Konum
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: Harita
     markers:
-      hint: 'JSON koordinatları. örn. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON koordinatları. örn. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: İşaretçiler
+    mpn:
+      hint: "Üreticinin parça numarası (Manufacturer Part Number), yapılandırılmış verilerde yayımlanır."
+      label: "MPN"
     newsletter:
       form:
         label: Form
+    no_index:
+      hint: "Arama motorlarından bu sayfayı dizine eklememelerini ve bağlantılarını izlememelerini ister, sayfayı site haritasından ve site içi aramadan çıkarır. Sayfa yayında kalır."
+      label: "Dizine ekleme"
     notes:
       hint: 'Metindeki bir kelimeyi bir nota bağlamak için sonuna "[\*]" ekleyin. Notlar ve "[\*]" sıralarına göre bağlanır.'
       label:
         one: Not
         other: Notlar
+    number_of_employees:
+      hint: "Kuruluştaki kişi sayısı, yapılandırılmış verilerde yayımlanır: bir sayı (200) veya bir aralık (150-250)."
+      label: "Çalışan sayısı"
+      pattern: "Bir sayı (200) veya bir aralık (150-250)."
     offer:
       label:
         one: Teklif
@@ -735,13 +851,16 @@ admin:
         end: Son
         start: Başlangıç
     organization:
-      hint: "Yapılandırılmış verilerde yayımlanan kuruluş kimliği. Ad, logo ve sosyal profiller siteden alınır: sitenin başlığı, üst bilgideki logo ve sosyal menü."
+      hint: "Kuruluşun yapılandırılmış verilerde nasıl tanımlandığı: schema.org türü, arama motorlarının okuyabildiği bir logo, diğer sitelerdeki profilleri. Kimliği — ticari unvan, merkez ofis, ödüller… — Yapılandırma › Kuruluş bölümünde ayarlanır."
       label: "Kuruluş"
+    other_places:
+      hint: "Kuruluşun diğer yerleri: adresleri merkez ofisin adresine eklenir."
+      label: "Diğer yerler"
     parent:
       label: Üst sayfa
     pdf:
       label: PDF
-      hint: 'Göndermeden önce PDF''i sıkıştırın: https://www.adobe.com/fr/acrobat/online/compress-pdf.html'
+      hint: 'Göndermeden önce PDF’i sıkıştırın: https://www.adobe.com/fr/acrobat/online/compress-pdf.html'
     phone:
       label: Telefon Numarası
       hint: 'Uluslararası format, örn. +33 1 23 45 67 89'
@@ -749,7 +868,7 @@ admin:
       label: Yer Tutucu
     poster:
       label: Poster
-      hint: Video için poster resmi
+      hint: "Videonun kapak görseli, arama sonuçlarındaki küçük resmi olarak da kullanılır."
     prefix:
       label: Önek
     press:
@@ -759,8 +878,14 @@ admin:
       hint: 'örn. 300000 (300 000 TL için)'
       label: Fiyat
       sold: Satış fiyatı
+    price_valid_until:
+      hint: "Fiyatın son günü, örneğin bir kampanyanın sonu: fiyatın altında gösterilir ve o güne kadar yapılandırılmış verilerde yayımlanır."
+      label: "Fiyat şu tarihe kadar geçerli"
     quote:
       label: Alıntı
+    rating:
+      hint: 1 ile 5 arası puan, ondalık girilebilir (ör. 4.5)
+      label: Puan
     ratio:
       hint: Medyanın en boy oranı (1 = kare)
       label: Oran
@@ -840,22 +965,67 @@ admin:
       label: Kira?
     required:
       label: Gerekli
+    return_category:
+      label: "Politika türü"
+      options:
+        MerchantReturnFiniteReturnWindow: "Belirli gün içinde iade"
+        MerchantReturnUnlimitedWindow: "Süre sınırı olmadan iade"
+        MerchantReturnNotPermitted: "İade kabul edilmez"
+    return_days:
+      label: "Gün cinsinden iade süresi"
+    return_fees:
+      label: "İade ücretleri"
+      options:
+        FreeReturn: "Ücretsiz"
+        ReturnFeesCustomerResponsibility: "Müşteriye ait"
+        ReturnShippingFees: "Sabit iade kargo ücreti"
+    return_fees_amount:
+      hint: "Sitenin para biriminde."
+      label: "İade kargo ücreti tutarı"
+    return_methods:
+      label: "İade yöntemleri"
+      options:
+        ReturnByMail: "Posta ile"
+        ReturnInStore: "Mağazada"
+        ReturnAtKiosk: "Otomatta veya teslim noktasında"
+    return_policy:
+      hint: "Çevrimiçi satış yapan bir site için: tüm ürünler için bir kez belirtilir, yapılandırılmış verilerde yayımlanır. Türünü ve ülkeleri, onu açıklayan sayfayı ya da ikisini birden girin."
+      label: "İade politikası"
+    return_refund:
+      label: "Geri ödeme"
+      options:
+        FullRefund: "Tam geri ödeme"
+        ExchangeRefund: "Değişim"
+        StoreCreditRefund: "Mağaza kredisi"
+    return_url:
+      hint: "Sitenin bir yolu (/kosullar/) veya tam bir URL."
+      label: "İade politikası sayfası"
+    same_as:
+      hint: "Kuruluşu başka sitelerde tanıtan sayfalar: Chambers veya Legal 500 profili, Vikipedi, Vikiveri… Arama motorlarının onu tanımasına yardımcı olur. Sosyal profiller sosyal menüden alınır."
+      label:
+        one: "Harici profil"
+        other: "Harici profiller"
     schema_email:
       hint: "E-posta adreslerini yapılandırılmış verilere ekler. Otomatik toplamayı sınırlamak için kapatın."
       label: "E-posta adresleri yayımlansın mı?"
     schema:
       hint: "Bu sayfanın yapılandırılmış verilerde kendini nasıl tanımladığı."
       label: "Yapılandırılmış veriler"
+    schema_logo:
+      hint: "Başlıktaki logo SVG veya küçükse arama motorları için: beyaz arka planda okunaklı, en az 112 × 112 px boyutunda bir PNG veya JPG. Başlık logosunu kullanmak için boş bırakın."
+      label: "Arama motorları için logo"
     schema_type:
       options:
         Organization: "Kuruluş (genel)"
         Corporation: "Şirket"
         LocalBusiness: "Yerel işletme"
         ProfessionalService: "Profesyonel hizmet"
-        LegalService: "Hukuki hizmet"
-        MedicalOrganization: "Sağlık kuruluşu"
         EducationalOrganization: "Eğitim kurumu"
         NGO: "STK / dernek"
+        GovernmentOrganization: "Kamu kurumu"
+        NewsMediaOrganization: "Haber medyası / basın"
+        ResearchOrganization: "Araştırma kuruluşu"
+        SportsOrganization: "Spor kulübü / kuruluşu"
         Place: "Yer (genel)"
         LandmarksOrHistoricalBuildings: "Simge yapı veya tarihi bina"
         TouristAttraction: "Turistik cazibe"
@@ -890,12 +1060,50 @@ admin:
         selection: Manuel seçim
         taxonomies: Taksonomiye göre filtrele
         toplevel: Birinci düzey sayfalar
+    seo:
+      label: "SEO – Arama motoru optimizasyonu"
+      hint: "İsteğe bağlı. Sayfanın başlığını, açıklamasını ve görselini arama sonuçlarında ve bağlantı önizlemelerinde değiştirir; sayfanın kendisini değiştirmez."
+      title:
+        label: "SEO başlığı"
+        hint: "Tarayıcı sekmesinde, arama sonuçlarında ve bağlantı önizlemelerinde görünen başlık; ardından site adı eklenir: toplamda yaklaşık 60 karakter. Sayfa başlığını kullanmak için boş bırakın."
+      description:
+        label: "SEO açıklaması"
+        hint: "Arama sonuçlarında ve bağlantı önizlemelerinde başlığın altında görünen metin, yaklaşık 150–160 karakter. Sayfa açıklamasını kullanmak için boş bırakın."
+      image:
+        label: "Paylaşım görseli"
+        hint: "Sosyal ağlarda ve mesajlaşma uygulamalarında önizleme görseli, 1200 × 630 px olarak kırpılır. Ana resmi kullanmak için boş bırakın."
+    shipping:
+      hint: "Çevrimiçi satış yapan bir site için: tüm ürünler için bir kez belirtilir, yapılandırılmış verilerde yayımlanır."
+      label: "Kargo"
+    shipping_free_above:
+      hint: "Kargonun ücretsiz olduğu sipariş tutarı."
+      label: "Şu tutardan itibaren ücretsiz"
+    shipping_handling:
+      hint: "Sipariş gönderilmeden önce: bir sayı (1) veya bir aralık (0-2)."
+      label: "Gün cinsinden hazırlık süresi"
+    shipping_price:
+      hint: "Ücretsiz kargo için 0."
+      label: "Fiyat"
+    shipping_rates:
+      hint: "Her varış yeri için bir tane. Ülkesiz bir ücret her yerde geçerlidir."
+      label:
+        one: "Kargo ücreti"
+        other: "Kargo ücretleri"
+    shipping_transit:
+      hint: "Bir sayı (2) veya bir aralık (2-4)."
+      label: "Gün cinsinden taşıma süresi"
     show_more:
       hint: Daha fazla öğe görmek için bir düğme gösterir
       label: Daha fazla göster?
     show_places:
       hint: Sadece zaten kayıtlı yerleriniz varsa (bu aşağıdaki işaretçiyi devre dışı bırakır)
       label: Tüm kayıtlı yerleri göster?
+    sku:
+      hint: "Ürünün dahili stok kodu (Stock Keeping Unit), sayfada gösterilir ve yapılandırılmış verilerde yayımlanır."
+      label: "SKU"
+    slogan:
+      hint: "Kuruluşun sloganı, yapılandırılmış verilerde yayımlanır."
+      label: "Slogan"
     slug:
       hint: Başlıkla otomatikleştirmek için boş bırakın. **SEO etkisine dikkat edin.**
       label: Slug
@@ -946,6 +1154,9 @@ admin:
       label: Özet
     surtitle:
       label: Üst başlık
+    tax_id:
+      hint: "Kuruluşun vergi kimlik numarası (Fransa'da SIREN numarası)."
+      label: "Vergi kimlik numarası"
     text:
       label: Metin
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: Değer
+    vat_id:
+      hint: "KDV numarası, ör. FR12345678901."
+      label: "KDV numarası"
     vertical_align:
       hint: Metnin dikey hizalaması
       label: Dikey hizalama
@@ -981,6 +1195,9 @@ admin:
         end: Son
         start: Başlangıç
     video:
+      description:
+        label: "Açıklama"
+        hint: "Videonun konusu, arama motorları için."
       embed:
         label: Gömülü video
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Platform
         hint: Videonun bulunduğu platform
+      title:
+        label: "Başlık"
+        hint: "Ekran okuyucuların seslendirdiği ve arama motorlarının gösterdiği video adı. En fazla 60 karakter."
+        pattern: "En fazla 60 karakter"
       webm:
         label: WEBM
         hint: WEBM video dosyası
@@ -1027,6 +1248,8 @@ admin:
     blocks: Bloklar – Her blok türünün varsayılan düzeni ve görünümü
     credit: Sitenin alt kısmındaki krediler
     footer: Sitenin alt kısmındaki bilgi metni
+    llms: 'GEO – Dil modelleri için site dizini (llms.txt)'
+    llms_full: 'GEO – Dil modelleri için sitenin tam metni (llms-full.txt)'
     nav:
       footer:
         primary: "Alt bilgi – Birincil navigasyon"
@@ -1041,9 +1264,10 @@ admin:
       primary: Birincil navigasyon
       secondary: İkincil navigasyon
       social: Sosyal navigasyon
-    schema: "Yapılandırılmış veriler – Kuruluş ve schema.org"
+    organization: "Kuruluş – Kimlik, yerler ve ödüller"
+    schema: "Yapılandırılmış veriler – schema.org"
     seo:
-      label: Küresel SEO
+      label: 'SEO – Arama motorları için site meta verileri'
       title: Web sitesi adı
   group:
     year: Yıl

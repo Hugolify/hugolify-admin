@@ -1,0 +1,9 @@
+{{- $fields := slice "title" "description" "slogan" "image_seo" "twitter" -}}
+{{- $fields = partial "admin/func/GetFields.html" (dict "file" "seo" "fields" $fields) -}}
+{
+  label: '{{ i18n "admin.files.seo.label" }}',
+  name: 'seo',
+  file: 'data/seo.yml',
+  i18n: true,
+  {{- partial "admin/fields/_fields.yml" $fields -}}
+}

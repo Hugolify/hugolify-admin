@@ -169,6 +169,11 @@ admin:
       label:
         one: Tagg
         other: Tagger
+    menus:
+      _description: Alle menyer
+      label:
+        one: Meny
+        other: Menyer
     pages:
       _description: Alle sider
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: Tagg
         other: Tagger
+  field_groups:
+    content:
+      label: "Innhold"
+    relations:
+      label: "Relasjoner"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: Land
       country_code:
-        hint: "Landkode etter ISO 3166-1 alpha-2 (FR, ES, BE…), brukt av de strukturerte dataene. Feltet Land forblir den viste teksten."
-        label: "Landkode"
+        hint: "Vises på sidens språk og publiseres som ISO-kode (FR, ES, BE …) i de strukturerte dataene."
+        label: "Land"
         pattern: "To bokstaver, en ISO 3166-1 alpha-2-kode (FR, ES, BE…)."
       label: Adresse
       street:
@@ -330,6 +342,16 @@ admin:
         center: Midtstill
         end: Slutt
         start: Start
+    alternate_name:
+      hint: "Andre navn organisasjonen bruker: et kortere navn, en forkortelse, et tidligere navn. Søkemotorer kan vise ett av dem i stedet for tittelen på nettstedet."
+      label:
+        one: "Alternativt navn"
+        other: "Alternative navn"
+    area_served:
+      hint: "Hvor organisasjonen er virksom, publisert uendret i de strukturerte dataene: landkoder (FR, DE), regioner, Worldwide …"
+      label:
+        one: "Virkeområde"
+        other: "Virkeområder"
     arguments:
       label:
         one: Argument
@@ -348,6 +370,27 @@ admin:
       label: Forfatter
     autoplay:
       label: Autoplay
+    availability:
+      hint: "Vises på siden og publiseres i de strukturerte dataene. Tomt: på lager."
+      label: "Tilgjengelighet"
+      options:
+        InStock: "På lager"
+        LimitedAvailability: "Begrenset lager"
+        MadeToOrder: "Lages på bestilling"
+        PreOrder: "Forhåndsbestilling"
+        PreSale: "Forhåndssalg"
+        BackOrder: "Restordre"
+        OutOfStock: "Ikke på lager"
+        SoldOut: "Utsolgt"
+        Discontinued: "Utgått"
+    availability_starts:
+      hint: "Forhåndsbestilling, forhåndssalg eller restordre: dagen produktet blir tilgjengelig."
+      label: "Tilgjengelig fra"
+    awards:
+      hint: "Organisasjonens utmerkelser og rangeringer (f.eks. Chambers Global 2026), publisert i de strukturerte dataene."
+      label:
+        one: "Utmerkelse"
+        other: "Utmerkelser"
     background:
       label: Med bakgrunn?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Blokker
     body:
       label: Brødtekst
+    brand:
+      hint: "Produktets merke, publisert i de strukturerte dataene."
+      label: "Merke"
     breakpoints:
       hint: Skjermstørrelse
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Antall kolonner vist på desktop
       label: Kolonne
+    condition:
+      hint: "Publiseres i de strukturerte dataene."
+      label: "Tilstand"
+      options:
+        NewCondition: "Ny"
+        RefurbishedCondition: "Overhalt"
+        UsedCondition: "Brukt"
+        DamagedCondition: "Skadet"
     contact:
       label:
         one: Kontakt
         other: Kontakter
+    contact_page:
+      hint: "Siden som presenterer kontorene: hvert av dem beskrives der i de strukturerte dataene. La stå tomt for siden /contact."
+      label: "Kontaktside"
     contents:
       label: Innhold
     controls:
@@ -447,6 +504,9 @@ admin:
         label: Breddegrad
       lng:
         label: Lengdegrad
+    countries:
+      hint: "Landene det gjelder."
+      label: "Land"
     credit:
       label: Kreditt
     cta:
@@ -458,10 +518,19 @@ admin:
         one: Data
         other: Data
     date:
+      expiry:
+        hint: "Siden forsvinner fra nettstedet ved første publisering etter denne datoen; for en stillingsannonse vet også Google Jobs når den utløper."
+        label: "Utløpsdato"
+      founded:
+        hint: "Et årstall (1924) eller en fullstendig dato (1924-03-01)."
+        label: "Stiftelsesdato"
+        pattern: "Et årstall (1924) eller en dato (1924-03-01)."
       from: Fra
       label: Dato
       sale: Salgsdato
       to: Til
+    days_range:
+      pattern: "Et antall dager (2) eller et intervall (2-4)"
     description:
       hint:
         Vises i faner, søkeresultater og i forhåndsvisning av SMS/Meldinger/Sosiale nettverk
@@ -497,6 +566,17 @@ admin:
         other: Dokumenter
     draft:
       label: Utkast
+    education:
+      category:
+        label: Type
+        options:
+          certificate: Sertifikat
+          degree: Grad
+      label:
+        one: Utdanning
+        other: Utdanninger
+      school: Utdanningsinstitusjon
+      title: Navn
     email:
       label: E-post
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Kun for filfelt (f.eks. .pdf, .doc, .docx)'
         label: Godkjente filtyper
+      action:
+        hint: 'La stå tomt for Netlify Forms eller mottaker-URL-en for hele nettstedet. Ellers den fullstendige URL-en skjemaet sendes til, som går foran (f.eks. https://xxxx.sibforms.com/serve/… for Brevo, https://formspree.io/f/xxxx for Formspree)'
+        label: Mottaker-URL
       autocomplete:
+        hint: 'Forteller nettleseren hvilke lagrede data som skal foreslås for å fylle ut feltet'
         label: Autofullfør
         options:
           city: By
@@ -556,10 +640,13 @@ admin:
           one: Felt
           other: Felt
       label: Skjema
+      maxlength:
+        hint: 'Kun for inndatafelt og tekstområder (f.eks. 500)'
+        label: Maksimalt antall tegn
       name:
-        hint: 'Identifikator som sendes med skjemaet: Netlify bruker den til å gruppere innsendinger og navngi kolonnene. Den deles bevisst på tvers av alle språk. Står den tom, utledes den fra etiketten eller fra blokkens posisjon.'
+        hint: 'Identifikator som sendes med skjemaet. På et flerspråklig nettsted må den være lik på alle språk.'
         label: Navn
-        pattern: 'Inneholder kun små bokstaver, tall, bindestreker og understreker, uten mellomrom, aksenter eller spesialtegn'
+        pattern: 'Inneholder kun bokstaver, tall, bindestreker og understreker, uten mellomrom, aksenter eller spesialtegn'
       options:
         hint: Kun for valgfelt
         label:
@@ -591,6 +678,10 @@ admin:
         large: Stor
         medium: Medium
         small: Liten
+    gtin:
+      hint: "Nummeret under produktets strekkode (EAN-13, UPC, EAN-8, ITF-14), publisert i de strukturerte dataene: Google kjenner igjen produktet med det på tvers av butikker."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 eller 14 sifre, uten mellomrom"
     head_office:
       hint: "Stedet der adressen og kontaktinformasjonen er organisasjonens. La stå tomt for å fylle dem ut nedenfor."
       label: "Hovedkontor"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Tiltaleform
     icon:
-      hint: 'Ikonnavn (f.eks. phone). Se https://lucide.dev/ eller https://icons.getbootstrap.com/'
+      all: 'Alle'
+      choose: 'Velg'
+      close: 'Lukk'
+      empty: 'Ingen ikoner samsvarer med søket'
+      hint: 'Ikonnavn (f.eks. phone). Se https://lucide.dev/ eller ikonbiblioteket du bruker'
+      hint_picker: 'Installerte ikoner:'
       label: Ikon
+      remove: 'Fjern ikonet'
+      search: 'Søk etter navn eller nøkkelord (på engelsk)'
+      title: 'Velg et ikon'
+      unknown: 'Ingen installerte ikoner har dette navnet'
     id:
       label: ID
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: Skriv inn språkkode (f.eks. fr) hvis forskjellig fra gjeldende sidespråk
       label: Språk
+    languages:
+      hint: "Språkene personen arbeider på, publisert i de strukturerte dataene."
+      hint_organization: "Organisasjonens arbeidsspråk, publisert i de strukturerte dataene. Står feltet tomt: nettstedets språk."
+      label: "Språk"
     lastname:
       label: Etternavn
     layout:
@@ -702,8 +806,10 @@ admin:
         one: Lenke
         other: Lenker
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Fyll ut bare på standardspråket. Dokumentasjon: https://llmstxt.org/'
+    llms_sections:
+      hint: "Sidene i disse seksjonene legges til etter teksten, som Markdown."
+      label: "Seksjoner"
     location:
       label: Plassering
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: Kart
     markers:
-      hint: 'JSON-koordinater. f.eks. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON-koordinater. f.eks. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Markører
+    mpn:
+      hint: "Produsentens varenummer (Manufacturer Part Number), publisert i de strukturerte dataene."
+      label: "MPN"
     newsletter:
       form:
         label: Skjema
+    no_index:
+      hint: "Ber søkemotorer om ikke å indeksere denne siden eller følge lenkene på den, og holder den utenfor nettstedskartet og søket på nettstedet. Siden forblir på nett."
+      label: "Ikke indekser"
     notes:
       hint: 'For å lenke et ord i teksten til en note, legg til "[\*]" bak det. Noter og "[\*]" er lenket av deres rekkefølge.'
       label:
         one: Note
         other: Noter
+    number_of_employees:
+      hint: "Antall personer i organisasjonen, publisert i de strukturerte dataene: et tall (200) eller et intervall (150-250)."
+      label: "Antall ansatte"
+      pattern: "Et tall (200) eller et intervall (150-250)."
     offer:
       label:
         one: Tilbud
@@ -735,8 +851,11 @@ admin:
         end: Slutt
         start: Start
     organization:
-      hint: "Organisasjonens identitet i de strukturerte dataene. Navn, logo og sosiale profiler hentes fra nettstedet: tittelen, logoen i toppen og den sosiale menyen."
+      hint: "Hvordan organisasjonen beskrives i de strukturerte dataene: schema.org-typen, en logo søkemotorer kan lese, profilene på andre nettsteder. Identiteten – juridisk navn, hovedkontor, utmerkelser … – angis under Konfig › Organisasjon."
       label: "Organisasjon"
+    other_places:
+      hint: "Organisasjonens øvrige steder: adressen deres legges til hovedkontorets."
+      label: "Andre steder"
     parent:
       label: Foreldreside
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: Plassholder
     poster:
       label: Plakat
-      hint: Plakatbilde for video
+      hint: "Forsidebilde for videoen, også miniatyrbildet i søkeresultatene."
     prefix:
       label: Prefiks
     press:
@@ -759,8 +878,14 @@ admin:
       hint: 'f.eks. 300000 (for 300 000 kr)'
       label: Pris
       sold: Salgspris
+    price_valid_until:
+      hint: "Prisens siste dag, for eksempel slutten på et tilbud: vises under prisen og publiseres i de strukturerte dataene frem til da."
+      label: "Prisen gjelder til"
     quote:
       label: Sitat
+    rating:
+      hint: Vurdering fra 1 til 5, desimaler tillatt (f.eks. 4.5)
+      label: Vurdering
     ratio:
       hint: Sideforhold for mediet (1 = kvadrat)
       label: Forhold
@@ -840,22 +965,67 @@ admin:
       label: Lei?
     required:
       label: Påkrevd
+    return_category:
+      label: "Type policy"
+      options:
+        MerchantReturnFiniteReturnWindow: "Retur innen et bestemt antall dager"
+        MerchantReturnUnlimitedWindow: "Retur uten tidsfrist"
+        MerchantReturnNotPermitted: "Ingen retur"
+    return_days:
+      label: "Returfrist i dager"
+    return_fees:
+      label: "Returkostnader"
+      options:
+        FreeReturn: "Gratis"
+        ReturnFeesCustomerResponsibility: "Betales av kunden"
+        ReturnShippingFees: "Fast returfraktgebyr"
+    return_fees_amount:
+      hint: "I nettstedets valuta."
+      label: "Beløp for returfrakt"
+    return_methods:
+      label: "Returmåter"
+      options:
+        ReturnByMail: "Per post"
+        ReturnInStore: "I butikk"
+        ReturnAtKiosk: "I automat eller på hentested"
+    return_policy:
+      hint: "For et nettsted som selger på nett: oppgis én gang for alle produkter og publiseres i de strukturerte dataene. Fyll inn type og land, siden som beskriver den, eller begge."
+      label: "Returpolicy"
+    return_refund:
+      label: "Refusjon"
+      options:
+        FullRefund: "Full refusjon"
+        ExchangeRefund: "Bytte"
+        StoreCreditRefund: "Tilgodelapp"
+    return_url:
+      hint: "En sti på nettstedet (/vilkar/) eller en fullstendig URL."
+      label: "Side for returpolicyen"
+    same_as:
+      hint: "Sider som beskriver organisasjonen på andre nettsteder: en profil hos Chambers eller Legal 500, Wikipedia, Wikidata… De hjelper søkemotorer å kjenne den igjen. De sosiale profilene hentes fra den sosiale menyen."
+      label:
+        one: "Ekstern profil"
+        other: "Eksterne profiler"
     schema_email:
       hint: "Tar med e-postadresser i de strukturerte dataene. Slå av for å begrense automatisert innsamling."
       label: "Publisere e-postadresser?"
     schema:
       hint: "Hvordan denne siden beskriver seg selv i de strukturerte dataene."
       label: "Strukturerte data"
+    schema_logo:
+      hint: "For søkemotorer, når logoen i toppen er en SVG eller liten: en PNG eller JPG på minst 112 × 112 px som er lett å lese på hvit bakgrunn. La stå tomt for å bruke logoen i toppen."
+      label: "Logo for søkemotorer"
     schema_type:
       options:
         Organization: "Organisasjon (generisk)"
         Corporation: "Selskap"
         LocalBusiness: "Lokal virksomhet"
         ProfessionalService: "Profesjonell tjeneste"
-        LegalService: "Juridisk tjeneste"
-        MedicalOrganization: "Medisinsk organisasjon"
         EducationalOrganization: "Utdanningsinstitusjon"
         NGO: "NGO / forening"
+        GovernmentOrganization: "Offentlig myndighet"
+        NewsMediaOrganization: "Nyhetsmedium / presse"
+        ResearchOrganization: "Forskningsinstitusjon"
+        SportsOrganization: "Idrettslag / idrettsorganisasjon"
         Place: "Sted (generisk)"
         LandmarksOrHistoricalBuildings: "Landemerke eller historisk bygning"
         TouristAttraction: "Turistattraksjon"
@@ -890,12 +1060,50 @@ admin:
         selection: Manuelt utvalg
         taxonomies: Filtrer etter taksonomi
         toplevel: Sider på første nivå
+    seo:
+      label: "SEO – Søkemotoroptimalisering"
+      hint: "Valgfritt. Erstatter sidens tittel, beskrivelse og bilde i søkeresultater og lenkeforhåndsvisninger, uten å endre selve siden."
+      title:
+        label: "SEO-tittel"
+        hint: "Tittel i nettleserfanen, søkeresultatene og lenkeforhåndsvisningene, etterfulgt av nettstedets navn: rundt 60 tegn totalt. La stå tomt for å bruke sidetittelen."
+      description:
+        label: "SEO-beskrivelse"
+        hint: "Tekst under tittelen i søkeresultater og lenkeforhåndsvisninger, rundt 150 til 160 tegn. La stå tomt for å bruke sidebeskrivelsen."
+      image:
+        label: "Delingsbilde"
+        hint: "Bilde i forhåndsvisninger på sosiale nettverk og i meldingsapper, beskåret til 1200 × 630 px. La stå tomt for å bruke hovedbildet."
+    shipping:
+      hint: "For et nettsted som selger på nett: oppgis én gang for alle produkter og publiseres i de strukturerte dataene."
+      label: "Frakt"
+    shipping_free_above:
+      hint: "Ordrebeløp fra hvilket frakten er gratis."
+      label: "Gratis fra"
+    shipping_handling:
+      hint: "Før en bestilling sendes: et tall (1) eller et intervall (0-2)."
+      label: "Behandlingstid i dager"
+    shipping_price:
+      hint: "0 for gratis frakt."
+      label: "Pris"
+    shipping_rates:
+      hint: "Én per destinasjon. En pris uten land gjelder overalt."
+      label:
+        one: "Fraktpris"
+        other: "Fraktpriser"
+    shipping_transit:
+      hint: "Et tall (2) eller et intervall (2-4)."
+      label: "Transporttid i dager"
     show_more:
       hint: Viser en knapp for å se flere elementer
       label: Vis mer?
     show_places:
       hint: Kun hvis du har steder allerede lagret (dette vil deaktivere markøren nedenfor)
       label: Vis alle registrerte steder?
+    sku:
+      hint: "Produktets interne varenummer (Stock Keeping Unit), vist på siden og publisert i de strukturerte dataene."
+      label: "SKU"
+    slogan:
+      hint: "Organisasjonens slagord, publisert i de strukturerte dataene."
+      label: "Slagord"
     slug:
       hint: La stå tomt for å automatisere med tittelen. **Vær forsiktig med SEO-påvirkning.**
       label: Slug
@@ -946,6 +1154,9 @@ admin:
       label: Sammendrag
     surtitle:
       label: Overtittel
+    tax_id:
+      hint: "Organisasjonens skatteidentifikator (i Frankrike SIREN-nummeret)."
+      label: "Skatte-ID"
     text:
       label: Tekst
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: Verdi
+    vat_id:
+      hint: "MVA-nummer, f.eks. NO123456789MVA."
+      label: "MVA-nummer"
     vertical_align:
       hint: Vertikal justering av teksten
       label: Vertikal justering
@@ -981,6 +1195,9 @@ admin:
         end: Slutt
         start: Start
     video:
+      description:
+        label: "Beskrivelse"
+        hint: "Hva videoen handler om, for søkemotorer."
       embed:
         label: Innebygd video
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Plattform
         hint: Plattformen videoen befinner seg på
+      title:
+        label: "Tittel"
+        hint: "Navnet på videoen, lest opp av skjermlesere og vist av søkemotorer. Maks 60 tegn."
+        pattern: "Maks 60 tegn"
       webm:
         label: WEBM
         hint: WEBM-videofil
@@ -1027,6 +1248,8 @@ admin:
     blocks: Blokker – Standard oppsett og utseende for hver blokktype
     credit: Kreditter nederst på siden
     footer: Informasjonstekst nederst på siden
+    llms: 'GEO – Nettstedsindeks for språkmodeller (llms.txt)'
+    llms_full: 'GEO – Full tekst av nettstedet for språkmodeller (llms-full.txt)'
     nav:
       footer:
         primary: "Bunntekst – Primærnavigasjon"
@@ -1041,9 +1264,10 @@ admin:
       primary: Primærnavigasjon
       secondary: Sekundærnavigasjon
       social: Sosial navigasjon
-    schema: "Strukturerte data – Organisasjon og schema.org"
+    organization: "Organisasjon – Identitet, steder og utmerkelser"
+    schema: "Strukturerte data – schema.org"
     seo:
-      label: Global SEO
+      label: 'SEO – Nettstedets metadata for søkemotorer'
       title: Nettstednavn
   group:
     year: År

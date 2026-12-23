@@ -169,6 +169,11 @@ admin:
       label:
         one: Címke
         other: Címkék
+    menus:
+      _description: Minden menü
+      label:
+        one: Menü
+        other: Menük
     pages:
       _description: Minden oldal
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: Címke
         other: Címkék
+  field_groups:
+    content:
+      label: "Tartalom"
+    relations:
+      label: "Hozzárendelések"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: Ország
       country_code:
-        hint: "Az ország ISO 3166-1 alpha-2 kódja (FR, ES, BE…), a strukturált adatokhoz. Az Ország mező marad a megjelenített felirat."
-        label: "Országkód"
+        hint: "Az oldal nyelvén jelenik meg, a strukturált adatokban pedig ISO-kódként (FR, ES, BE…) kerül közzétételre."
+        label: "Ország"
         pattern: "Két betű, ISO 3166-1 alpha-2 kód (FR, ES, BE…)."
       label: Cím
       street:
@@ -330,6 +342,16 @@ admin:
         center: Közép
         end: Vége
         start: Kezdés
+    alternate_name:
+      hint: "A szervezet további nevei: rövidebb név, rövidítés, korábbi név. A keresőmotorok ezek egyikét is megjeleníthetik a webhely címe helyett."
+      label:
+        one: "Alternatív név"
+        other: "Alternatív nevek"
+    area_served:
+      hint: "Ahol tevékenykedik, változatlanul közzétéve a strukturált adatokban: országkódok (FR, DE), régiók, Worldwide…"
+      label:
+        one: "Működési terület"
+        other: "Működési területek"
     arguments:
       label:
         one: Érv
@@ -348,6 +370,27 @@ admin:
       label: Szerző
     autoplay:
       label: Automatikus lejátszás
+    availability:
+      hint: "Az oldalon megjelenítve és a strukturált adatokban közzétéve. Üres: raktáron."
+      label: "Elérhetőség"
+      options:
+        InStock: "Raktáron"
+        LimitedAvailability: "Korlátozott készlet"
+        MadeToOrder: "Rendelésre készül"
+        PreOrder: "Előrendelés"
+        PreSale: "Elővétel"
+        BackOrder: "Utánrendelés alatt"
+        OutOfStock: "Nincs raktáron"
+        SoldOut: "Elfogyott"
+        Discontinued: "Kifutott"
+    availability_starts:
+      hint: "Előrendelés, elővétel vagy utánrendelés: a nap, amikortól a termék elérhető."
+      label: "Elérhető ettől"
+    awards:
+      hint: "A szervezet díjai és rangsorolásai (pl. Chambers Global 2026), a strukturált adatokban közzétéve."
+      label:
+        one: "Díj"
+        other: "Díjak"
     background:
       label: Háttérrel?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Blokkok
     body:
       label: Törzs
+    brand:
+      hint: "A termék márkája, a strukturált adatokban közzétéve."
+      label: "Márka"
     breakpoints:
       hint: Képernyőméret
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Asztali nézetben megjelenített oszlopok száma
       label: Oszlop
+    condition:
+      hint: "A strukturált adatokban közzétéve."
+      label: "Állapot"
+      options:
+        NewCondition: "Új"
+        RefurbishedCondition: "Felújított"
+        UsedCondition: "Használt"
+        DamagedCondition: "Sérült"
     contact:
       label:
         one: Kapcsolat
         other: Kapcsolatok
+    contact_page:
+      hint: "Az oldal, amely bemutatja a telephelyeket: mindegyiket ott írják le a strukturált adatokban. Hagyja üresen a /contact oldalhoz."
+      label: "Kapcsolat oldal"
     contents:
       label: Tartalmak
     controls:
@@ -447,6 +504,9 @@ admin:
         label: Szélesség
       lng:
         label: Hosszúság
+    countries:
+      hint: "Az érintett országok."
+      label: "Országok"
     credit:
       label: Hitel
     cta:
@@ -458,10 +518,19 @@ admin:
         one: Adat
         other: Adatok
     date:
+      expiry:
+        hint: "Az oldal az e dátum utáni első közzétételkor eltűnik a webhelyről; álláshirdetésnél a Google Jobs is tudja, mikor jár le."
+        label: "Lejárati dátum"
+      founded:
+        hint: "Egy év (1924) vagy teljes dátum (1924-03-01)."
+        label: "Alapítás dátuma"
+        pattern: "Egy év (1924) vagy dátum (1924-03-01)."
       from: Tól
       label: Dátum
       sale: Eladás dátuma
       to: Ig
+    days_range:
+      pattern: "Napok száma (2) vagy tartomány (2-4)"
     description:
       hint:
         Megjelenik a lapokon, a keresési eredményekben és az SMS/Üzenetek/Közösségi hálózatok előnézetében
@@ -497,6 +566,17 @@ admin:
         other: Dokumentumok
     draft:
       label: Piszkozat
+    education:
+      category:
+        label: Típus
+        options:
+          certificate: Tanúsítvány
+          degree: Oklevél
+      label:
+        one: Végzettség
+        other: Tanulmányok
+      school: Oktatási intézmény
+      title: Megnevezés
     email:
       label: E-mail
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Csak fájl mezőkhöz (pl. .pdf, .doc, .docx)'
         label: Elfogadott kiterjesztések
+      action:
+        hint: 'Hagyja üresen a Netlify Formshoz vagy a teljes webhelyre beállított küldési címhez. Egyébként a teljes URL, ahová az űrlap elküldésre kerül, elsőbbséggel (pl. https://xxxx.sibforms.com/serve/… a Brevóhoz, https://formspree.io/f/xxxx a Formspree-hez)'
+        label: Cél URL
       autocomplete:
+        hint: 'Megadja a böngészőnek, milyen mentett adatokat ajánljon fel a mező kitöltéséhez'
         label: Automatikus kiegészítés
         options:
           city: Város
@@ -556,10 +640,13 @@ admin:
           one: Mező
           other: Mezők
       label: Űrlap
+      maxlength:
+        hint: 'Csak beviteli mezőkhöz és szövegterületekhez (pl. 500)'
+        label: Karakterek maximális száma
       name:
-        hint: 'Az űrlappal elküldött azonosító: a Netlify ez alapján csoportosítja a beküldéseket és nevezi el az oszlopokat. Szándékosan közös minden nyelv között. Üresen hagyva a címkéből vagy a blokk pozíciójából származik.'
+        hint: 'Az űrlappal elküldött azonosító. Többnyelvű webhelyen minden nyelven azonosnak kell lennie.'
         label: Név
-        pattern: 'Csak kisbetűket, számokat, kötőjeleket és aláhúzásjeleket tartalmazhat, szóközök, ékezetek vagy speciális karakterek nélkül'
+        pattern: 'Csak betűket, számokat, kötőjeleket és aláhúzásjeleket tartalmazhat, szóközök, ékezetek vagy speciális karakterek nélkül'
       options:
         hint: Csak kiválasztó mezőkhöz
         label:
@@ -591,6 +678,10 @@ admin:
         large: Nagy
         medium: Közepes
         small: Kicsi
+    gtin:
+      hint: "A termék vonalkódja alatti szám (EAN-13, UPC, EAN-8, ITF-14), a strukturált adatokban közzétéve: a Google ez alapján ismeri fel a terméket a különböző üzletekben."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 vagy 14 számjegy, szóköz nélkül"
     head_office:
       hint: "Az a hely, amelynek címe és elérhetősége a szervezeté. Hagyja üresen, ha alább adja meg őket."
       label: "Székhely"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Megszólítás
     icon:
-      hint: 'Ikon neve (pl. phone). Lásd https://lucide.dev/ vagy https://icons.getbootstrap.com/'
+      all: 'Mind'
+      choose: 'Kiválasztás'
+      close: 'Bezárás'
+      empty: 'Egy ikon sem felel meg a keresésnek'
+      hint: 'Ikon neve (pl. phone). Lásd https://lucide.dev/ vagy a használt ikonkönyvtárat'
+      hint_picker: 'Telepített ikonok:'
       label: Ikon
+      remove: 'Ikon eltávolítása'
+      search: 'Keresés név vagy kulcsszó alapján (angolul)'
+      title: 'Ikon kiválasztása'
+      unknown: 'Egyik telepített ikonnak sincs ilyen neve'
     id:
       label: Azonosító
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: Adja meg a nyelvkódot (pl. fr), ha eltér az aktuális oldal nyelvétől
       label: Nyelv
+    languages:
+      hint: "Azok a nyelvek, amelyeken a személy dolgozik, a strukturált adatokban közzétéve."
+      hint_organization: "A szervezet munkanyelvei, a strukturált adatokban közzétéve. Üresen hagyva: a webhely nyelvei."
+      label: "Nyelvek"
     lastname:
       label: Vezetéknév
     layout:
@@ -702,8 +806,10 @@ admin:
         one: Link
         other: Linkek
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Csak az alapértelmezett nyelven töltse ki. Dokumentáció: https://llmstxt.org/'
+    llms_sections:
+      hint: "E szakaszok oldalai Markdown formában a szöveg után kerülnek."
+      label: "Szakaszok"
     location:
       label: Helyszín
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: Térkép
     markers:
-      hint: 'JSON-koordináták. pl. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON-koordináták. pl. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Jelölők
+    mpn:
+      hint: "A gyártó cikkszáma (Manufacturer Part Number), a strukturált adatokban közzétéve."
+      label: "MPN"
     newsletter:
       form:
         label: Űrlap
+    no_index:
+      hint: "Arra kéri a keresőmotorokat, hogy ne indexeljék ezt az oldalt és ne kövessék a hivatkozásait, továbbá kihagyja az oldaltérképből és a webhely keresőjéből. Az oldal elérhető marad."
+      label: "Ne indexelje"
     notes:
       hint: 'Egy szó jegyzethez való kapcsolásához a szövegben, illessze utána a "[\*]" jelet. A jegyzetek és a "[\*]" sorrendjük alapján kapcsolódnak.'
       label:
         one: Jegyzet
         other: Jegyzetek
+    number_of_employees:
+      hint: "A szervezet létszáma, a strukturált adatokban közzétéve: egy szám (200) vagy egy tartomány (150-250)."
+      label: "Létszám"
+      pattern: "Egy szám (200) vagy egy tartomány (150-250)."
     offer:
       label:
         one: Ajánlat
@@ -735,8 +851,11 @@ admin:
         end: Vége
         start: Kezdés
     organization:
-      hint: "A szervezet azonosítása a strukturált adatokban. A név, a logó és a közösségi profilok a webhelyről származnak: a címéből, a fejléc logójából és a közösségi menüből."
+      hint: "Hogyan írják le a szervezetet a strukturált adatokban: schema.org-típusa, a keresőmotorok által olvasható logója, más webhelyeken lévő profiljai. Azonosító adatai — cégnév, székhely, díjak… — itt állíthatók be: Konfig › Szervezet."
       label: "Szervezet"
+    other_places:
+      hint: "A szervezet további telephelyei: címük a székhely címe mellé kerül."
+      label: "További telephelyek"
     parent:
       label: Szülő oldal
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: Helyőrző
     poster:
       label: Poszter
-      hint: Poszterkép videóhoz
+      hint: "A videó borítóképe, egyben a bélyegképe a keresési találatokban."
     prefix:
       label: Előtag
     press:
@@ -759,8 +878,14 @@ admin:
       hint: 'pl. 300000 (300 000 Ft-ért)'
       label: Ár
       sold: Eladási ár
+    price_valid_until:
+      hint: "Az ár utolsó napja, például egy akció vége: az ár alatt megjelenítve és addig a strukturált adatokban közzétéve."
+      label: "Az ár érvényes eddig"
     quote:
       label: Idézet
+    rating:
+      hint: Értékelés 1-től 5-ig, tizedes érték is megadható (pl. 4.5)
+      label: Értékelés
     ratio:
       hint: A média képaránya (1 = négyzet)
       label: Képarány
@@ -840,22 +965,67 @@ admin:
       label: Bérlés?
     required:
       label: Kötelező
+    return_category:
+      label: "Szabályzat típusa"
+      options:
+        MerchantReturnFiniteReturnWindow: "Visszaküldés meghatározott számú napon belül"
+        MerchantReturnUnlimitedWindow: "Visszaküldés időkorlát nélkül"
+        MerchantReturnNotPermitted: "Nincs visszaküldés"
+    return_days:
+      label: "Visszaküldési határidő napokban"
+    return_fees:
+      label: "Visszaküldési költségek"
+      options:
+        FreeReturn: "Ingyenes"
+        ReturnFeesCustomerResponsibility: "A vásárlót terheli"
+        ReturnShippingFees: "Fix visszaküldési szállítási díj"
+    return_fees_amount:
+      hint: "Az oldal pénznemében."
+      label: "A visszaküldési díj összege"
+    return_methods:
+      label: "Visszaküldési módok"
+      options:
+        ReturnByMail: "Postán"
+        ReturnInStore: "Az üzletben"
+        ReturnAtKiosk: "Automatánál vagy átvételi ponton"
+    return_policy:
+      hint: "Online értékesítő oldalhoz: egyszer, az összes termékre megadva, a strukturált adatokban közzétéve. Adja meg a típusát és az országokat, a leíró oldalt, vagy mindkettőt."
+      label: "Visszaküldési szabályzat"
+    return_refund:
+      label: "Visszatérítés"
+      options:
+        FullRefund: "Teljes visszatérítés"
+        ExchangeRefund: "Csere"
+        StoreCreditRefund: "Vásárlási jóváírás"
+    return_url:
+      hint: "Az oldal egy útvonala (/aszf/) vagy teljes URL."
+      label: "A visszaküldési szabályzat oldala"
+    same_as:
+      hint: "Oldalak, amelyek más webhelyeken írják le a szervezetet: Chambers- vagy Legal 500-profil, Wikipédia, Wikidata… Segítenek a keresőmotoroknak felismerni. A közösségi profilok a közösségi menüből származnak."
+      label:
+        one: "Külső profil"
+        other: "Külső profilok"
     schema_email:
       hint: "Az e-mail-címeket is beleveszi a strukturált adatokba. Kapcsolja ki az automatikus gyűjtés korlátozásához."
       label: "Közzéteszi az e-mail-címeket?"
     schema:
       hint: "Hogyan írja le magát ez az oldal a strukturált adatokban."
       label: "Strukturált adatok"
+    schema_logo:
+      hint: "Keresőmotorok számára, ha a fejléc logója SVG vagy kicsi: legalább 112 × 112 px-es PNG vagy JPG, amely fehér háttéren is jól olvasható. Hagyja üresen a fejléc logójának használatához."
+      label: "Logó keresőmotoroknak"
     schema_type:
       options:
         Organization: "Szervezet (általános)"
         Corporation: "Vállalat"
         LocalBusiness: "Helyi vállalkozás"
         ProfessionalService: "Szakmai szolgáltatás"
-        LegalService: "Jogi szolgáltatás"
-        MedicalOrganization: "Egészségügyi szervezet"
         EducationalOrganization: "Oktatási intézmény"
         NGO: "NGO / egyesület"
+        GovernmentOrganization: "Hatóság / közintézmény"
+        NewsMediaOrganization: "Hírmédia / sajtó"
+        ResearchOrganization: "Kutatóintézet"
+        SportsOrganization: "Sportegyesület / sportszervezet"
         Place: "Helyszín (általános)"
         LandmarksOrHistoricalBuildings: "Nevezetesség vagy műemlék"
         TouristAttraction: "Turisztikai látványosság"
@@ -890,12 +1060,50 @@ admin:
         selection: Kézi kiválasztás
         taxonomies: Szűrés taxonómia szerint
         toplevel: Első szintű oldalak
+    seo:
+      label: "SEO – Keresőoptimalizálás"
+      hint: "Nem kötelező. Lecseréli az oldal címét, leírását és képét a keresési találatokban és a linkelőnézetekben, magát az oldalt nem módosítja."
+      title:
+        label: "SEO-cím"
+        hint: "A böngészőlap, a keresési találatok és a linkelőnézetek címe, utána a webhely neve: összesen kb. 60 karakter. Hagyja üresen az oldal címének használatához."
+      description:
+        label: "SEO-leírás"
+        hint: "A cím alatt megjelenő szöveg a keresési találatokban és a linkelőnézetekben, kb. 150–160 karakter. Hagyja üresen az oldal leírásának használatához."
+      image:
+        label: "Megosztott kép"
+        hint: "A közösségi hálózatokon és üzenetküldőkben megjelenő előnézet képe, 1200 × 630 px-re vágva. Hagyja üresen a fő kép használatához."
+    shipping:
+      hint: "Online értékesítő oldalhoz: egyszer, az összes termékre megadva, a strukturált adatokban közzétéve."
+      label: "Szállítás"
+    shipping_free_above:
+      hint: "A rendelési összeg, amelytől a szállítás ingyenes."
+      label: "Ingyenes ettől"
+    shipping_handling:
+      hint: "Mielőtt a rendelés elindul: egy szám (1) vagy egy tartomány (0-2)."
+      label: "Feldolgozási idő napokban"
+    shipping_price:
+      hint: "0 az ingyenes szállításhoz."
+      label: "Ár"
+    shipping_rates:
+      hint: "Célállomásonként egy. Ország nélküli díj mindenhol érvényes."
+      label:
+        one: "Szállítási díj"
+        other: "Szállítási díjak"
+    shipping_transit:
+      hint: "Egy szám (2) vagy egy tartomány (2-4)."
+      label: "Szállítási idő napokban"
     show_more:
       hint: Megjelenít egy gombot további elemek megtekintéséhez
       label: Több mutatása?
     show_places:
       hint: Csak akkor, ha már vannak mentett helyei (ez letiltja az alábbi jelölőt)
       label: Összes regisztrált hely megjelenítése?
+    sku:
+      hint: "A termék belső cikkszáma (Stock Keeping Unit), az oldalon megjelenítve és a strukturált adatokban közzétéve."
+      label: "SKU"
+    slogan:
+      hint: "A szervezet szlogenje, a strukturált adatokban közzétéve."
+      label: "Szlogen"
     slug:
       hint: Hagyja üresen a címmel való automatizáláshoz. **Ügyeljen a SEO hatásra.**
       label: Slug
@@ -946,6 +1154,9 @@ admin:
       label: Összefoglaló
     surtitle:
       label: Főcím
+    tax_id:
+      hint: "A szervezet adóazonosítója (Franciaországban a SIREN-szám)."
+      label: "Adószám"
     text:
       label: Szöveg
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: Érték
+    vat_id:
+      hint: "Közösségi adószám, pl. HU12345678."
+      label: "Közösségi adószám"
     vertical_align:
       hint: A szöveg függőleges igazítása
       label: Függőleges igazítás
@@ -981,6 +1195,9 @@ admin:
         end: Vége
         start: Kezdés
     video:
+      description:
+        label: "Leírás"
+        hint: "Miről szól a videó, a keresőmotorok számára."
       embed:
         label: Beágyazott videó
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Platform
         hint: A platform, ahol a videó található
+      title:
+        label: "Cím"
+        hint: "A videó neve, amelyet a képernyőolvasók felolvasnak és a keresőmotorok megjelenítenek. Legfeljebb 60 karakter."
+        pattern: "Legfeljebb 60 karakter"
       webm:
         label: WEBM
         hint: WEBM videofájl
@@ -1027,6 +1248,8 @@ admin:
     blocks: Blokkok – Az egyes blokktípusok alapértelmezett elrendezése és megjelenése
     credit: Kreditek az oldal alján
     footer: Információs szöveg az oldal alján
+    llms: 'GEO – Webhelyindex nyelvi modellek számára (llms.txt)'
+    llms_full: 'GEO – A webhely teljes szövege nyelvi modellek számára (llms-full.txt)'
     nav:
       footer:
         primary: "Lábléc – Elsődleges navigáció"
@@ -1041,9 +1264,10 @@ admin:
       primary: Elsődleges navigáció
       secondary: Másodlagos navigáció
       social: Közösségi navigáció
-    schema: "Strukturált adatok – Szervezet és schema.org"
+    organization: "Szervezet – Azonosító adatok, telephelyek és díjak"
+    schema: "Strukturált adatok – schema.org"
     seo:
-      label: Globális SEO
+      label: 'SEO – A webhely metaadatai keresőmotorok számára'
       title: Weboldal neve
   group:
     year: Év

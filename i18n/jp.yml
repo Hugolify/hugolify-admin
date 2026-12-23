@@ -169,6 +169,11 @@ admin:
       label:
         one: タグ
         other: タグ
+    menus:
+      _description: すべてのメニュー
+      label:
+        one: メニュー
+        other: メニュー
     pages:
       _description: すべてのページ
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: タグ
         other: タグ
+  field_groups:
+    content:
+      label: "コンテンツ"
+    relations:
+      label: "関連"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: 国
       country_code:
-        hint: "ISO 3166-1 alpha-2 の国コード（FR, ES, BE…）。構造化データで使われます。上の「国」欄は表示用の名称のままです。"
-        label: "国コード"
+        hint: "ページの言語で表示され、構造化データには ISO コード（FR、ES、BE など）で掲載されます。"
+        label: "国"
         pattern: "2 文字の ISO 3166-1 alpha-2 コード（FR, ES, BE…）。"
       label: 住所
       street:
@@ -330,6 +342,16 @@ admin:
         center: 中央
         end: 終了
         start: 開始
+    alternate_name:
+      hint: "組織の別名（短い名称、略称、旧称など）。検索エンジンがサイトのタイトルの代わりに表示することがあります。"
+      label:
+        one: "別名"
+        other: "別名"
+    area_served:
+      hint: "活動する地域。構造化データに入力どおり掲載されます：国コード（FR、DE）、地域、Worldwide など。"
+      label:
+        one: "対応地域"
+        other: "対応地域"
     arguments:
       label:
         one: 引数
@@ -348,6 +370,27 @@ admin:
       label: 著者
     autoplay:
       label: 自動再生
+    availability:
+      hint: "ページに表示され、構造化データに掲載されます。空欄の場合は在庫あり。"
+      label: "在庫状況"
+      options:
+        InStock: "在庫あり"
+        LimitedAvailability: "在庫わずか"
+        MadeToOrder: "受注生産"
+        PreOrder: "予約受付中"
+        PreSale: "先行販売"
+        BackOrder: "入荷待ち"
+        OutOfStock: "在庫切れ"
+        SoldOut: "完売"
+        Discontinued: "販売終了"
+    availability_starts:
+      hint: "予約、先行販売、入荷待ちの場合のみ：商品が入手可能になる日。"
+      label: "販売開始日"
+    awards:
+      hint: "組織の受賞歴やランキング（例：Chambers Global 2026）。構造化データに掲載されます。"
+      label:
+        one: "受賞歴"
+        other: "受賞歴"
     background:
       label: 背景あり?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: ブロック
     body:
       label: 本文
+    brand:
+      hint: "商品のブランド。構造化データに掲載されます。"
+      label: "ブランド"
     breakpoints:
       hint: 画面サイズ
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: デスクトップに表示される列の数
       label: 列
+    condition:
+      hint: "構造化データに掲載されます。"
+      label: "商品の状態"
+      options:
+        NewCondition: "新品"
+        RefurbishedCondition: "整備済み"
+        UsedCondition: "中古"
+        DamagedCondition: "傷あり"
     contact:
       label:
         one: 連絡先
         other: 連絡先
+    contact_page:
+      hint: "拠点を紹介するページ。各拠点がそこで構造化データとして記述されます。空欄の場合は /contact ページを使用します。"
+      label: "お問い合わせページ"
     contents:
       label: コンテンツ
     controls:
@@ -447,6 +504,9 @@ admin:
         label: 緯度
       lng:
         label: 経度
+    countries:
+      hint: "適用される国。"
+      label: "国"
     credit:
       label: クレジット
     cta:
@@ -458,10 +518,19 @@ admin:
         one: データ
         other: データ
     date:
+      expiry:
+        hint: "この日付以降の最初の公開時にページがサイトから削除されます。求人の場合は、Google しごと検索にも終了日が伝わります。"
+        label: "掲載終了日"
+      founded:
+        hint: "年（1924）または完全な日付（1924-03-01）。"
+        label: "設立日"
+        pattern: "年（1924）または日付（1924-03-01）を入力してください。"
       from: 開始日
       label: 日付
       sale: 販売日
       to: 終了日
+    days_range:
+      pattern: "日数（2）または範囲（2-4）"
     description:
       hint:
         タブ、検索結果、SMS/メッセージ/ソーシャルネットワークの
@@ -497,6 +566,17 @@ admin:
         other: ドキュメント
     draft:
       label: 下書き
+    education:
+      category:
+        label: 種類
+        options:
+          certificate: 証明書
+          degree: 学位
+      label:
+        one: 学歴
+        other: 学歴
+      school: 教育機関
+      title: 名称
     email:
       label: メールアドレス
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'ファイル項目のみ (例: .pdf, .doc, .docx)'
         label: 許可する拡張子
+      action:
+        hint: 'Netlify Forms またはサイト全体の送信先を使う場合は空欄にします。それ以外は、このフォームの送信先の完全な URL で、こちらが優先されます (例: Brevo は https://xxxx.sibforms.com/serve/…、Formspree は https://formspree.io/f/xxxx)'
+        label: 送信先URL
       autocomplete:
+        hint: 'ブラウザが項目の自動入力に提案する保存済みデータを指定します'
         label: オートコンプリート
         options:
           city: 市区町村
@@ -556,10 +640,13 @@ admin:
           one: フィールド
           other: フィールド
       label: フォーム
+      maxlength:
+        hint: '入力項目とテキストエリアのみ (例: 500)'
+        label: 最大文字数
       name:
-        hint: 'フォームと一緒に送信される識別子。Netlify はこれで送信データをまとめ、列名を決めます。意図的にすべての言語で共有されます。空欄の場合はラベルまたはブロックの位置から決まります。'
+        hint: 'フォームと一緒に送信される識別子。多言語サイトでは、すべての言語で同じ値にする必要があります。'
         label: 名前
-        pattern: '小文字、数字、ハイフン、アンダースコアのみを含み、スペース、 アクセント、特殊文字は含まない'
+        pattern: '英字、数字、ハイフン、アンダースコアのみを含み、スペース、アクセント、特殊文字は含まない'
       options:
         hint: 選択フィールドのみ
         label:
@@ -591,6 +678,10 @@ admin:
         large: 大
         medium: 中
         small: 小
+    gtin:
+      hint: "商品のバーコードの下にある番号（EAN-13、UPC、EAN-8、ITF-14）。構造化データに掲載され、Google はこれで店舗をまたいで商品を識別します。"
+      label: "GTIN（JAN / EAN / UPC）"
+      pattern: "スペースなしの 8、12、13 または 14 桁の数字"
     head_office:
       hint: "住所と連絡先が組織のものとなる拠点。下で入力する場合は空欄のままにします。"
       label: "本社"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: 敬称
     icon:
-      hint: 'アイコン名（例: phone）。https://lucide.dev/ または https://icons.getbootstrap.com/ を参照'
+      all: 'すべて'
+      choose: '選択'
+      close: '閉じる'
+      empty: '検索に一致するアイコンはありません'
+      hint: 'アイコン名（例: phone）。https://lucide.dev/ または使用しているアイコンライブラリを参照'
+      hint_picker: 'インストール済みのアイコン：'
       label: アイコン
+      remove: 'アイコンを削除'
+      search: '名前またはキーワード（英語）で検索'
+      title: 'アイコンを選択'
+      unknown: 'この名前のアイコンはインストールされていません'
     id:
       label: ID
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: 現在のページの言語と異なる場合は言語コードを入力（例：ja）
       label: 言語
+    languages:
+      hint: "その人が仕事で使う言語。構造化データに掲載されます。"
+      hint_organization: "組織の業務言語。構造化データに掲載されます。空欄の場合はサイトの言語になります。"
+      label: "言語"
     lastname:
       label: 姓
     layout:
@@ -702,8 +806,10 @@ admin:
         one: リンク
         other: リンク
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'デフォルト言語でのみ入力してください。ドキュメント: https://llmstxt.org/'
+    llms_sections:
+      hint: "これらのセクションのページを Markdown としてテキストの後に追加します。"
+      label: "セクション"
     location:
       label: 場所
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: 地図
     markers:
-      hint: 'JSON 座標。例: {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON 座標。例: [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: マーカー
+    mpn:
+      hint: "メーカー型番（Manufacturer Part Number）。構造化データに掲載されます。"
+      label: "MPN"
     newsletter:
       form:
         label: フォーム
+    no_index:
+      hint: "検索エンジンにこのページをインデックスせず、リンクもたどらないよう求め、サイトマップとサイト内検索から除外します。ページは公開されたままです。"
+      label: "インデックスしない"
     notes:
       hint: 'テキスト内の単語をノートにリンクするには、"[\\*]"を追加します。ノートと"[\\*]"は順序でリンクされます。'
       label:
         one: ノート
         other: ノート
+    number_of_employees:
+      hint: "組織の人数。構造化データに掲載されます。数値（200）または範囲（150-250）で入力します。"
+      label: "従業員数"
+      pattern: "数値（200）または範囲（150-250）を入力してください。"
     offer:
       label:
         one: オファー
@@ -735,8 +851,11 @@ admin:
         end: 終了
         start: 開始
     organization:
-      hint: "構造化データに公開する組織の情報。名称・ロゴ・SNSプロフィールはサイトから取得します：サイトのタイトル、ヘッダーのロゴ、SNSメニュー。"
+      hint: "構造化データで組織をどう記述するか：schema.org のタイプ、検索エンジンが読めるロゴ、他サイトのプロフィール。正式名称・本社・受賞歴などの基本情報は「設定 › 組織」で設定します。"
       label: "組織"
+    other_places:
+      hint: "組織のその他の拠点。その住所が本社の住所に追加されます。"
+      label: "その他の拠点"
     parent:
       label: 親ページ
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: プレースホルダー
     poster:
       label: ポスター
-      hint: 動画のプレースホルダー画像
+      hint: "動画のカバー画像。検索結果のサムネイルにも使われます。"
     prefix:
       label: プレフィックス
     press:
@@ -759,8 +878,14 @@ admin:
       hint: '例: 300000（300,000€の場合）'
       label: 価格
       sold: 販売価格
+    price_valid_until:
+      hint: "価格の最終日（セールの終了日など）。価格の下に表示され、その日まで構造化データに掲載されます。"
+      label: "価格の有効期限"
     quote:
       label: 引用
+    rating:
+      hint: 1〜5 の評価、小数も可（例：4.5）
+      label: 評価
     ratio:
       hint: メディアの縦横比（1 = 正方形）
       label: 比率
@@ -840,22 +965,67 @@ admin:
       label: 賃貸済み?
     required:
       label: 必須
+    return_category:
+      label: "ポリシーの種類"
+      options:
+        MerchantReturnFiniteReturnWindow: "一定の日数以内の返品"
+        MerchantReturnUnlimitedWindow: "期限なしの返品"
+        MerchantReturnNotPermitted: "返品不可"
+    return_days:
+      label: "返品期限（日数）"
+    return_fees:
+      label: "返品手数料"
+      options:
+        FreeReturn: "無料"
+        ReturnFeesCustomerResponsibility: "お客様負担"
+        ReturnShippingFees: "定額の返送料"
+    return_fees_amount:
+      hint: "サイトの通貨で。"
+      label: "返送料の金額"
+    return_methods:
+      label: "返品方法"
+      options:
+        ReturnByMail: "郵送"
+        ReturnInStore: "店頭"
+        ReturnAtKiosk: "端末または受取場所"
+    return_policy:
+      hint: "オンライン販売サイト向け：全商品に共通で一度だけ設定し、構造化データに掲載されます。種類と国、説明ページ、またはその両方を入力してください。"
+      label: "返品ポリシー"
+    return_refund:
+      label: "返金"
+      options:
+        FullRefund: "全額返金"
+        ExchangeRefund: "交換"
+        StoreCreditRefund: "ストアクレジット"
+    return_url:
+      hint: "サイト内のパス（/terms/）または完全な URL。"
+      label: "返品ポリシーのページ"
+    same_as:
+      hint: "他のサイトで組織を紹介しているページ（Chambers や Legal 500 のプロフィール、Wikipedia、Wikidata など）。検索エンジンが組織を識別する助けになります。ソーシャルプロフィールはソーシャルメニューから取得されます。"
+      label:
+        one: "外部プロフィール"
+        other: "外部プロフィール"
     schema_email:
       hint: "構造化データにメールアドレスを含めます。自動収集を抑えたい場合はオフにしてください。"
       label: "メールアドレスを公開しますか？"
     schema:
       hint: "このページが構造化データでどう記述されるか。"
       label: "構造化データ"
+    schema_logo:
+      hint: "ヘッダーのロゴが SVG または小さい場合の検索エンジン用ロゴ：白い背景でも見やすい、112 × 112 px 以上の PNG または JPG。空欄の場合はヘッダーのロゴを使用します。"
+      label: "検索エンジン用ロゴ"
     schema_type:
       options:
         Organization: "組織（汎用）"
         Corporation: "企業"
         LocalBusiness: "地域ビジネス"
         ProfessionalService: "専門サービス"
-        LegalService: "法務サービス"
-        MedicalOrganization: "医療機関"
         EducationalOrganization: "教育機関"
         NGO: "NGO・非営利団体"
+        GovernmentOrganization: "行政機関・公共団体"
+        NewsMediaOrganization: "報道機関・メディア"
+        ResearchOrganization: "研究機関"
+        SportsOrganization: "スポーツクラブ・団体"
         Place: "場所（汎用）"
         LandmarksOrHistoricalBuildings: "名所・歴史的建造物"
         TouristAttraction: "観光名所"
@@ -890,12 +1060,50 @@ admin:
         selection: 手動で選択
         taxonomies: タクソノミーで絞り込む
         toplevel: 第一階層のページ
+    seo:
+      label: "SEO – 検索エンジン最適化"
+      hint: "任意。検索結果とリンクのプレビューで、ページのタイトル・説明・画像を置き換えます。ページ自体は変わりません。"
+      title:
+        label: "SEOタイトル"
+        hint: "ブラウザのタブ、検索結果、リンクのプレビューに表示されるタイトル。後ろにサイト名が付きます（合計で全角約30文字）。空欄の場合はページのタイトルを使用します。"
+      description:
+        label: "SEO説明文"
+        hint: "検索結果とリンクのプレビューでタイトルの下に表示されるテキスト。全角約120文字。空欄の場合はページの説明を使用します。"
+      image:
+        label: "シェア画像"
+        hint: "SNSやメッセージアプリのプレビュー画像。1200 × 630 px にトリミングされます。空欄の場合はメイン画像を使用します。"
+    shipping:
+      hint: "オンライン販売サイト向け：全商品に共通で一度だけ設定し、構造化データに掲載されます。"
+      label: "配送"
+    shipping_free_above:
+      hint: "この注文金額から送料が無料になります。"
+      label: "送料無料になる金額"
+    shipping_handling:
+      hint: "注文が出荷されるまで：数値（1）または範囲（0-2）。"
+      label: "発送準備日数"
+    shipping_price:
+      hint: "送料無料の場合は 0。"
+      label: "料金"
+    shipping_rates:
+      hint: "配送先ごとに 1 つ。国を指定しない料金はすべての地域に適用されます。"
+      label:
+        one: "配送料金"
+        other: "配送料金"
+    shipping_transit:
+      hint: "数値（2）または範囲（2-4）。"
+      label: "配送日数"
     show_more:
       hint: より多くのアイテムを表示するボタンを表示
       label: もっと見る?
     show_places:
       hint: すでに保存された場所がある場合のみ（これにより下のマーカーが無効になります）
       label: すべての登録された場所を表示?
+    sku:
+      hint: "商品の社内管理コード（Stock Keeping Unit）。ページに表示され、構造化データに掲載されます。"
+      label: "SKU"
+    slogan:
+      hint: "組織のスローガン。構造化データに掲載されます。"
+      label: "スローガン"
     slug:
       hint: タイトルから自動生成する場合は空白のまま。**SEOへの影響に注意してください。**
       label: スラッグ
@@ -946,6 +1154,9 @@ admin:
       label: 概要
     surtitle:
       label: 上位タイトル
+    tax_id:
+      hint: "組織の税務上の識別番号（フランスでは SIREN 番号）。"
+      label: "税務識別番号"
     text:
       label: テキスト
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: 値
+    vat_id:
+      hint: "付加価値税（VAT）番号。例：FR12345678901"
+      label: "VAT 番号"
     vertical_align:
       hint: テキストの垂直方向の配置
       label: 垂直方向の配置
@@ -981,6 +1195,9 @@ admin:
         end: 終了
         start: 開始
     video:
+      description:
+        label: "説明"
+        hint: "動画の内容（検索エンジン向け）。"
       embed:
         label: 埋め込み動画
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: プラットフォーム
         hint: 動画があるプラットフォーム
+      title:
+        label: "タイトル"
+        hint: "動画の名前。スクリーンリーダーが読み上げ、検索エンジンに表示されます。60文字以内。"
+        pattern: "60文字以内"
       webm:
         label: WEBM
         hint: WEBM動画ファイル
@@ -1027,6 +1248,8 @@ admin:
     blocks: ブロック – 各ブロックタイプのデフォルトのレイアウトと外観
     credit: サイト下部のクレジット
     footer: サイト下部の情報テキスト
+    llms: 'GEO – 言語モデル向けサイトインデックス (llms.txt)'
+    llms_full: 'GEO – 言語モデル向けサイト全文 (llms-full.txt)'
     nav:
       footer:
         primary: "フッター – プライマリナビゲーション"
@@ -1041,9 +1264,10 @@ admin:
       primary: プライマリナビゲーション
       secondary: セカンダリナビゲーション
       social: ソーシャルナビゲーション
-    schema: "構造化データ – 組織と schema.org"
+    organization: "組織 – 基本情報・拠点・受賞歴"
+    schema: "構造化データ – schema.org"
     seo:
-      label: グローバルSEO
+      label: 'SEO – 検索エンジン向けサイトメタデータ'
       title: ウェブサイト名
   group:
     year: 年

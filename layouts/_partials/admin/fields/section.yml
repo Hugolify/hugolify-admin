@@ -1,0 +1,20 @@
+{{- $collections := slice -}}
+{{- range $collection, $value := site.Params.admin.collections }}
+  {{- if and .enable (ne $collection "indexes") (ne $collection "config") (ne $collection "menus") -}}
+    {{- if or (strings.Contains $collection "posts_authors") (strings.Contains $collection "posts_categories") (strings.Contains $collection "posts_tags") -}}
+      {{- $collection = replace $collection "posts_" "" -}} 
+    {{- end -}}
+    {{- $collections = $collections | append $collection -}}
+  {{- end -}}
+{{- end }}
+
+{{- $args := dict 
+  "label" (i18n "admin.fields.section.label")
+  "name" "section"
+  "options" $collections
+  "required" true
+  "i18n" "duplicate"
+  -}}
+
+{{ partial "admin/widgets/select.js" $args }}
+

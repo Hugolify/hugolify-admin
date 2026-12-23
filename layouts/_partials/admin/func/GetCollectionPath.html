@@ -1,0 +1,44 @@
+{{/*
+  Partial to get the `path` and `slug` templates of a collection
+
+  Both are written as Decap CMS reads them, `{{slug}}` in `path` standing for
+  the `slug` template: posts have `{{year}}/{{month}}/{{slug}}` and
+  `{{year}}-{{month}}-{{day}}-{{slug}}`, so a post is saved as
+  `2026/11/2026-11-29-hello.md`. Each CMS converts them to its own syntax.
+
+  The params of the collection come first (`admin.collections.{name}.path` and
+  `.slug`), set by the site or by the module shipping the collection. Then the
+  defaults below, for the collections whose module declares none, then a
+  branch bundle per entry (`{{slug}}/_index`) and the bare slug.
+
+  The defaults stay here rather than in the params of hugo.yaml: some configs
+  range over every collection of the params, enabled or not (the Tina filter),
+  and would then list these ones on every site.
+
+  - . (string) collection name
+
+  Returns a dict: path (string), slug (string)
+*/}}
+
+{{- $collection := . -}}
+
+{{- $defaults := dict
+  "casestudies" (dict "path" "{{year}}/{{slug}}")
+  "events" (dict "path" "{{year}}/{{slug}}" "slug" "{{year}}-{{slug}}")
+  "jobs" (dict "path" "{{year}}/{{slug}}" "slug" "{{year}}-{{month}}-{{day}}-{{slug}}")
+  "projects" (dict "path" "{{year}}/{{slug}}" "slug" "{{year}}-{{month}}-{{day}}-{{slug}}")
+  "services" (dict "path" "{{slug}}")
+-}}
+
+{{- $default := index $defaults $collection | default dict -}}
+{{- $path := $default.path | default "{{slug}}/_index" -}}
+{{- $slug := $default.slug | default "{{slug}}" -}}
+
+{{- with site.Params.admin.collections -}}
+  {{- with index . $collection -}}
+    {{- $path = .path | default $path -}}
+    {{- $slug = .slug | default $slug -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return dict "path" $path "slug" $slug -}}

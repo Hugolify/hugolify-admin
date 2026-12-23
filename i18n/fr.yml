@@ -171,6 +171,11 @@ admin:
       label:
         one: Tag
         other: Tags
+    menus:
+      _description: Tous les menus
+      label:
+        one: Menu
+        other: Menus
     pages:
       _description: Toutes les pages
       label:
@@ -310,6 +315,13 @@ admin:
       label:
         one: Tag
         other: Tags
+  field_groups:
+    content:
+      label: "Contenu"
+    relations:
+      label: "Relations"
+    seo:
+      label: "Référencement"
   fields:
     address:
       city:
@@ -317,10 +329,10 @@ admin:
       country:
         label: Pays
       country_code:
-        hint: "Code ISO 3166-1 alpha-2 du pays (FR, ES, BE…), utilisé par les données structurées. Le champ Pays reste le libellé affiché."
-        label: "Code pays"
+        hint: "Affiché dans la langue de la page, et publié en code ISO (FR, ES, BE…) dans les données structurées."
+        label: "Pays"
         pattern: "Deux lettres, code ISO 3166-1 alpha-2 (FR, ES, BE…)."
-      label: Addresse
+      label: Adresse
       street:
         label: Rue
       zipcode:
@@ -332,6 +344,16 @@ admin:
         center: Center
         end: End
         start: Start
+    alternate_name:
+      hint: "Les autres noms de la structure — plus court, sigle, ancien nom. Les moteurs de recherche peuvent en afficher un à la place du titre du site."
+      label:
+        one: "Nom alternatif"
+        other: "Noms alternatifs"
+    area_served:
+      hint: "Là où elle intervient, publié tel quel dans les données structurées : codes pays (FR, DE), régions, Worldwide…"
+      label:
+        one: "Zone d’intervention"
+        other: "Zones d’intervention"
     arguments:
       label:
         one: Argument
@@ -350,6 +372,27 @@ admin:
       label: Auteur
     autoplay:
       label: Autoplay
+    availability:
+      hint: "Affichée sur la page et publiée dans les données structurées. Vide : en stock."
+      label: "Disponibilité"
+      options:
+        InStock: "En stock"
+        LimitedAvailability: "Stock limité"
+        MadeToOrder: "Fabriqué à la commande"
+        PreOrder: "Précommande"
+        PreSale: "Prévente"
+        BackOrder: "En réapprovisionnement"
+        OutOfStock: "Rupture de stock"
+        SoldOut: "Épuisé"
+        Discontinued: "Plus commercialisé"
+    availability_starts:
+      hint: "Précommande, prévente ou réapprovisionnement : le jour où le produit sera disponible."
+      label: "Disponible à partir du"
+    awards:
+      hint: "Ses distinctions et classements (p. ex. Chambers Global 2026), publiés dans les données structurées."
+      label:
+        one: "Distinction"
+        other: "Distinctions"
     background:
       label: Avec un fond différent ?
     background_color:
@@ -363,6 +406,9 @@ admin:
         other: Blocs
     body:
       label: Corps du texte
+    brand:
+      hint: "Marque du produit, publiée dans les données structurées."
+      label: "Marque"
     breakpoints:
       hint: Dimension de l’écran
       label:
@@ -434,10 +480,21 @@ admin:
     column:
       hint: Nombre de colonnes affichées sur ordinateur
       label: Colonne
+    condition:
+      hint: "Publié dans les données structurées."
+      label: "État"
+      options:
+        NewCondition: "Neuf"
+        RefurbishedCondition: "Reconditionné"
+        UsedCondition: "Occasion"
+        DamagedCondition: "Endommagé"
     contact:
       label:
         one: Contact
         other: Contacts
+    contact_page:
+      hint: "La page qui présente les bureaux : chacun y est décrit dans les données structurées. Laissez vide pour la page /contact."
+      label: "Page contact"
     contents:
       label: Contenu
     controls:
@@ -449,6 +506,9 @@ admin:
         label: Latitude
       lng:
         label: Longitude
+    countries:
+      hint: "Les pays concernés."
+      label: "Pays"
     credit:
       label: Crédit
     cta:
@@ -460,10 +520,19 @@ admin:
         one: Donnée
         other: Données
     date:
+      expiry:
+        hint: "La page disparaît du site à la première publication qui suit cette date ; pour une offre d’emploi, Google Jobs connaît aussi sa date de fin."
+        label: "Date d’expiration"
+      founded:
+        hint: "Une année (1924) ou une date complète (1924-03-01)."
+        label: "Date de création"
+        pattern: "Une année (1924) ou une date (1924-03-01)."
       from: À partir du
       label: Date
       sale: Date de vente
       to: Jusqu’au
+    days_range:
+      pattern: "Un nombre de jours (2) ou une fourchette (2-4)"
     description:
       hint: Affiché dans les onglets, les résultats de recherche et l’aperçu des SMS/messages/réseaux sociaux
       label: Description
@@ -491,6 +560,17 @@ admin:
         other: Documents
     draft:
       label: Brouillon
+    education:
+      category:
+        label: Type
+        options:
+          certificate: Certificat
+          degree: Diplôme
+      label:
+        one: Formation
+        other: Formations
+      school: Établissement
+      title: Intitulé
     email:
       label: Email
     embed:
@@ -519,7 +599,11 @@ admin:
       accept:
         hint: 'Seulement pour les champs file (p. ex. .pdf, .doc, .docx)'
         label: Extensions acceptées
+      action:
+        hint: 'Laisser vide pour Netlify Forms ou l’URL d’envoi définie pour tout le site. Sinon, URL complète à laquelle ce formulaire est envoyé, prioritaire (p. ex. https://xxxx.sibforms.com/serve/… pour Brevo, https://formspree.io/f/xxxx pour Formspree)'
+        label: URL d’envoi
       autocomplete:
+        hint: 'Indique au navigateur quelles données enregistrées proposer pour préremplir le champ'
         label: Autocomplete
         options:
           city: Ville
@@ -550,10 +634,13 @@ admin:
           one: Champ
           other: Champs
       label: Formulaire
+      maxlength:
+        hint: 'Seulement pour les champs de saisie et les zones de texte (p. ex. 500)'
+        label: Nombre maximum de caractères
       name:
-        hint: 'Identifiant envoyé avec le formulaire : Netlify s’en sert pour regrouper les soumissions et nommer les colonnes. Volontairement partagé entre toutes les langues. Laissé vide, il est déduit du label ou de la position du bloc.'
+        hint: 'Identifiant envoyé avec le formulaire. Sur un site multilingue, il doit être identique dans toutes les langues.'
         label: Nom
-        pattern: 'Contient uniquement des lettres minuscules, des chiffres, des tirets et des tirets bas, sans espaces, accents ni caractères spéciaux'
+        pattern: 'Contient uniquement des lettres, des chiffres, des tirets et des tirets bas, sans espaces, accents ni caractères spéciaux'
       options:
         hint: Seulement pour les champs select
         label:
@@ -585,6 +672,10 @@ admin:
         large: Large
         medium: Medium
         small: Small
+    gtin:
+      hint: "Le numéro sous le code-barres du produit (EAN-13, UPC, EAN-8, ITF-14), publié dans les données structurées : Google s’en sert pour reconnaître le produit d’une boutique à l’autre."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 ou 14 chiffres, sans espace"
     head_office:
       hint: "Le lieu dont l’adresse et le contact sont ceux de la structure. Laissez vide pour les saisir ci-dessous."
       label: "Siège"
@@ -595,8 +686,17 @@ admin:
     honorific:
       label: Titre
     icon:
-      hint: 'Nom de l’icon (p. ex. phone). Voir https://lucide.dev/ ou https://icons.getbootstrap.com/'
+      all: 'Tous'
+      choose: 'Choisir'
+      close: 'Fermer'
+      empty: 'Aucune icône ne correspond à cette recherche'
+      hint: 'Nom de l’icône (p. ex. phone). Voir https://lucide.dev/ ou la bibliothèque d’icônes que vous utilisez'
+      hint_picker: 'Icônes installées :'
       label: Icone
+      remove: 'Retirer l’icône'
+      search: 'Rechercher par nom ou mot-clé (en anglais)'
+      title: 'Choisir une icône'
+      unknown: 'Aucune icône installée ne porte ce nom'
     id:
       label: ID
     image:
@@ -607,7 +707,7 @@ admin:
         hint: Pour une image qui transmet des informations (laisser vide si image décorative)
         label: Texte alternatif
       filter:
-        hint: "Choisir Linear pour une photo ou une capture d'écran, laisser vide pour conserver la configuration par défaut"
+        hint: "Choisir Linear pour une photo ou une capture d’écran, laisser vide pour conserver la configuration par défaut"
         label: "Modifier la qualité du filtre ?"
         options:
           box: "Filtre de moyenne simple et rapide, adapté à la réduction (par défaut)"
@@ -669,6 +769,10 @@ admin:
     lang:
       hint: "Saisir le code de langue (p. ex. fr) s’il diffère de celui de la page"
       label: Langue
+    languages:
+      hint: "Les langues dans lesquelles la personne travaille, publiées dans les données structurées."
+      hint_organization: "Les langues de travail de la structure, publiées dans les données structurées. Laissé vide : les langues du site."
+      label: "Langues"
     lastname:
       label: Nom
     layout:
@@ -694,8 +798,10 @@ admin:
         one: Lien
         other: Liens
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'À remplir dans la langue par défaut uniquement. Documentation : https://llmstxt.org/'
+    llms_sections:
+      hint: "Les pages de ces sections sont ajoutées après le texte, en Markdown."
+      label: "Sections"
     location:
       label: Lieu
     loop:
@@ -705,16 +811,26 @@ admin:
     map:
       label: Carte
     markers:
-      hint: 'Coordonnées JSON. p. ex. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'Coordonnées JSON. p. ex. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Marqueurs
+    mpn:
+      hint: "Référence fabricant du produit (Manufacturer Part Number), publiée dans les données structurées."
+      label: "MPN"
     newsletter:
       form:
         label: Formulaire
+    no_index:
+      hint: "Demande aux moteurs de recherche de ne pas indexer la page ni suivre ses liens, et la retire du sitemap et de la recherche du site. La page reste en ligne."
+      label: "Ne pas indexer"
     notes:
       hint: 'Pour lier un mot du texte à une note, suffixez le avec "[\*]". Les notes et les "[\*]" sont liés par leur ordre.'
       label:
         one: Note
         other: Notes
+    number_of_employees:
+      hint: "Le nombre de personnes de la structure, publié dans les données structurées : un nombre (200) ou une fourchette (150-250)."
+      label: "Effectif"
+      pattern: "Un nombre (200) ou une fourchette (150-250)."
     offer:
       label:
         one: Offre
@@ -727,13 +843,16 @@ admin:
         end: End
         start: Start
     organization:
-      hint: "Identité de la structure publiée dans les données structurées. Le nom, le logo et les profils sociaux viennent du site : son titre, le logo de l’en-tête et le menu des réseaux sociaux."
+      hint: "Comment la structure est décrite dans les données structurées : son type schema.org, un logo lisible par les moteurs de recherche, ses profils sur d’autres sites. Son identité — raison sociale, siège, distinctions… — se règle dans Config › Organisation."
       label: "Organisation"
+    other_places:
+      hint: "Les autres lieux de la structure : leur adresse s’ajoute à celle du siège."
+      label: "Autres implantations"
     parent:
       label: Page parente
     pdf:
       label: PDF
-      hint: "Compresser le PDF avant l'envoi : https://www.adobe.com/fr/acrobat/online/compress-pdf.html"
+      hint: "Compresser le PDF avant l’envoi : https://www.adobe.com/fr/acrobat/online/compress-pdf.html"
     phone:
       label: Téléphone
       hint: 'Format international, p. ex. +33 1 23 45 67 89'
@@ -741,7 +860,7 @@ admin:
       label: Placeholder
     poster:
       label: Poster
-      hint: Image de présentation pour la vidéo
+      hint: "Image de présentation de la vidéo, aussi sa vignette dans les résultats de recherche."
     prefix:
       label: Prefix
     press:
@@ -751,8 +870,14 @@ admin:
       hint: 'p. ex. 300000 (pour 300 000 €)'
       label: Prix
       sold: Prix vendu
+    price_valid_until:
+      hint: "Le dernier jour du prix, la fin d’une promotion par exemple : affiché sous le prix et publié dans les données structurées jusqu’à cette date."
+      label: "Prix valable jusqu’au"
     quote:
       label: Citation
+    rating:
+      hint: Note de 1 à 5, décimales possibles (ex. 4.5)
+      label: Note
     ratio:
       hint: Ratio d’affichage du média (1 = carré)
       label: Ratio
@@ -826,28 +951,73 @@ admin:
     reference:
       label: Reference
     rel:
-      hint: "Valeur de l'attribut rel du lien. «me» signale un profil de la même identité (vérification Mastodon / IndieWeb). Laisser vide pour ne pas l'ajouter."
+      hint: "Valeur de l’attribut rel du lien. «me» signale un profil de la même identité (vérification Mastodon / IndieWeb). Laisser vide pour ne pas l’ajouter."
       label: Rel
     rent:
       label: Loué ?
     required:
       label: Requis
+    return_category:
+      label: "Type de politique"
+      options:
+        MerchantReturnFiniteReturnWindow: "Retours sous un nombre de jours défini"
+        MerchantReturnUnlimitedWindow: "Retours sans limite de durée"
+        MerchantReturnNotPermitted: "Retours non acceptés"
+    return_days:
+      label: "Délai de retour, en jours"
+    return_fees:
+      label: "Frais de retour"
+      options:
+        FreeReturn: "Gratuits"
+        ReturnFeesCustomerResponsibility: "À la charge du client"
+        ReturnShippingFees: "Frais de retour forfaitaires"
+    return_fees_amount:
+      hint: "Dans la devise du site."
+      label: "Montant des frais de retour"
+    return_methods:
+      label: "Modes de retour"
+      options:
+        ReturnByMail: "Par courrier"
+        ReturnInStore: "En magasin"
+        ReturnAtKiosk: "En borne ou point relais"
+    return_policy:
+      hint: "Pour un site qui vend en ligne : indiquée une fois pour tous les produits, publiée dans les données structurées. Renseigner son type et ses pays, la page qui la décrit, ou les deux."
+      label: "Politique de retour"
+    return_refund:
+      label: "Remboursement"
+      options:
+        FullRefund: "Remboursement intégral"
+        ExchangeRefund: "Échange"
+        StoreCreditRefund: "Avoir"
+    return_url:
+      hint: "Un chemin du site (/cgv/) ou une URL complète."
+      label: "Page de la politique de retour"
+    same_as:
+      hint: "Pages qui décrivent la structure sur d’autres sites : fiche Chambers ou Legal 500, Wikipédia, Wikidata… Elles aident les moteurs de recherche à la reconnaître. Les réseaux sociaux viennent du menu des réseaux sociaux."
+      label:
+        one: "Profil externe"
+        other: "Profils externes"
     schema_email:
       hint: "Inclut les adresses e-mail dans les données structurées. À désactiver pour limiter la collecte automatisée."
       label: "Publier les adresses e-mail ?"
     schema:
       hint: "Comment cette page est décrite dans les données structurées."
       label: "Données structurées"
+    schema_logo:
+      hint: "Pour les moteurs de recherche, quand le logo de l’en-tête est un SVG ou de petite taille : un PNG ou un JPG d’au moins 112 × 112 px, lisible sur fond blanc. Laissez vide pour utiliser le logo de l’en-tête."
+      label: "Logo pour les moteurs de recherche"
     schema_type:
       options:
         Organization: "Organisation (générique)"
         Corporation: "Société"
         LocalBusiness: "Commerce de proximité"
         ProfessionalService: "Service professionnel"
-        LegalService: "Service juridique"
-        MedicalOrganization: "Organisation médicale"
         EducationalOrganization: "Établissement d’enseignement"
         NGO: "ONG / association"
+        GovernmentOrganization: "Administration / collectivité"
+        NewsMediaOrganization: "Média / organe de presse"
+        ResearchOrganization: "Organisme de recherche"
+        SportsOrganization: "Club / organisation sportive"
         Place: "Lieu (générique)"
         LandmarksOrHistoricalBuildings: "Monument ou bâtiment historique"
         TouristAttraction: "Site touristique"
@@ -882,12 +1052,50 @@ admin:
         selection: Sélection manuelle
         taxonomies: Filtrer par taxonomie
         toplevel: Pages de premier niveau
+    seo:
+      label: "Référencement – SEO"
+      hint: "Facultatif. Remplace le titre, la description et l’image de la page dans les résultats de recherche et les aperçus de partage, sans rien changer à la page elle-même."
+      title:
+        label: "Titre SEO"
+        hint: "Titre de l’onglet, des résultats de recherche et des aperçus de partage, suivi du nom du site : 60 caractères environ au total. Laisser vide pour reprendre le titre de la page."
+      description:
+        label: "Description SEO"
+        hint: "Texte affiché sous le titre dans les résultats de recherche et les aperçus de partage, 150 à 160 caractères environ. Laisser vide pour reprendre la description de la page."
+      image:
+        label: "Image de partage"
+        hint: "Image des aperçus sur les réseaux sociaux et les messageries, recadrée au format 1200 × 630 px. Laisser vide pour reprendre l’image principale."
+    shipping:
+      hint: "Pour un site qui vend en ligne : indiquée une fois pour tous les produits, publiée dans les données structurées."
+      label: "Livraison"
+    shipping_free_above:
+      hint: "Montant de commande à partir duquel la livraison est offerte."
+      label: "Offerte à partir de"
+    shipping_handling:
+      hint: "Avant l’expédition d’une commande : un nombre (1) ou une fourchette (0-2)."
+      label: "Délai de préparation, en jours"
+    shipping_price:
+      hint: "0 pour une livraison offerte."
+      label: "Prix"
+    shipping_rates:
+      hint: "Un par destination. Un tarif sans pays s’applique partout."
+      label:
+        one: "Tarif de livraison"
+        other: "Tarifs de livraison"
+    shipping_transit:
+      hint: "Un nombre (2) ou une fourchette (2-4)."
+      label: "Délai de transport, en jours"
     show_more:
       hint: Affiche un bouton pour voir plus d’éléments
       label: Plus d’items ?
     show_places:
       hint: "Uniquement si des lieux sont déjà enregistrés (cela désactive le marqueur ci-dessous)"
       label: Affiche tous les lieux ?
+    sku:
+      hint: "Référence interne du produit (Stock Keeping Unit), affichée sur la page et publiée dans les données structurées."
+      label: "SKU"
+    slogan:
+      hint: "La signature de la structure, publiée dans les données structurées."
+      label: "Slogan"
     slug:
       hint: "Laisser vide pour le générer depuis le titre. **Attention à l’impact SEO.**"
       label: Slug
@@ -942,6 +1150,9 @@ admin:
       label: Suffix
     surtitle:
       label: Sur-titre
+    tax_id:
+      hint: "Identifiant fiscal de la structure (le numéro SIREN en France)."
+      label: "Identifiant fiscal"
     text:
       label: Texte
     theme:
@@ -967,6 +1178,9 @@ admin:
       label: URL
     value:
       label: valeur
+    vat_id:
+      hint: "Numéro de TVA intracommunautaire, p. ex. FR12345678901."
+      label: "N° de TVA"
     vertical_align:
       hint: Alignement vertical du texte
       label: Alignement vertical
@@ -975,6 +1189,9 @@ admin:
         end: End
         start: Start
     video:
+      description:
+        label: "Description"
+        hint: "Ce que montre la vidéo, pour les moteurs de recherche."
       embed:
         label: Vidéo embed
       id:
@@ -991,6 +1208,10 @@ admin:
       platform:
         label: Plateforme
         hint: La plateforme sur laquelle se trouve la vidéo
+      title:
+        label: "Titre"
+        hint: "Nom de la vidéo, lu par les lecteurs d’écran et repris par les moteurs de recherche. 60 caractères maximum."
+        pattern: "60 caractères maximum"
       webm:
         label: WEBM
         hint: Vidéo au format WEBM
@@ -1021,6 +1242,8 @@ admin:
     blocks: Blocs – Mise en page et apparence par défaut de chaque type de bloc
     credit: Footer – Crédits en bas du site
     footer: Footer – Blocs et informations en bas du site
+    llms: 'Référencement – GEO, index du site pour les modèles de langage (llms.txt)'
+    llms_full: 'Référencement – GEO, texte complet du site pour les modèles de langage (llms-full.txt)'
     nav:
       footer:
         primary: "Footer – Navigation principale"
@@ -1035,9 +1258,10 @@ admin:
       primary: Navigation principale
       secondary: Navigation secondaire
       social: Navigation réseaux sociaux
-    schema: "Données structurées – Organisation et schema.org"
+    organization: "Organisation – Identité, implantations et distinctions"
+    schema: "Données structurées – schema.org"
     seo:
-      label: Référencement – SEO (Search Engine Optimization) global
+      label: 'Référencement – SEO, métadonnées du site pour les moteurs de recherche'
       title: Nom du site
   group:
     year: Année
@@ -1064,6 +1288,8 @@ admin:
       label: Icône
     map:
       label: Carte
+    qr:
+      label: QR code
     span_lang:
       label: "Langue (span)"
     twitch:

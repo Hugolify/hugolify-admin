@@ -1,0 +1,14 @@
+{
+  name: 'projects',
+  folder: 'content/projects',
+  label: '{{ i18n "admin.collections.projects.label" }}',
+  label_singular: '{{ i18n "admin.collections.projects.label" 1 }}',
+  description: '{{ i18n "admin.collections.projects._description" }}',
+  i18n: true,
+  {{ partial "admin/collections/config/create.yml" . }}
+  {{ partial "admin/collections/config/preview.yml" . }}
+  {{ partial "admin/collections/config/path.yml" . }}
+  {{ partial "admin/collections/config/slug.yml" . }}
+  
+  {{ partial "admin/collections/types/_default.yml" . }}
+}

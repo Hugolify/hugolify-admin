@@ -1,0 +1,81 @@
+{{/*
+  The seo field (fields/seo.yml) rebuilt as a SEO field of Sveltia CMS (5.11 or
+  later). Called by collection/fields.html on the Object field named seo,
+  which only fields/seo.yml writes. Every other CMS keeps the Object field,
+  and the front matter one shape: seo.title, seo.description, seo.image.
+
+  Why
+  ---
+  Below the title and the description, a bar compares their length with the
+  recommended one. Left empty, each one shows the title or the description of
+  the entry as a placeholder, measured by the bar: the texts head/seo.html in
+  the theme falls back to, which are the `fallback` defaults of Sveltia CMS.
+  Editors see whether the page needs one, without filling anything in.
+
+  How
+  ---
+  - The title and the description lose their `widget`: Sveltia CMS reads an
+    item without one as a property of the SEO field, which has the bar. The
+    image keeps it, an ordinary field with the options of widgets/image.js.
+  - The bar of the title takes off ` | Site name`, which the theme adds after
+    it, from the 50 to 60 characters of the whole title tag. A very long site
+    name still leaves the page 10 to 20. The site name is the one the theme
+    prints (func/GetSiteName.html), or the title of the site with a theme
+    older than that partial. It also names the site in the search preview.
+  - No `required: false`: Sveltia CMS would hide the group behind an Add
+    checkbox, and the bars with it. It saves nothing as long as it is empty.
+    `collapsed: auto` folds it once a property is filled in.
+  - `admin.fields.seo.use_ai: true` adds the button that writes the title and
+    the description with AI (Sveltia CMS 5.12 or later). `admin.fields.seo`
+    may also be a list of fields (func/GetFields.html), hence the map test.
+
+  Input  : dict, the Object field
+  Output : dict, the SEO field
+*/}}
+{{- $properties := slice "title" "description" -}}
+{{- $siteName := site.Title -}}
+{{- if templates.Exists "_partials/func/GetSiteName.html" -}}
+  {{- $siteName = partial "func/GetSiteName.html" -}}
+{{- end -}}
+{{- $max := int (math.Max 20 (sub 60 (strings.RuneCount (printf " | %s" $siteName)))) -}}
+{{- $length := slice (sub $max 10) $max -}}
+{{- $useAI := false -}}
+{{- with site.Params.admin.fields.seo -}}
+  {{- if reflect.IsMap . -}}
+    {{- $useAI = .use_ai | default false -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $fields := slice -}}
+{{- range .fields -}}
+  {{- $field := . -}}
+  {{- if and (reflect.IsMap .) (in $properties .name) -}}
+    {{- $field = dict -}}
+    {{- range $key, $value := . -}}
+      {{- if ne $key "widget" -}}
+        {{- $field = merge $field (dict $key $value) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq .name "title" -}}
+      {{- $field = merge $field (dict "length" $length) -}}
+    {{- end -}}
+    {{- if $useAI -}}
+      {{- $field = merge $field (dict "use_ai" true) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fields = $fields | append $field -}}
+{{- end -}}
+
+{{- $item := dict -}}
+{{- range $key, $value := . -}}
+  {{- if not (in (slice "collapsed" "fields" "required" "widget") $key) -}}
+    {{- $item = merge $item (dict $key $value) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return merge $item (dict
+  "collapsed" "auto"
+  "fields" $fields
+  "site_name" $siteName
+  "widget" "seo"
+) -}}
