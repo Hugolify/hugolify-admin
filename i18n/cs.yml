@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Rok
   shortcodes:
-    alert:
+
+    abbr:
+      label: Zkratka    alert:
       label: Upozornění
     alert_block:
       label: Blok upozornění

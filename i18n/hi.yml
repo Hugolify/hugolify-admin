@@ -1272,7 +1272,9 @@ admin:
   group:
     year: वर्ष
   shortcodes:
-    alert:
+
+    abbr:
+      label: संक्षिप्त    alert:
       label: चेतावनी
     alert_block:
       label: चेतावनी ब्लॉक

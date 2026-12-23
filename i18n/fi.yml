@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Vuosi
   shortcodes:
-    alert:
+
+    abbr:
+      label: Lyhenne    alert:
       label: Hälytys
     alert_block:
       label: Hälytyslohko

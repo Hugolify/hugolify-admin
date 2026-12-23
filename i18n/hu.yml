@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Év
   shortcodes:
-    alert:
+
+    abbr:
+      label: Rövidítés    alert:
       label: Figyelmeztetés
     alert_block:
       label: Figyelmeztetési blokk

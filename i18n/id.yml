@@ -1272,7 +1272,9 @@ admin:
   group:
     year: Tahun
   shortcodes:
-    alert:
+
+    abbr:
+      label: Singkatan    alert:
       label: Peringatan
     alert_block:
       label: Blok peringatan
