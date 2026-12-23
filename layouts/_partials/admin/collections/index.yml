@@ -1,0 +1,9 @@
+{{/* Flow style list, in the order of `admin/func/GetCollections.html`, read by
+     the Tina config. No divider: Tina has none. */}}
+collections: [
+  {{- range partial "admin/func/GetCollections.html" . }}
+    {{- range .collections }}
+      {{ partial "admin/collections/collection.yml" . }},
+    {{- end -}}
+  {{- end }}
+]

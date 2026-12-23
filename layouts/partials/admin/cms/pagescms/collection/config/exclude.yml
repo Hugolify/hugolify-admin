@@ -1,4 +1,0 @@
-{{/* File names Pages CMS leaves out of the collection, e.g. `_index.md` */}}
-{{- with (index site.Params.admin.collections .).exclude }}
-exclude: {{ . | jsonify }},
-{{- end -}}

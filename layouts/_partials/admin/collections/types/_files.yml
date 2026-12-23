@@ -1,0 +1,26 @@
+{{/*
+  Files collection
+  ================
+  Prints the raw (flow style) YAML of a collection of data files, such as
+  `config` and `menus`: one file per name of its `files` list, written by
+  `admin/datas/{name}.yml`. Pages CMS makes it a group, see
+  `admin/cms/pagescms/collection/entry.html`.
+
+  Input  : string — collection name
+*/}}
+{{- $collection := . -}}
+{{- $files := partial "admin/collections/config/files.yml" (dict "collection" $collection) -}}
+{{- $description := i18n (printf "admin.collections.%s._description" $collection) | default false }}
+{
+  name: '{{ $collection }}',
+  label: '{{ i18n (printf "admin.collections.%s.label" $collection) | default ($collection | humanize) }}',
+  {{- with $description }}
+  description: '{{ . }}',
+  {{- end }}
+  editor: { preview: {{ site.Params.admin.preview | default false }} },
+  i18n: {
+    structure: 'single_file'
+  },
+  {{ partial "admin/collections/config/icon.yml" $collection }}
+  {{ $files }}
+}

@@ -169,6 +169,11 @@ admin:
       label:
         one: Štítek
         other: Štítky
+    menus:
+      _description: Všechna menu
+      label:
+        one: Menu
+        other: Menu
     pages:
       _description: Všechny stránky
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: Štítek
         other: Štítky
+  field_groups:
+    content:
+      label: "Obsah"
+    relations:
+      label: "Vazby"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: Země
       country_code:
-        hint: "Kód země podle ISO 3166-1 alpha-2 (FR, ES, BE…), používaný strukturovanými daty. Pole Země zůstává zobrazovaným popiskem."
-        label: "Kód země"
+        hint: "Zobrazuje se v jazyce stránky a ve strukturovaných datech se zveřejňuje jako kód ISO (FR, ES, BE…)."
+        label: "Země"
         pattern: "Dvě písmena, kód ISO 3166-1 alpha-2 (FR, ES, BE…)."
       label: Adresa
       street:
@@ -330,6 +342,16 @@ admin:
         center: Střed
         end: Konec
         start: Začátek
+    alternate_name:
+      hint: "Další názvy subjektu: kratší, zkratka, dřívější název. Vyhledávače mohou některý z nich zobrazit místo názvu webu."
+      label:
+        one: "Alternativní název"
+        other: "Alternativní názvy"
+    area_served:
+      hint: "Kde působí, zveřejněno beze změny ve strukturovaných datech: kódy zemí (FR, DE), regiony, Worldwide…"
+      label:
+        one: "Oblast působnosti"
+        other: "Oblasti působnosti"
     arguments:
       label:
         one: Argument
@@ -348,6 +370,27 @@ admin:
       label: Autor
     autoplay:
       label: Automatické přehrávání
+    availability:
+      hint: "Zobrazená na stránce a zveřejněná ve strukturovaných datech. Prázdné: skladem."
+      label: "Dostupnost"
+      options:
+        InStock: "Skladem"
+        LimitedAvailability: "Omezené množství"
+        MadeToOrder: "Na zakázku"
+        PreOrder: "Předobjednávka"
+        PreSale: "Předprodej"
+        BackOrder: "Čeká na naskladnění"
+        OutOfStock: "Není skladem"
+        SoldOut: "Vyprodáno"
+        Discontinued: "Ukončený prodej"
+    availability_starts:
+      hint: "Předobjednávka, předprodej nebo čekání na naskladnění: den, kdy bude produkt dostupný."
+      label: "Dostupné od"
+    awards:
+      hint: "Jeho ocenění a umístění v žebříčcích (např. Chambers Global 2026), zveřejněná ve strukturovaných datech."
+      label:
+        one: "Ocenění"
+        other: "Ocenění"
     background:
       label: S pozadím?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Bloky
     body:
       label: Tělo
+    brand:
+      hint: "Značka produktu, zveřejněná ve strukturovaných datech."
+      label: "Značka"
     breakpoints:
       hint: Velikost obrazovky
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Počet sloupců zobrazených na desktopu
       label: Sloupec
+    condition:
+      hint: "Zveřejněný ve strukturovaných datech."
+      label: "Stav"
+      options:
+        NewCondition: "Nový"
+        RefurbishedCondition: "Repasovaný"
+        UsedCondition: "Použitý"
+        DamagedCondition: "Poškozený"
     contact:
       label:
         one: Kontakt
         other: Kontakty
+    contact_page:
+      hint: "Stránka představující pobočky: každá je na ní popsána ve strukturovaných datech. Nechte prázdné pro stránku /contact."
+      label: "Kontaktní stránka"
     contents:
       label: Obsah
     controls:
@@ -447,6 +504,9 @@ admin:
         label: Zeměpisná šířka
       lng:
         label: Zeměpisná délka
+    countries:
+      hint: "Země, pro které platí."
+      label: "Země"
     credit:
       label: Kredit
     cta:
@@ -458,10 +518,19 @@ admin:
         one: Data
         other: Data
     date:
+      expiry:
+        hint: "Stránka zmizí z webu při prvním zveřejnění po tomto datu; u pracovní nabídky zná její konec i Google Jobs."
+        label: "Datum vypršení"
+      founded:
+        hint: "Rok (1924) nebo celé datum (1924-03-01)."
+        label: "Datum založení"
+        pattern: "Rok (1924) nebo datum (1924-03-01)."
       from: Od
       label: Datum
       sale: Datum prodeje
       to: Do
+    days_range:
+      pattern: "Počet dní (2) nebo rozsah (2-4)"
     description:
       hint:
         Zobrazeno na kartách, ve výsledcích vyhledávání a v náhledu SMS/Zpráv/Sociálních sítí
@@ -497,6 +566,17 @@ admin:
         other: Dokumenty
     draft:
       label: Koncept
+    education:
+      category:
+        label: Typ
+        options:
+          certificate: Certifikát
+          degree: Diplom
+      label:
+        one: Vzdělání
+        other: Vzdělání
+      school: Vzdělávací instituce
+      title: Název
     email:
       label: E-mail
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Pouze pro souborová pole (např. .pdf, .doc, .docx)'
         label: Povolené přípony
+      action:
+        hint: 'Ponechte prázdné pro Netlify Forms nebo adresu odesílání nastavenou pro celý web. Jinak úplná URL, na kterou se tento formulář odesílá, s přednostní platností (např. https://xxxx.sibforms.com/serve/… pro Brevo, https://formspree.io/f/xxxx pro Formspree)'
+        label: Cílová URL
       autocomplete:
+        hint: 'Určuje, jaká uložená data má prohlížeč nabídnout k vyplnění pole'
         label: Automatické dokončování
         options:
           city: Město
@@ -556,10 +640,13 @@ admin:
           one: Pole
           other: Pole
       label: Formulář
+      maxlength:
+        hint: 'Pouze pro vstupní pole a textové oblasti (např. 500)'
+        label: Maximální počet znaků
       name:
-        hint: 'Identifikátor odesílaný s formulářem: Netlify jej používá k seskupení odeslání a pojmenování sloupců. Záměrně je sdílený mezi všemi jazyky. Pokud zůstane prázdný, odvodí se z popisku nebo z pozice bloku.'
+        hint: 'Identifikátor odesílaný s formulářem. Na vícejazyčném webu musí být ve všech jazycích stejný.'
         label: Jméno
-        pattern: 'Obsahuje pouze malá písmena, čísla, pomlčky a podtržítka, bez mezer, diakritiky nebo speciálních znaků'
+        pattern: 'Obsahuje pouze písmena, čísla, pomlčky a podtržítka, bez mezer, diakritiky nebo speciálních znaků'
       options:
         hint: Pouze pro výběrová pole
         label:
@@ -591,6 +678,10 @@ admin:
         large: Velký
         medium: Střední
         small: Malý
+    gtin:
+      hint: "Číslo pod čárovým kódem produktu (EAN-13, UPC, EAN-8, ITF-14), zveřejněné ve strukturovaných datech: Google podle něj rozpozná produkt napříč obchody."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 nebo 14 číslic, bez mezer"
     head_office:
       hint: "Místo, jehož adresa a kontakt jsou adresou a kontaktem subjektu. Nechte prázdné a vyplňte je níže."
       label: "Sídlo"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Oslovení
     icon:
-      hint: 'Název ikony (např. phone). Viz https://lucide.dev/ nebo https://icons.getbootstrap.com/'
+      all: 'Vše'
+      choose: 'Vybrat'
+      close: 'Zavřít'
+      empty: 'Tomuto hledání neodpovídá žádná ikona'
+      hint: 'Název ikony (např. phone). Viz https://lucide.dev/ nebo knihovna ikon, kterou používáte'
+      hint_picker: 'Nainstalované ikony:'
       label: Ikona
+      remove: 'Odebrat ikonu'
+      search: 'Hledat podle názvu nebo klíčového slova (anglicky)'
+      title: 'Vyberte ikonu'
+      unknown: 'Žádná nainstalovaná ikona nemá tento název'
     id:
       label: ID
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: Zadejte kód jazyka (např. fr), pokud se liší od aktuálního jazyka stránky
       label: Jazyk
+    languages:
+      hint: "Jazyky, ve kterých osoba pracuje, zveřejněné ve strukturovaných datech."
+      hint_organization: "Pracovní jazyky subjektu, zveřejněné ve strukturovaných datech. Ponecháno prázdné: jazyky webu."
+      label: "Jazyky"
     lastname:
       label: Příjmení
     layout:
@@ -702,8 +806,10 @@ admin:
         one: Odkaz
         other: Odkazy
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Vyplňte pouze ve výchozím jazyce. Dokumentace: https://llmstxt.org/'
+    llms_sections:
+      hint: "Stránky těchto sekcí se přidají za text jako Markdown."
+      label: "Sekce"
     location:
       label: Poloha
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: Mapa
     markers:
-      hint: 'Souřadnice JSON. např. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'Souřadnice JSON. např. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Značky
+    mpn:
+      hint: "Katalogové číslo výrobce (Manufacturer Part Number), zveřejněné ve strukturovaných datech."
+      label: "MPN"
     newsletter:
       form:
         label: Formulář
+    no_index:
+      hint: "Požádá vyhledávače, aby tuto stránku neindexovaly a nesledovaly její odkazy, a vyřadí ji ze sitemapy a z vyhledávání na webu. Stránka zůstává online."
+      label: "Neindexovat"
     notes:
       hint: 'Chcete-li propojit slovo v textu s poznámkou, přidejte za něj "[\*]". Poznámky a "[\*]" jsou propojeny podle jejich pořadí.'
       label:
         one: Poznámka
         other: Poznámky
+    number_of_employees:
+      hint: "Počet lidí v subjektu, zveřejněný ve strukturovaných datech: číslo (200) nebo rozpětí (150-250)."
+      label: "Počet zaměstnanců"
+      pattern: "Číslo (200) nebo rozpětí (150-250)."
     offer:
       label:
         one: Nabídka
@@ -735,8 +851,11 @@ admin:
         end: Konec
         start: Začátek
     organization:
-      hint: "Identita subjektu ve strukturovaných datech. Název, logo a profily na sociálních sítích se přebírají z webu: jeho název, logo v záhlaví a menu sociálních sítí."
+      hint: "Jak je subjekt popsán ve strukturovaných datech: jeho typ schema.org, logo čitelné pro vyhledávače, jeho profily na jiných webech. Jeho identita — obchodní firma, sídlo, ocenění… — se nastavuje v Konfigurace › Organizace."
       label: "Organizace"
+    other_places:
+      hint: "Další místa subjektu: jejich adresa se přidá k adrese sídla."
+      label: "Další pobočky"
     parent:
       label: Nadřazená stránka
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: Zástupný text
     poster:
       label: Plakát
-      hint: Plakátový obrázek pro video
+      hint: "Úvodní obrázek videa, zároveň jeho náhled ve výsledcích vyhledávání."
     prefix:
       label: Předpona
     press:
@@ -759,8 +878,14 @@ admin:
       hint: 'např. 300000 (pro 300 000 Kč)'
       label: Cena
       sold: Prodejní cena
+    price_valid_until:
+      hint: "Poslední den ceny, například konec akce: zobrazený pod cenou a do té doby zveřejněný ve strukturovaných datech."
+      label: "Cena platí do"
     quote:
       label: Citát
+    rating:
+      hint: Hodnocení od 1 do 5, lze zadat desetinné číslo (např. 4.5)
+      label: Hodnocení
     ratio:
       hint: Poměr stran média (1 = čtverec)
       label: Poměr stran
@@ -840,22 +965,67 @@ admin:
       label: Pronájem?
     required:
       label: Povinné
+    return_category:
+      label: "Typ pravidel"
+      options:
+        MerchantReturnFiniteReturnWindow: "Vrácení ve stanoveném počtu dní"
+        MerchantReturnUnlimitedWindow: "Vrácení bez časového omezení"
+        MerchantReturnNotPermitted: "Vrácení není možné"
+    return_days:
+      label: "Lhůta pro vrácení ve dnech"
+    return_fees:
+      label: "Náklady na vrácení"
+      options:
+        FreeReturn: "Zdarma"
+        ReturnFeesCustomerResponsibility: "Hradí zákazník"
+        ReturnShippingFees: "Paušální poštovné za vrácení"
+    return_fees_amount:
+      hint: "V měně webu."
+      label: "Výše poštovného za vrácení"
+    return_methods:
+      label: "Způsoby vrácení"
+      options:
+        ReturnByMail: "Poštou"
+        ReturnInStore: "V prodejně"
+        ReturnAtKiosk: "V automatu nebo výdejním místě"
+    return_policy:
+      hint: "Pro web s online prodejem: uvedená jednou pro všechny produkty, zveřejněná ve strukturovaných datech. Vyplňte typ a země, stránku s popisem, nebo obojí."
+      label: "Pravidla vracení"
+    return_refund:
+      label: "Vrácení peněz"
+      options:
+        FullRefund: "Plné vrácení peněz"
+        ExchangeRefund: "Výměna"
+        StoreCreditRefund: "Dobropis"
+    return_url:
+      hint: "Cesta webu (/obchodni-podminky/) nebo celá URL adresa."
+      label: "Stránka pravidel vracení"
+    same_as:
+      hint: "Stránky, které subjekt popisují na jiných webech: profil v Chambers nebo Legal 500, Wikipedie, Wikidata… Pomáhají vyhledávačům ho rozpoznat. Profily na sociálních sítích se přebírají z menu sociálních sítí."
+      label:
+        one: "Externí profil"
+        other: "Externí profily"
     schema_email:
       hint: "Zahrne e-mailové adresy do strukturovaných dat. Vypněte pro omezení automatického sběru."
       label: "Publikovat e-mailové adresy?"
     schema:
       hint: "Jak se tato stránka popisuje ve strukturovaných datech."
       label: "Strukturovaná data"
+    schema_logo:
+      hint: "Pro vyhledávače, pokud je logo v záhlaví ve formátu SVG nebo je malé: PNG nebo JPG o velikosti alespoň 112 × 112 px, dobře čitelné na bílém pozadí. Nechte prázdné a použije se logo ze záhlaví."
+      label: "Logo pro vyhledávače"
     schema_type:
       options:
         Organization: "Organizace (obecná)"
         Corporation: "Společnost"
         LocalBusiness: "Místní podnik"
         ProfessionalService: "Profesionální služba"
-        LegalService: "Právní služba"
-        MedicalOrganization: "Zdravotnická organizace"
         EducationalOrganization: "Vzdělávací instituce"
         NGO: "NNO / spolek"
+        GovernmentOrganization: "Úřad / veřejná instituce"
+        NewsMediaOrganization: "Zpravodajské médium"
+        ResearchOrganization: "Výzkumná instituce"
+        SportsOrganization: "Sportovní klub / organizace"
         Place: "Místo (obecné)"
         LandmarksOrHistoricalBuildings: "Památka nebo historická budova"
         TouristAttraction: "Turistická atrakce"
@@ -890,12 +1060,50 @@ admin:
         selection: Ruční výběr
         taxonomies: Filtrovat podle taxonomie
         toplevel: Stránky první úrovně
+    seo:
+      label: "SEO – Optimalizace pro vyhledávače"
+      hint: "Volitelné. Nahrazuje titulek, popis a obrázek stránky ve výsledcích vyhledávání a náhledech odkazů, aniž by se změnila samotná stránka."
+      title:
+        label: "SEO titulek"
+        hint: "Titulek karty prohlížeče, výsledků vyhledávání a náhledů odkazů, za kterým následuje název webu: celkem asi 60 znaků. Ponechte prázdné pro použití názvu stránky."
+      description:
+        label: "SEO popis"
+        hint: "Text pod titulkem ve výsledcích vyhledávání a náhledech odkazů, asi 150 až 160 znaků. Ponechte prázdné pro použití popisu stránky."
+      image:
+        label: "Sdílený obrázek"
+        hint: "Obrázek náhledů na sociálních sítích a v aplikacích pro zasílání zpráv, oříznutý na 1200 × 630 px. Ponechte prázdné pro použití hlavního obrázku."
+    shipping:
+      hint: "Pro web s online prodejem: uvedená jednou pro všechny produkty, zveřejněná ve strukturovaných datech."
+      label: "Doprava"
+    shipping_free_above:
+      hint: "Hodnota objednávky, od které je doprava zdarma."
+      label: "Zdarma od"
+    shipping_handling:
+      hint: "Než objednávka odejde: číslo (1) nebo rozsah (0-2)."
+      label: "Doba přípravy ve dnech"
+    shipping_price:
+      hint: "0 pro dopravu zdarma."
+      label: "Cena"
+    shipping_rates:
+      hint: "Jedna na destinaci. Sazba bez zemí platí všude."
+      label:
+        one: "Sazba dopravy"
+        other: "Sazby dopravy"
+    shipping_transit:
+      hint: "Číslo (2) nebo rozsah (2-4)."
+      label: "Doba přepravy ve dnech"
     show_more:
       hint: Zobrazí tlačítko pro zobrazení více položek
       label: Zobrazit více?
     show_places:
       hint: Pouze pokud již máte uložená místa (toto deaktivuje značku níže)
       label: Zobrazit všechna registrovaná místa?
+    sku:
+      hint: "Interní kód produktu (Stock Keeping Unit), zobrazený na stránce a zveřejněný ve strukturovaných datech."
+      label: "SKU"
+    slogan:
+      hint: "Slogan subjektu, zveřejněný ve strukturovaných datech."
+      label: "Slogan"
     slug:
       hint: Nechte prázdné pro automatizaci s titulkem. **Pozor na dopad na SEO.**
       label: Slug
@@ -946,6 +1154,9 @@ admin:
       label: Shrnutí
     surtitle:
       label: Nadnadpis
+    tax_id:
+      hint: "Daňový identifikátor subjektu (ve Francii číslo SIREN)."
+      label: "Daňové identifikační číslo"
     text:
       label: Text
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: Hodnota
+    vat_id:
+      hint: "DIČ pro DPH v EU, např. CZ12345678."
+      label: "DIČ"
     vertical_align:
       hint: Vertikální zarovnání textu
       label: Vertikální zarovnání
@@ -981,6 +1195,9 @@ admin:
         end: Konec
         start: Začátek
     video:
+      description:
+        label: "Popis"
+        hint: "O čem video je, pro vyhledávače."
       embed:
         label: Vložené video
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Platforma
         hint: Platforma, kde se video nachází
+      title:
+        label: "Název"
+        hint: "Název videa, který čtou čtečky obrazovky a zobrazují vyhledávače. Nejvýše 60 znaků."
+        pattern: "Nejvýše 60 znaků"
       webm:
         label: WEBM
         hint: Video soubor WEBM
@@ -1027,6 +1248,8 @@ admin:
     blocks: Bloky – Výchozí rozložení a vzhled každého typu bloku
     credit: Kredity v dolní části webu
     footer: Informační text v dolní části webu
+    llms: 'GEO – Rejstřík webu pro jazykové modely (llms.txt)'
+    llms_full: 'GEO – Úplný text webu pro jazykové modely (llms-full.txt)'
     nav:
       footer:
         primary: "Zápatí – Primární navigace"
@@ -1041,9 +1264,10 @@ admin:
       primary: Primární navigace
       secondary: Sekundární navigace
       social: Sociální navigace
-    schema: "Strukturovaná data – Organizace a schema.org"
+    organization: "Organizace – Identita, pobočky a ocenění"
+    schema: "Strukturovaná data – schema.org"
     seo:
-      label: Globální SEO
+      label: 'SEO – Metadata webu pro vyhledávače'
       title: Název webové stránky
   group:
     year: Rok

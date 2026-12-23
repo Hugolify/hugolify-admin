@@ -169,6 +169,11 @@ admin:
       label:
         one: Tag
         other: Tags
+    menus:
+      _description: Alle menu’s
+      label:
+        one: Menu
+        other: Menu’s
     pages:
       _description: Alle pagina’s
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: Tag
         other: Tags
+  field_groups:
+    content:
+      label: "Inhoud"
+    relations:
+      label: "Relaties"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: Land
       country_code:
-        hint: "ISO 3166-1 alpha-2-landcode (FR, ES, BE…), gebruikt door de gestructureerde gegevens. Het veld Land blijft het getoonde label."
-        label: "Landcode"
+        hint: "Getoond in de taal van de pagina en als ISO-code (FR, ES, BE…) gepubliceerd in de gestructureerde gegevens."
+        label: "Land"
         pattern: "Twee letters, een ISO 3166-1 alpha-2-code (FR, ES, BE…)."
       label: Adres
       street:
@@ -330,6 +342,16 @@ admin:
         center: Midden
         end: Einde
         start: Begin
+    alternate_name:
+      hint: "Andere namen van de organisatie: een kortere, een afkorting, een vroegere naam. Zoekmachines kunnen er een van tonen in plaats van de titel van de site."
+      label:
+        one: "Alternatieve naam"
+        other: "Alternatieve namen"
+    area_served:
+      hint: "Waar ze actief is, ongewijzigd gepubliceerd in de gestructureerde gegevens: landcodes (FR, DE), regio’s, Worldwide…"
+      label:
+        one: "Werkgebied"
+        other: "Werkgebieden"
     arguments:
       label:
         one: Argument
@@ -348,6 +370,27 @@ admin:
       label: Auteur
     autoplay:
       label: Automatisch afspelen
+    availability:
+      hint: "Getoond op de pagina en gepubliceerd in de gestructureerde gegevens. Leeg: op voorraad."
+      label: "Beschikbaarheid"
+      options:
+        InStock: "Op voorraad"
+        LimitedAvailability: "Beperkte voorraad"
+        MadeToOrder: "Op bestelling gemaakt"
+        PreOrder: "Voorbestelling"
+        PreSale: "Voorverkoop"
+        BackOrder: "In nabestelling"
+        OutOfStock: "Niet op voorraad"
+        SoldOut: "Uitverkocht"
+        Discontinued: "Niet meer leverbaar"
+    availability_starts:
+      hint: "Voorbestelling, voorverkoop of nabestelling: de dag waarop het product beschikbaar komt."
+      label: "Beschikbaar vanaf"
+    awards:
+      hint: "Haar onderscheidingen en rankings (bijv. Chambers Global 2026), gepubliceerd in de gestructureerde gegevens."
+      label:
+        one: "Onderscheiding"
+        other: "Onderscheidingen"
     background:
       label: Met achtergrond?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Blokken
     body:
       label: Inhoud
+    brand:
+      hint: "Merk van het product, gepubliceerd in de gestructureerde gegevens."
+      label: "Merk"
     breakpoints:
       hint: Schermgrootte
       label:
@@ -396,7 +442,7 @@ admin:
       params:
         label: Parameters
       permove:
-        hint: Aantal dia's om te verplaatsen
+        hint: Aantal dia’s om te verplaatsen
         label: Per verplaatsing
       perpage:
         hint: Aantal dia’s om weer te geven
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Aantal kolommen weergegeven op desktop
       label: Kolom
+    condition:
+      hint: "Gepubliceerd in de gestructureerde gegevens."
+      label: "Staat"
+      options:
+        NewCondition: "Nieuw"
+        RefurbishedCondition: "Gereviseerd"
+        UsedCondition: "Gebruikt"
+        DamagedCondition: "Beschadigd"
     contact:
       label:
         one: Contact
         other: Contacten
+    contact_page:
+      hint: "De pagina die de vestigingen voorstelt: elke vestiging wordt daar beschreven in de gestructureerde gegevens. Laat leeg voor de pagina /contact."
+      label: "Contactpagina"
     contents:
       label: Inhoud
     controls:
@@ -447,6 +504,9 @@ admin:
         label: Breedtegraad
       lng:
         label: Lengtegraad
+    countries:
+      hint: "De landen waarvoor het geldt."
+      label: "Landen"
     credit:
       label: Credit
     cta:
@@ -458,10 +518,19 @@ admin:
         one: Gegeven
         other: Gegevens
     date:
+      expiry:
+        hint: "De pagina verdwijnt van de site bij de eerste publicatie na deze datum; bij een vacature weet ook Google Jobs wanneer ze afloopt."
+        label: "Vervaldatum"
+      founded:
+        hint: "Een jaar (1924) of een volledige datum (1924-03-01)."
+        label: "Oprichtingsdatum"
+        pattern: "Een jaar (1924) of een datum (1924-03-01)."
       from: Van
       label: Datum
       sale: Verkoopdatum
       to: Tot
+    days_range:
+      pattern: "Een aantal dagen (2) of een bereik (2-4)"
     description:
       hint:
         Weergegeven in tabbladen, zoekresultaten en in SMS/Berichten/Sociale netwerken
@@ -497,6 +566,17 @@ admin:
         other: Documenten
     draft:
       label: Concept
+    education:
+      category:
+        label: Type
+        options:
+          certificate: Certificaat
+          degree: Diploma
+      label:
+        one: Opleiding
+        other: Opleidingen
+      school: Onderwijsinstelling
+      title: Naam
     email:
       label: E-mail
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Alleen voor bestandsvelden (bv.: .pdf, .doc, .docx)'
         label: Geaccepteerde extensies
+      action:
+        hint: 'Leeg laten voor Netlify Forms of de verzend-URL van de hele site. Anders de volledige URL waarnaar dit formulier wordt verzonden, met voorrang (bv.: https://xxxx.sibforms.com/serve/… voor Brevo, https://formspree.io/f/xxxx voor Formspree)'
+        label: Verzend-URL
       autocomplete:
+        hint: 'Geeft de browser aan welke opgeslagen gegevens worden voorgesteld om het veld in te vullen'
         label: Automatisch aanvullen
         options:
           city: Stad
@@ -556,10 +640,13 @@ admin:
           one: Veld
           other: Velden
       label: Formulier
+      maxlength:
+        hint: 'Alleen voor invoervelden en tekstvakken (bv.: 500)'
+        label: Maximaal aantal tekens
       name:
-        hint: 'Identificatie die met het formulier wordt verzonden: Netlify groepeert er de inzendingen mee en benoemt de kolommen. Bewust gedeeld over alle talen. Leeg gelaten wordt hij afgeleid van het label of van de positie van het blok.'
+        hint: 'Identificatie die met het formulier wordt verzonden. Op een meertalige site moet hij in alle talen identiek zijn.'
         label: Naam
-        pattern: 'Bevat alleen kleine letters, cijfers, koppeltekens en underscores, zonder spaties, accenten of speciale tekens'
+        pattern: 'Bevat alleen letters, cijfers, koppeltekens en underscores, zonder spaties, accenten of speciale tekens'
       options:
         hint: Alleen voor selectievelden
         label:
@@ -591,6 +678,10 @@ admin:
         large: Groot
         medium: Gemiddeld
         small: Klein
+    gtin:
+      hint: "Het nummer onder de streepjescode van het product (EAN-13, UPC, EAN-8, ITF-14), gepubliceerd in de gestructureerde gegevens: Google herkent het product er winkeloverstijgend aan."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 of 14 cijfers, zonder spaties"
     head_office:
       hint: "De plaats waarvan het adres en de contactgegevens die van de organisatie zijn. Laat leeg om ze hieronder in te vullen."
       label: "Hoofdkantoor"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Aanhef
     icon:
-      hint: 'Pictogramnaam (bijv. phone). Zie https://lucide.dev/ of https://icons.getbootstrap.com/'
+      all: 'Alle'
+      choose: 'Kiezen'
+      close: 'Sluiten'
+      empty: 'Geen icoon komt overeen met deze zoekopdracht'
+      hint: 'Pictogramnaam (bijv. phone). Zie https://lucide.dev/ of de pictogrambibliotheek die je gebruikt'
+      hint_picker: 'Geïnstalleerde iconen:'
       label: Pictogram
+      remove: 'Icoon verwijderen'
+      search: 'Zoeken op naam of trefwoord (in het Engels)'
+      title: 'Kies een icoon'
+      unknown: 'Geen geïnstalleerd icoon heeft deze naam'
     id:
       label: ID
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: Voer taalcode in (bijv. nl) als deze verschilt van de huidige paginataal
       label: Taal
+    languages:
+      hint: "De talen waarin de persoon werkt, gepubliceerd in de gestructureerde gegevens."
+      hint_organization: "De werktalen van de organisatie, gepubliceerd in de gestructureerde gegevens. Leeg gelaten: de talen van de site."
+      label: "Talen"
     lastname:
       label: Achternaam
     layout:
@@ -702,8 +806,10 @@ admin:
         one: Link
         other: Links
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Alleen in de standaardtaal invullen. Documentatie: https://llmstxt.org/'
+    llms_sections:
+      hint: "De pagina's van deze secties worden na de tekst toegevoegd, als Markdown."
+      label: "Secties"
     location:
       label: Locatie
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: Kaart
     markers:
-      hint: 'JSON-coördinaten. bv. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON-coördinaten. bv. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Markeringen
+    mpn:
+      hint: "Artikelnummer van de fabrikant (Manufacturer Part Number), gepubliceerd in de gestructureerde gegevens."
+      label: "MPN"
     newsletter:
       form:
         label: Formulier
+    no_index:
+      hint: "Vraagt zoekmachines deze pagina niet te indexeren en haar links niet te volgen, en haalt haar uit de sitemap en de zoekfunctie van de site. De pagina blijft online."
+      label: "Niet indexeren"
     notes:
       hint: 'Om een woord in de tekst aan een notitie te koppelen, voeg het achtervoegsel "[\\*]" toe. Notities en "[\\*]" zijn gekoppeld door hun volgorde.'
       label:
         one: Notitie
         other: Notities
+    number_of_employees:
+      hint: "Het personeelsbestand van de organisatie, gepubliceerd in de gestructureerde gegevens: een getal (200) of een bereik (150-250)."
+      label: "Aantal medewerkers"
+      pattern: "Een getal (200) of een bereik (150-250)."
     offer:
       label:
         one: Aanbieding
@@ -735,8 +851,11 @@ admin:
         end: Einde
         start: Begin
     organization:
-      hint: "Identiteit van de organisatie in de gestructureerde gegevens. Naam, logo en sociale profielen komen van de site: de titel, het logo in de header en het sociale menu."
+      hint: "Hoe de organisatie wordt beschreven in de gestructureerde gegevens: haar schema.org-type, een logo dat zoekmachines kunnen lezen, haar profielen op andere sites. Haar identiteit — statutaire naam, hoofdkantoor, onderscheidingen… — stel je in onder Configuraties › Organisatie."
       label: "Organisatie"
+    other_places:
+      hint: "De andere vestigingen van de organisatie: hun adres komt bij dat van het hoofdkantoor."
+      label: "Andere vestigingen"
     parent:
       label: Bovenliggende pagina
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: Tijdelijke aanduiding
     poster:
       label: Poster
-      hint: Tijdelijke aanduiding afbeelding voor video
+      hint: "Voorbeeldafbeelding van de video, ook de thumbnail in zoekresultaten."
     prefix:
       label: Voorvoegsel
     press:
@@ -759,8 +878,14 @@ admin:
       hint: 'bijv. 300000 (voor 300 000 €)'
       label: Prijs
       sold: Verkoopprijs
+    price_valid_until:
+      hint: "De laatste dag van de prijs, bijvoorbeeld het einde van een actie: getoond onder de prijs en tot dan gepubliceerd in de gestructureerde gegevens."
+      label: "Prijs geldig tot"
     quote:
       label: Citaat
+    rating:
+      hint: Beoordeling van 1 tot 5, decimalen toegestaan (bijv. 4.5)
+      label: Beoordeling
     ratio:
       hint: Beeldverhouding van de media (1 = vierkant)
       label: Verhouding
@@ -840,22 +965,67 @@ admin:
       label: Huren?
     required:
       label: Verplicht
+    return_category:
+      label: "Soort beleid"
+      options:
+        MerchantReturnFiniteReturnWindow: "Retour binnen een vast aantal dagen"
+        MerchantReturnUnlimitedWindow: "Retour zonder termijn"
+        MerchantReturnNotPermitted: "Geen retour"
+    return_days:
+      label: "Retourtermijn in dagen"
+    return_fees:
+      label: "Retourkosten"
+      options:
+        FreeReturn: "Gratis"
+        ReturnFeesCustomerResponsibility: "Voor rekening van de klant"
+        ReturnShippingFees: "Vaste retourverzendkosten"
+    return_fees_amount:
+      hint: "In de valuta van de site."
+      label: "Bedrag van de retourverzendkosten"
+    return_methods:
+      label: "Retourmethoden"
+      options:
+        ReturnByMail: "Per post"
+        ReturnInStore: "In de winkel"
+        ReturnAtKiosk: "Bij een automaat of afhaalpunt"
+    return_policy:
+      hint: "Voor een site die online verkoopt: één keer voor alle producten opgegeven, gepubliceerd in de gestructureerde gegevens. Vul het type en de landen in, de pagina die het beschrijft, of beide."
+      label: "Retourbeleid"
+    return_refund:
+      label: "Terugbetaling"
+      options:
+        FullRefund: "Volledige terugbetaling"
+        ExchangeRefund: "Omruilen"
+        StoreCreditRefund: "Tegoedbon"
+    return_url:
+      hint: "Een pad van de site (/voorwaarden/) of een volledige URL."
+      label: "Pagina van het retourbeleid"
+    same_as:
+      hint: "Pagina’s die de organisatie op andere sites beschrijven: een profiel bij Chambers of Legal 500, Wikipedia, Wikidata… Ze helpen zoekmachines haar te herkennen. De sociale profielen komen uit het sociale menu."
+      label:
+        one: "Extern profiel"
+        other: "Externe profielen"
     schema_email:
       hint: "Neemt e-mailadressen op in de gestructureerde gegevens. Schakel uit om geautomatiseerd verzamelen te beperken."
       label: "E-mailadressen publiceren?"
     schema:
       hint: "Hoe deze pagina zichzelf beschrijft in de gestructureerde gegevens."
       label: "Gestructureerde gegevens"
+    schema_logo:
+      hint: "Voor zoekmachines, als het logo in de header een SVG of klein is: een PNG of JPG van minstens 112 × 112 px die goed leesbaar is op een witte achtergrond. Laat leeg om het logo in de header te gebruiken."
+      label: "Logo voor zoekmachines"
     schema_type:
       options:
         Organization: "Organisatie (algemeen)"
         Corporation: "Onderneming"
         LocalBusiness: "Lokaal bedrijf"
         ProfessionalService: "Professionele dienst"
-        LegalService: "Juridische dienst"
-        MedicalOrganization: "Medische organisatie"
         EducationalOrganization: "Onderwijsinstelling"
         NGO: "Ngo / vereniging"
+        GovernmentOrganization: "Overheidsinstantie"
+        NewsMediaOrganization: "Nieuwsmedium / pers"
+        ResearchOrganization: "Onderzoeksinstelling"
+        SportsOrganization: "Sportclub / sportorganisatie"
         Place: "Locatie (algemeen)"
         LandmarksOrHistoricalBuildings: "Monument of historisch gebouw"
         TouristAttraction: "Toeristische attractie"
@@ -878,24 +1048,62 @@ admin:
       hint: Selecteer de sectie om weer te geven
       label: Sectie
     selected_parent:
-      hint: De onderliggende pagina's van de hier geselecteerde pagina's worden weergegeven
+      hint: De onderliggende pagina’s van de hier geselecteerde pagina’s worden weergegeven
       label:
         one: Bovenliggende pagina
-        other: Bovenliggende pagina's
+        other: Bovenliggende pagina’s
     selected_source:
       hint: Hoe de weer te geven items worden gekozen
       label: Bron
       options:
-        children: Onderliggende pagina's
+        children: Onderliggende pagina’s
         selection: Handmatige selectie
         taxonomies: Filteren op taxonomie
-        toplevel: Pagina's op het eerste niveau
+        toplevel: Pagina’s op het eerste niveau
+    seo:
+      label: "SEO – Zoekmachineoptimalisatie"
+      hint: "Optioneel. Vervangt de titel, beschrijving en afbeelding van de pagina in zoekresultaten en linkvoorbeelden, zonder de pagina zelf te wijzigen."
+      title:
+        label: "SEO-titel"
+        hint: "Titel van het tabblad, de zoekresultaten en de linkvoorbeelden, gevolgd door de naam van de site: in totaal ongeveer 60 tekens. Leeg laten om de paginatitel te gebruiken."
+      description:
+        label: "SEO-beschrijving"
+        hint: "Tekst onder de titel in zoekresultaten en linkvoorbeelden, ongeveer 150 tot 160 tekens. Leeg laten om de paginabeschrijving te gebruiken."
+      image:
+        label: "Deelafbeelding"
+        hint: "Afbeelding van de voorbeelden op sociale netwerken en in berichtenapps, bijgesneden tot 1200 × 630 px. Leeg laten om de hoofdafbeelding te gebruiken."
+    shipping:
+      hint: "Voor een site die online verkoopt: één keer voor alle producten opgegeven, gepubliceerd in de gestructureerde gegevens."
+      label: "Verzending"
+    shipping_free_above:
+      hint: "Bestelbedrag vanaf waar de verzending gratis is."
+      label: "Gratis vanaf"
+    shipping_handling:
+      hint: "Voordat een bestelling vertrekt: een getal (1) of een bereik (0-2)."
+      label: "Verwerkingstijd in dagen"
+    shipping_price:
+      hint: "0 voor gratis verzending."
+      label: "Prijs"
+    shipping_rates:
+      hint: "Eén per bestemming. Een tarief zonder landen geldt overal."
+      label:
+        one: "Verzendtarief"
+        other: "Verzendtarieven"
+    shipping_transit:
+      hint: "Een getal (2) of een bereik (2-4)."
+      label: "Levertijd in dagen"
     show_more:
       hint: Toont een knop om meer items te zien
       label: Meer tonen?
     show_places:
       hint: Alleen als u al locaties hebt opgeslagen (dit schakelt de onderstaande markering uit)
       label: Alle geregistreerde locaties tonen?
+    sku:
+      hint: "Interne productreferentie (Stock Keeping Unit), getoond op de pagina en gepubliceerd in de gestructureerde gegevens."
+      label: "SKU"
+    slogan:
+      hint: "De slogan van de organisatie, gepubliceerd in de gestructureerde gegevens."
+      label: "Slogan"
     slug:
       hint: Laat leeg om te automatiseren met de titel. **Let op SEO-impact.**
       label: Slug
@@ -946,6 +1154,9 @@ admin:
       label: Samenvatting
     surtitle:
       label: Boventitel
+    tax_id:
+      hint: "Fiscaal nummer van de organisatie (in Frankrijk het SIREN-nummer)."
+      label: "Fiscaal nummer"
     text:
       label: Tekst
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: Waarde
+    vat_id:
+      hint: "Btw-identificatienummer, bijv. NL123456789B01."
+      label: "Btw-nummer"
     vertical_align:
       hint: Verticale uitlijning van de tekst
       label: Verticale uitlijning
@@ -981,6 +1195,9 @@ admin:
         end: Einde
         start: Begin
     video:
+      description:
+        label: "Beschrijving"
+        hint: "Waar de video over gaat, voor zoekmachines."
       embed:
         label: Video embed
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Platform
         hint: Het platform waarop de video zich bevindt
+      title:
+        label: "Titel"
+        hint: "Naam van de video, voorgelezen door schermlezers en getoond door zoekmachines. Maximaal 60 tekens."
+        pattern: "Maximaal 60 tekens"
       webm:
         label: WEBM
         hint: WEBM videobestand
@@ -1027,6 +1248,8 @@ admin:
     blocks: Blokken – Standaardopmaak en -weergave van elk bloktype
     credit: Credits onderaan de site
     footer: Informatietekst onderaan de site
+    llms: 'GEO – Site-index voor taalmodellen (llms.txt)'
+    llms_full: 'GEO – Volledige tekst van de site voor taalmodellen (llms-full.txt)'
     nav:
       footer:
         primary: "Voettekst – Primaire navigatie"
@@ -1041,9 +1264,10 @@ admin:
       primary: Primaire navigatie
       secondary: Secundaire navigatie
       social: Sociale navigatie
-    schema: "Gestructureerde gegevens – Organisatie en schema.org"
+    organization: "Organisatie – Identiteit, vestigingen en onderscheidingen"
+    schema: "Gestructureerde gegevens – schema.org"
     seo:
-      label: Algemene SEO
+      label: 'SEO – Sitemetadata voor zoekmachines'
       title: Websitenaam
   group:
     year: Jaar

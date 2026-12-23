@@ -6,6 +6,9 @@ module:
       target: i18n
     - source: layouts
       target: layouts
+    # Client files Hugo fingerprints (admin/widgets/icon/scripts.html)
+    - source: assets
+      target: assets
     - source: static
       target: static
 
@@ -42,6 +45,7 @@ params:
     i18n:
       default_locale: en # master lang for an i18n website
       locales: false # "[en,fr]" for an i18n website
+      omit_default_locale_from_file_path: false # Sveltia and Pages CMS: true when the default language has no code, _index.md next to _index.fr.md
     # locale: en # Language of the CMS interface. On the other hand, the Hugolify Admin fields are in the main locale of the project
     media:
       # Image
@@ -85,6 +89,21 @@ params:
     auth:
       netlify_identity: true
     preview: false
+    # Tabs of the entry form, in their order, for a CMS that has them (Sveltia
+    # CMS 5.12+). Fields by front matter key, every field filling a taxonomy
+    # with `taxonomies: true`, every field left with `others: true`. A group
+    # holding fewer fields than its `min_fields` gives them to the others. A
+    # label comes from `label`, else admin.field_groups.<name>.label.
+    # admin.collections.<name>.field_groups replaces the list for a collection.
+    # false: no tabs
+    field_groups:
+      - name: content
+        others: true
+      - name: relations
+        taxonomies: true
+        min_fields: 3
+      - name: seo
+        fields: [seo, slug, noIndex]
 
     # CMS
     cloudcannon:
@@ -98,6 +117,7 @@ params:
         enable: true
         icon:
           bootstrap_icons: gear
+          hugeicons: Settings01
           iconoir: settings
           lucide: settings
           material_icons: settings
@@ -111,6 +131,7 @@ params:
             value: true
         icon:
           bootstrap_icons: list-ul
+          hugeicons: Hierarchy
           iconoir: list
           lucide: table-of-contents
           material_icons: schema
@@ -118,10 +139,21 @@ params:
           sveltiacms: schema # legacy
         nested:
           depth: 2
+      menus:
+        enable: true
+        icon:
+          bootstrap_icons: list
+          hugeicons: Menu01
+          iconoir: menu
+          lucide: menu
+          material_icons: menu
+          material_symbols: menu
+          sveltiacms: menu # legacy
       pages:
         enable: true
         icon:
           bootstrap_icons: file-earmark
+          hugeicons: File01
           iconoir: page
           lucide: file
           material_icons: description
@@ -267,6 +299,16 @@ params:
           - medium
           - large
           - full
+      layout:
+        # Sibling fields a block shows with some layouts only, the others listed
+        # being hidden (Decap and Sveltia CMS): choosing a layout reveals the
+        # fields that override the defaults of data/blocks.yml. A site's map is
+        # merged key by key into this one, false shows every field.
+        toggle:
+          carousel:
+            - carousel
+          grid:
+            - scrollsnap
       theme:
         options:
           - light

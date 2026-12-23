@@ -36,19 +36,26 @@ imports:
 
 ## Build Pages CMS and Cloudcannon config files
 
-Copy scripts directory to your project root directory.
+The scripts ship with this module, in the Hugo module cache: a Hugo module cannot add npm scripts, so add these to the project's `package.json`, they ask Hugo where the module is and run the script from there:
 
-Then run the corresponding command:
+```json
+"build:config:cloudcannon": "node \"$(hugo config mounts | grep -o '\"dir\": *\"[^\"]*hugolify-admin[^\"]*\"' | head -1 | cut -d'\"' -f4)/scripts/build-config-cloudcannon.js\"",
+"build:config:pagescms": "node \"$(hugo config mounts | grep -o '\"dir\": *\"[^\"]*hugolify-admin[^\"]*\"' | head -1 | cut -d'\"' -f4)/scripts/build-config-pagescms.js\""
+```
+
+Then run the corresponding command, from the project root:
 
 ```bash
-node scripts/build-config-cloudcannon.js
+yarn build:config:cloudcannon
 ```
 
 or
 
 ```bash
-node scripts/build-config-pagescms.js
+yarn build:config:pagescms
 ```
+
+Each one builds the site, then copies `public/admin/config.yml` to `cloudcannon.config.yml` (and writes the archetypes) or to `.pages.yml`.
 
 ## Params
 
@@ -69,6 +76,8 @@ params:
     i18n:
       default_locale: en # master lang for an i18n website
       locales: false # "[en,fr]" for an i18n website
+      initial_locales: # Sveltia CMS: "default", "all" or "[en,fr]", locales a new entry starts with
+      omit_default_locale_from_file_path: false # Sveltia and Pages CMS: true when the default language has no code, _index.md next to _index.fr.md
 
     # Media config
     media:
@@ -80,13 +89,15 @@ params:
       specific_filter: false # set true to add a selected filter by image
       video_max_file_size: 5000000 # 5Mo
 
-      # Cloud asset config (optional)
+      # Cloud asset config (optional), one service or a list of them
       cloud:
-        name: # cloudinary or uploadcare
+        name: # cloudinary or uploadcare, or a bucket: aws_s3, cloudflare_r2 (Sveltia CMS and Pages CMS)
         cloud_name: # for cloudinary
         api_key: # for cloudinary
         public_key: # for uploadcare
         tabs: # for uploadcare
+        # A bucket takes the keys of Sveltia CMS (access_key_id, bucket, region or account_id,
+        # public_url, prefix, default…) and `storage`, the Pages CMS connection ID
       providers: # for sveltia-cms
 
       # Conversion on upload (Sveltia CMS): HEIC photos from phones become WebP.
@@ -132,11 +143,15 @@ params:
 
     # Collections
     collections:
-      # Collections (except config, indexes and pages) are automatically added based on Hugo modules config, but you can hide a collection if needed.
+      # Collections (except config, indexes, menus and pages) are automatically added based on Hugo modules config, but you can hide a collection if needed.
       config:
         enable: true
+        files: [banner, footer, credit, organization, schema, seo, llms, llms-full] # default, admin/datas/{name}.yml in this order
       indexes:
         enable: true
+      menus:
+        enable: true
+        files: [nav-header-primary, nav-header-secondary, nav-footer-primary, nav-footer-secondary, nav-legal, nav-social] # default, admin/datas/{name}.yml in this order
       pages:
         enable: true
 
@@ -161,14 +176,14 @@ params:
         bulk_edit: [title, draft]
 
     # Collections order, by group (Sveltia CMS draws a divider between two groups)
-    # Default: pages and indexes, then the other collections, then config
+    # Default: pages and indexes, then the other collections, then menus and config
     collection_groups:
       - heading: Content # read by CloudCannon only
         collections: [pages, indexes]
       - heading: Other
         collections: ['*'] # every enabled collection that no group names
       - heading: Settings
-        collections: [config]
+        collections: [menus, config]
 
     # Fields
     fields:
@@ -186,6 +201,10 @@ to it reaches the blocks already written.
 ## Documentation
 
 <https://www.hugolify.io/docs/cms/admin/>
+
+## Sponsors
+
+Hugolify is free and open source. If it saves you time or runs your sites, you can support its development on [GitHub Sponsors](https://github.com/sponsors/sebousan).
 
 ## Licensing
 

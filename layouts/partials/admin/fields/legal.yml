@@ -1,6 +1,0 @@
-{{- $args := dict 
-  "label" (i18n "admin.fields.legal.label")
-  "name" "legal"
-  -}}
-
-{{ partial "admin/widgets/text.js" $args }}

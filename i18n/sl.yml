@@ -169,6 +169,11 @@ admin:
       label:
         one: Oznaka
         other: Oznake
+    menus:
+      _description: Vsi meniji
+      label:
+        one: Meni
+        other: Meniji
     pages:
       _description: Vse strani
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: Oznaka
         other: Oznake
+  field_groups:
+    content:
+      label: "Vsebina"
+    relations:
+      label: "Relacije"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: Država
       country_code:
-        hint: "Koda države po ISO 3166-1 alpha-2 (FR, ES, BE…), ki jo uporabljajo strukturirani podatki. Polje Država ostane prikazana oznaka."
-        label: "Koda države"
+        hint: "Prikazano v jeziku strani in objavljeno kot koda ISO (FR, ES, BE…) v strukturiranih podatkih."
+        label: "Država"
         pattern: "Dve črki, koda ISO 3166-1 alpha-2 (FR, ES, BE…)."
       label: Naslov
       street:
@@ -330,6 +342,16 @@ admin:
         center: Sredina
         end: Konec
         start: Začetek
+    alternate_name:
+      hint: "Druga imena organizacije: krajše, kratica, nekdanje ime. Iskalniki lahko prikažejo eno od njih namesto naslova spletnega mesta."
+      label:
+        one: "Nadomestno ime"
+        other: "Nadomestna imena"
+    area_served:
+      hint: "Kje deluje, objavljeno nespremenjeno v strukturiranih podatkih: kode držav (FR, DE), regije, Worldwide…"
+      label:
+        one: "Območje delovanja"
+        other: "Območja delovanja"
     arguments:
       label:
         one: Argument
@@ -348,6 +370,27 @@ admin:
       label: Avtor
     autoplay:
       label: Samodejno predvajanje
+    availability:
+      hint: "Prikazana na strani in objavljena v strukturiranih podatkih. Prazno: na zalogi."
+      label: "Razpoložljivost"
+      options:
+        InStock: "Na zalogi"
+        LimitedAvailability: "Omejena zaloga"
+        MadeToOrder: "Izdelano po naročilu"
+        PreOrder: "Prednaročilo"
+        PreSale: "Predprodaja"
+        BackOrder: "V ponovni dobavi"
+        OutOfStock: "Ni na zalogi"
+        SoldOut: "Razprodano"
+        Discontinued: "Ni več v prodaji"
+    availability_starts:
+      hint: "Prednaročilo, predprodaja ali ponovna dobava: dan, ko bo izdelek na voljo."
+      label: "Na voljo od"
+    awards:
+      hint: "Njena priznanja in uvrstitve (npr. Chambers Global 2026), objavljeni v strukturiranih podatkih."
+      label:
+        one: "Priznanje"
+        other: "Priznanja"
     background:
       label: S ozadjem?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Bloki
     body:
       label: Vsebina
+    brand:
+      hint: "Blagovna znamka izdelka, objavljena v strukturiranih podatkih."
+      label: "Blagovna znamka"
     breakpoints:
       hint: Velikost zaslona
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Število stolpcev prikazanih na desktopu
       label: Stolpec
+    condition:
+      hint: "Objavljeno v strukturiranih podatkih."
+      label: "Stanje"
+      options:
+        NewCondition: "Novo"
+        RefurbishedCondition: "Obnovljeno"
+        UsedCondition: "Rabljeno"
+        DamagedCondition: "Poškodovano"
     contact:
       label:
         one: Stik
         other: Stiki
+    contact_page:
+      hint: "Stran, ki predstavlja lokacije: vsaka je tam opisana v strukturiranih podatkih. Pustite prazno za stran /contact."
+      label: "Kontaktna stran"
     contents:
       label: Vsebine
     controls:
@@ -447,6 +504,9 @@ admin:
         label: Zemljepisna širina
       lng:
         label: Zemljepisna dolžina
+    countries:
+      hint: "Države, za katere velja."
+      label: "Države"
     credit:
       label: Zasluge
     cta:
@@ -458,10 +518,19 @@ admin:
         one: Podatek
         other: Podatki
     date:
+      expiry:
+        hint: "Stran izgine s spletnega mesta ob prvi objavi po tem datumu; pri zaposlitveni ponudbi njen konec pozna tudi Google Jobs."
+        label: "Datum poteka"
+      founded:
+        hint: "Leto (1924) ali celoten datum (1924-03-01)."
+        label: "Datum ustanovitve"
+        pattern: "Leto (1924) ali datum (1924-03-01)."
       from: Od
       label: Datum
       sale: Datum prodaje
       to: Do
+    days_range:
+      pattern: "Število dni (2) ali razpon (2-4)"
     description:
       hint:
         Prikazano v zavihkih, rezultatih iskanja in v predogledu SMS/Sporočil/Družbenih
@@ -497,6 +566,17 @@ admin:
         other: Dokumenti
     draft:
       label: Osnutek
+    education:
+      category:
+        label: Vrsta
+        options:
+          certificate: Certifikat
+          degree: Diploma
+      label:
+        one: Izobrazba
+        other: Izobrazba
+      school: Izobraževalna ustanova
+      title: Naziv
     email:
       label: E-pošta
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Samo za polja z datoteko (npr. .pdf, .doc, .docx)'
         label: Sprejete končnice
+      action:
+        hint: 'Pustite prazno za Netlify Forms ali naslov za pošiljanje, nastavljen za celotno spletno mesto. Sicer celoten URL, na katerega se pošlje obrazec, s prednostjo (npr. https://xxxx.sibforms.com/serve/… za Brevo, https://formspree.io/f/xxxx za Formspree)'
+        label: Ciljni URL
       autocomplete:
+        hint: 'Brskalniku pove, katere shranjene podatke naj predlaga za izpolnitev polja'
         label: Samodejno izpolnjevanje
         options:
           city: Mesto
@@ -556,10 +640,13 @@ admin:
           one: Polje
           other: Polja
       label: Obrazec
+      maxlength:
+        hint: 'Samo za vnosna polja in besedilna polja (npr. 500)'
+        label: Največje število znakov
       name:
-        hint: 'Identifikator, poslan z obrazcem: Netlify z njim združuje oddaje in poimenuje stolpce. Namenoma je skupen vsem jezikom. Če ostane prazen, se izpelje iz oznake ali iz položaja bloka.'
+        hint: 'Identifikator, poslan z obrazcem. Na večjezičnem spletnem mestu mora biti enak v vseh jezikih.'
         label: Ime
-        pattern: 'Vsebuje samo male črke, številke, pomišljaje in podčrtaje, brez presledkov, naglasov ali posebnih znakov'
+        pattern: 'Vsebuje samo črke, številke, pomišljaje in podčrtaje, brez presledkov, naglasov ali posebnih znakov'
       options:
         hint: Samo za izbirna polja
         label:
@@ -591,6 +678,10 @@ admin:
         large: Veliko
         medium: Srednje
         small: Majhno
+    gtin:
+      hint: "Številka pod črtno kodo izdelka (EAN-13, UPC, EAN-8, ITF-14), objavljena v strukturiranih podatkih: Google po njej prepozna izdelek v različnih trgovinah."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 ali 14 števk, brez presledkov"
     head_office:
       hint: "Kraj, katerega naslov in kontakt sta naslov in kontakt organizacije. Pustite prazno, da ju vnesete spodaj."
       label: "Sedež"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Nagovor
     icon:
-      hint: 'Ime ikone (npr. phone). Glejte https://lucide.dev/ ali https://icons.getbootstrap.com/'
+      all: 'Vse'
+      choose: 'Izberi'
+      close: 'Zapri'
+      empty: 'Iskanju ne ustreza nobena ikona'
+      hint: 'Ime ikone (npr. phone). Glejte https://lucide.dev/ ali knjižnico ikon, ki jo uporabljate'
+      hint_picker: 'Nameščene ikone:'
       label: Ikona
+      remove: 'Odstrani ikono'
+      search: 'Iskanje po imenu ali ključni besedi (v angleščini)'
+      title: 'Izberite ikono'
+      unknown: 'Nobena nameščena ikona nima tega imena'
     id:
       label: ID
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: Vnesite kodo jezika (npr. sl), če se razlikuje od jezika trenutne strani
       label: Jezik
+    languages:
+      hint: "Jeziki, v katerih oseba dela, objavljeni v strukturiranih podatkih."
+      hint_organization: "Delovni jeziki organizacije, objavljeni v strukturiranih podatkih. Če je prazno: jeziki spletnega mesta."
+      label: "Jeziki"
     lastname:
       label: Priimek
     layout:
@@ -702,8 +806,10 @@ admin:
         one: Povezava
         other: Povezave
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Izpolnite samo v privzetem jeziku. Dokumentacija: https://llmstxt.org/'
+    llms_sections:
+      hint: "Strani teh razdelkov so dodane za besedilom, kot Markdown."
+      label: "Razdelki"
     location:
       label: Lokacija
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: Zemljevid
     markers:
-      hint: 'Koordinate JSON. npr. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'Koordinate JSON. npr. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Oznake
+    mpn:
+      hint: "Številka izdelka proizvajalca (Manufacturer Part Number), objavljena v strukturiranih podatkih."
+      label: "MPN"
     newsletter:
       form:
         label: Obrazec
+    no_index:
+      hint: "Prosi iskalnike, naj te strani ne indeksirajo in ne sledijo njenim povezavam, ter jo izloči iz zemljevida spletnega mesta in iskanja po spletnem mestu. Stran ostane objavljena."
+      label: "Ne indeksiraj"
     notes:
       hint: 'Če želite povezati besedo v besedilu z opombo, ji dodajte pripono "[\\*]". Opombe in "[\\*]" so povezane po vrstnem redu.'
       label:
         one: Opomba
         other: Opombe
+    number_of_employees:
+      hint: "Število ljudi v organizaciji, objavljeno v strukturiranih podatkih: število (200) ali razpon (150-250)."
+      label: "Število zaposlenih"
+      pattern: "Število (200) ali razpon (150-250)."
     offer:
       label:
         one: Ponudba
@@ -735,8 +851,11 @@ admin:
         end: Konec
         start: Začetek
     organization:
-      hint: "Identiteta organizacije v strukturiranih podatkih. Ime, logotip in družbeni profili so vzeti s spletnega mesta: njegov naslov, logotip v glavi in meni družbenih omrežij."
+      hint: "Kako je organizacija opisana v strukturiranih podatkih: njen tip schema.org, logotip, ki ga iskalniki lahko preberejo, njeni profili na drugih spletnih mestih. Njena identiteta — firma, sedež, priznanja… — se nastavi v Konfiguracije › Organizacija."
       label: "Organizacija"
+    other_places:
+      hint: "Druge lokacije organizacije: njihov naslov se doda naslovu sedeža."
+      label: "Druge lokacije"
     parent:
       label: Nadrejena stran
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: Nadomestno besedilo
     poster:
       label: Plakat
-      hint: Nadomestna slika za video
+      hint: "Naslovna slika videa, hkrati njegova sličica v rezultatih iskanja."
     prefix:
       label: Predpona
     press:
@@ -759,8 +878,14 @@ admin:
       hint: 'npr. 300000 (za 300 000 €)'
       label: Cena
       sold: Prodajna cena
+    price_valid_until:
+      hint: "Zadnji dan cene, na primer konec akcije: prikazan pod ceno in do takrat objavljen v strukturiranih podatkih."
+      label: "Cena velja do"
     quote:
       label: Citat
+    rating:
+      hint: Ocena od 1 do 5, decimalke so dovoljene (npr. 4.5)
+      label: Ocena
     ratio:
       hint: Razmerje stranic medija (1 = kvadrat)
       label: Razmerje
@@ -840,22 +965,67 @@ admin:
       label: Najem?
     required:
       label: Obvezno
+    return_category:
+      label: "Vrsta pravil"
+      options:
+        MerchantReturnFiniteReturnWindow: "Vračila v določenem številu dni"
+        MerchantReturnUnlimitedWindow: "Vračila brez časovne omejitve"
+        MerchantReturnNotPermitted: "Vračila niso mogoča"
+    return_days:
+      label: "Rok za vračilo v dneh"
+    return_fees:
+      label: "Stroški vračila"
+      options:
+        FreeReturn: "Brezplačno"
+        ReturnFeesCustomerResponsibility: "Na stroške kupca"
+        ReturnShippingFees: "Pavšalni stroški pošiljanja vračila"
+    return_fees_amount:
+      hint: "V valuti spletnega mesta."
+      label: "Znesek stroškov vračila"
+    return_methods:
+      label: "Načini vračila"
+      options:
+        ReturnByMail: "Po pošti"
+        ReturnInStore: "V trgovini"
+        ReturnAtKiosk: "Na avtomatu ali prevzemnem mestu"
+    return_policy:
+      hint: "Za spletno mesto s spletno prodajo: navedena enkrat za vse izdelke, objavljena v strukturiranih podatkih. Izpolnite vrsto in države, stran z opisom ali oboje."
+      label: "Pravila vračil"
+    return_refund:
+      label: "Povračilo"
+      options:
+        FullRefund: "Celotno povračilo"
+        ExchangeRefund: "Zamenjava"
+        StoreCreditRefund: "Dobropis"
+    return_url:
+      hint: "Pot spletnega mesta (/pogoji/) ali celoten URL."
+      label: "Stran s pravili vračil"
+    same_as:
+      hint: "Strani, ki organizacijo opisujejo na drugih spletnih mestih: profil pri Chambers ali Legal 500, Wikipedija, Wikipodatki… Iskalnikom pomagajo, da jo prepoznajo. Družbeni profili so vzeti iz menija družbenih omrežij."
+      label:
+        one: "Zunanji profil"
+        other: "Zunanji profili"
     schema_email:
       hint: "V strukturirane podatke vključi e-poštne naslove. Izklopite, da omejite samodejno zbiranje."
       label: "Objavim e-poštne naslove?"
     schema:
       hint: "Kako se ta stran opiše v strukturiranih podatkih."
       label: "Strukturirani podatki"
+    schema_logo:
+      hint: "Za iskalnike, kadar je logotip v glavi SVG ali je majhen: PNG ali JPG velikosti vsaj 112 × 112 px, dobro berljiv na beli podlagi. Pustite prazno, da se uporabi logotip iz glave."
+      label: "Logotip za iskalnike"
     schema_type:
       options:
         Organization: "Organizacija (splošna)"
         Corporation: "Družba"
         LocalBusiness: "Lokalno podjetje"
         ProfessionalService: "Strokovna storitev"
-        LegalService: "Pravna storitev"
-        MedicalOrganization: "Zdravstvena organizacija"
         EducationalOrganization: "Izobraževalna ustanova"
         NGO: "NVO / društvo"
+        GovernmentOrganization: "Organ javne uprave"
+        NewsMediaOrganization: "Novičarski medij"
+        ResearchOrganization: "Raziskovalna ustanova"
+        SportsOrganization: "Športni klub / organizacija"
         Place: "Kraj (splošno)"
         LandmarksOrHistoricalBuildings: "Znamenitost ali zgodovinska stavba"
         TouristAttraction: "Turistična znamenitost"
@@ -890,12 +1060,50 @@ admin:
         selection: Ročni izbor
         taxonomies: Filtriraj po taksonomiji
         toplevel: Strani prve ravni
+    seo:
+      label: "SEO – Optimizacija za iskalnike"
+      hint: "Neobvezno. Nadomesti naslov, opis in sliko strani v rezultatih iskanja in predogledih povezav, ne da bi spremenilo samo stran."
+      title:
+        label: "Naslov SEO"
+        hint: "Naslov zavihka brskalnika, rezultatov iskanja in predogledov povezav, ki mu sledi ime spletnega mesta: skupaj približno 60 znakov. Pustite prazno, da se uporabi naslov strani."
+      description:
+        label: "Opis SEO"
+        hint: "Besedilo pod naslovom v rezultatih iskanja in predogledih povezav, približno 150 do 160 znakov. Pustite prazno, da se uporabi opis strani."
+      image:
+        label: "Slika za deljenje"
+        hint: "Slika predogledov na družbenih omrežjih in v aplikacijah za sporočanje, obrezana na 1200 × 630 px. Pustite prazno, da se uporabi glavna slika."
+    shipping:
+      hint: "Za spletno mesto s spletno prodajo: navedena enkrat za vse izdelke, objavljena v strukturiranih podatkih."
+      label: "Dostava"
+    shipping_free_above:
+      hint: "Znesek naročila, od katerega je dostava brezplačna."
+      label: "Brezplačno od"
+    shipping_handling:
+      hint: "Preden naročilo odide: število (1) ali razpon (0-2)."
+      label: "Čas priprave v dneh"
+    shipping_price:
+      hint: "0 za brezplačno dostavo."
+      label: "Cena"
+    shipping_rates:
+      hint: "Ena na destinacijo. Tarifa brez držav velja povsod."
+      label:
+        one: "Tarifa dostave"
+        other: "Tarife dostave"
+    shipping_transit:
+      hint: "Število (2) ali razpon (2-4)."
+      label: "Čas prevoza v dneh"
     show_more:
       hint: Prikaže gumb za ogled več elementov
       label: Prikaži več?
     show_places:
       hint: Samo če imate že shranjena mesta (to bo onemogočilo spodnji označevalec)
       label: Prikaži vsa registrirana mesta?
+    sku:
+      hint: "Interna oznaka izdelka (Stock Keeping Unit), prikazana na strani in objavljena v strukturiranih podatkih."
+      label: "SKU"
+    slogan:
+      hint: "Slogan organizacije, objavljen v strukturiranih podatkih."
+      label: "Slogan"
     slug:
       hint: Pustite prazno za samodejno izpolnitev z naslovom. **Pazite na vpliv na SEO.**
       label: Slug
@@ -946,6 +1154,9 @@ admin:
       label: Povzetek
     surtitle:
       label: Nadnaslov
+    tax_id:
+      hint: "Davčna številka organizacije (v Franciji številka SIREN)."
+      label: "Davčna številka"
     text:
       label: Besedilo
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: Vrednost
+    vat_id:
+      hint: "Identifikacijska številka za DDV, npr. SI12345678."
+      label: "ID za DDV"
     vertical_align:
       hint: Navpična poravnava besedila
       label: Navpična poravnava
@@ -981,6 +1195,9 @@ admin:
         end: Konec
         start: Začetek
     video:
+      description:
+        label: "Opis"
+        hint: "O čem govori videoposnetek, za iskalnike."
       embed:
         label: Vdelan video
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Platforma
         hint: Platforma, kjer se nahaja video
+      title:
+        label: "Naslov"
+        hint: "Ime videoposnetka, ki ga preberejo bralniki zaslona in prikažejo iskalniki. Največ 60 znakov."
+        pattern: "Največ 60 znakov"
       webm:
         label: WEBM
         hint: Video datoteka WEBM
@@ -1027,6 +1248,8 @@ admin:
     blocks: Bloki – Privzeta postavitev in videz vsake vrste bloka
     credit: Zasluge na dnu strani
     footer: Informacijsko besedilo na dnu strani
+    llms: 'GEO – Kazalo spletnega mesta za jezikovne modele (llms.txt)'
+    llms_full: 'GEO – Celotno besedilo spletnega mesta za jezikovne modele (llms-full.txt)'
     nav:
       footer:
         primary: "Noga – Primarna navigacija"
@@ -1041,9 +1264,10 @@ admin:
       primary: Primarna navigacija
       secondary: Sekundarna navigacija
       social: Družbena navigacija
-    schema: "Strukturirani podatki – Organizacija in schema.org"
+    organization: "Organizacija – Identiteta, lokacije in priznanja"
+    schema: "Strukturirani podatki – schema.org"
     seo:
-      label: Globalni SEO
+      label: 'SEO – Metapodatki spletnega mesta za iskalnike'
       title: Ime spletne strani
   group:
     year: Leto

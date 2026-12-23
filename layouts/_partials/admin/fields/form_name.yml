@@ -1,0 +1,21 @@
+{{- /* Upper case allowed: the field names go out as written, and some services
+       expect them so (Brevo: NOM, EMAIL…) */}}
+{{ $regex := "^(|[A-Za-z0-9_-]+)$" }}
+{{ $message := i18n "admin.fields.form.name.pattern" }}
+{{ $pattern := dict "regex" $regex "message" $message }}
+
+{{- $name := dict "name" "name" }}
+{{- if eq site.Params.admin.cms "tinacms" }}
+  {{- $name = dict "name" "form_name" "nameOverride" "name" }}
+{{- end }}
+
+{{- $args := dict 
+  "label" (i18n "admin.fields.form.name.label")
+  "hint" (i18n "admin.fields.form.name.hint")
+  "i18n" "duplicate"
+  "pattern" $pattern
+  -}}
+
+{{- $args = merge $args $name -}}
+
+{{ partial "admin/widgets/string.js" $args }}

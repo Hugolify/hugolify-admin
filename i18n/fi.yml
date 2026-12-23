@@ -171,6 +171,11 @@ admin:
       label:
         one: Tunniste
         other: Tunnisteet
+    menus:
+      _description: Kaikki valikot
+      label:
+        one: Valikko
+        other: Valikot
     pages:
       _description: Kaikki sivut
       label:
@@ -310,6 +315,13 @@ admin:
       label:
         one: Tunniste
         other: Tunnisteet
+  field_groups:
+    content:
+      label: "Sisältö"
+    relations:
+      label: "Suhteet"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -317,8 +329,8 @@ admin:
       country:
         label: Maa
       country_code:
-        hint: "Maan ISO 3166-1 alpha-2 -koodi (FR, ES, BE…), jota rakenteinen data käyttää. Maa-kenttä pysyy näytettävänä nimenä."
-        label: "Maakoodi"
+        hint: "Näytetään sivun kielellä ja julkaistaan ISO-koodina (FR, ES, BE…) rakenteisessa datassa."
+        label: "Maa"
         pattern: "Kaksi kirjainta, ISO 3166-1 alpha-2 -koodi (FR, ES, BE…)."
       label: Osoite
       street:
@@ -332,6 +344,16 @@ admin:
         center: Keski
         end: Loppu
         start: Alku
+    alternate_name:
+      hint: "Organisaation muut nimet: lyhyempi nimi, lyhenne, aiempi nimi. Hakukoneet voivat näyttää jonkin niistä sivuston otsikon sijaan."
+      label:
+        one: "Vaihtoehtoinen nimi"
+        other: "Vaihtoehtoiset nimet"
+    area_served:
+      hint: "Missä organisaatio toimii, julkaistaan sellaisenaan rakenteisessa datassa: maakoodit (FR, DE), alueet, Worldwide…"
+      label:
+        one: "Toiminta-alue"
+        other: "Toiminta-alueet"
     arguments:
       label:
         one: Perustelu
@@ -348,6 +370,27 @@ admin:
       label: Tekijä
     autoplay:
       label: Automaattinen käynnistys
+    availability:
+      hint: "Näytetään sivulla ja julkaistaan rakenteisessa datassa. Tyhjä: varastossa."
+      label: "Saatavuus"
+      options:
+        InStock: "Varastossa"
+        LimitedAvailability: "Rajoitettu saatavuus"
+        MadeToOrder: "Valmistetaan tilauksesta"
+        PreOrder: "Ennakkotilaus"
+        PreSale: "Ennakkomyynti"
+        BackOrder: "Jälkitoimitus"
+        OutOfStock: "Loppu varastosta"
+        SoldOut: "Loppuunmyyty"
+        Discontinued: "Poistunut valikoimasta"
+    availability_starts:
+      hint: "Ennakkotilaus, ennakkomyynti tai jälkitoimitus: päivä, jona tuote tulee saataville."
+      label: "Saatavilla alkaen"
+    awards:
+      hint: "Organisaation palkinnot ja rankingit (esim. Chambers Global 2026), julkaistaan rakenteisessa datassa."
+      label:
+        one: "Palkinto"
+        other: "Palkinnot"
     background:
       label: Taustan kanssa?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Lohkot
     body:
       label: Runko
+    brand:
+      hint: "Tuotteen tuotemerkki, julkaistaan rakenteisessa datassa."
+      label: "Tuotemerkki"
     breakpoints:
       hint: Näytön koko
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Desktopilla näytettävien sarakkeiden määrä
       label: Sarake
+    condition:
+      hint: "Julkaistaan rakenteisessa datassa."
+      label: "Kunto"
+      options:
+        NewCondition: "Uusi"
+        RefurbishedCondition: "Kunnostettu"
+        UsedCondition: "Käytetty"
+        DamagedCondition: "Vaurioitunut"
     contact:
       label:
         one: Yhteystieto
         other: Yhteystiedot
+    contact_page:
+      hint: "Sivu, joka esittelee toimipaikat: jokainen kuvataan siellä rakenteisessa datassa. Jätä tyhjäksi, niin käytetään sivua /contact."
+      label: "Yhteystietosivu"
     contents:
       label: Sisällöt
     controls:
@@ -447,6 +504,9 @@ admin:
         label: Leveysaste
       lng:
         label: Pituusaste
+    countries:
+      hint: "Maat, joita se koskee."
+      label: "Maat"
     credit:
       label: Credit
     cta:
@@ -456,10 +516,19 @@ admin:
     datas:
       label: Tiedot
     date:
+      expiry:
+        hint: "Sivu poistuu sivustolta ensimmäisessä julkaisussa tämän päivän jälkeen; työpaikkailmoituksen päättymispäivän tietää myös Google Jobs."
+        label: "Vanhenemispäivä"
+      founded:
+        hint: "Vuosi (1924) tai täydellinen päivämäärä (1924-03-01)."
+        label: "Perustamispäivä"
+        pattern: "Vuosi (1924) tai päivämäärä (1924-03-01)."
       from: Alkaen
       label: Päivämäärä
       sale: Myynnin pvm
       to: Päättyen
+    days_range:
+      pattern: "Päivien määrä (2) tai väli (2-4)"
     description:
       hint:
         Näytetään välilehdissä, hakutuloksissa ja tekstiviestien/viestien/sosiaalisten
@@ -495,6 +564,17 @@ admin:
         other: Asiakirjat
     draft:
       label: Luonnos
+    education:
+      category:
+        label: Tyyppi
+        options:
+          certificate: Sertifikaatti
+          degree: Tutkinto
+      label:
+        one: Koulutus
+        other: Koulutukset
+      school: Oppilaitos
+      title: Nimi
     email:
       label: Sähköposti
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Vain tiedostokentille (esim. .pdf, .doc, .docx)'
         label: Hyväksytyt tiedostopäätteet
+      action:
+        hint: 'Jätä tyhjäksi, jos käytät Netlify Formsia tai koko sivustolle määritettyä osoitetta. Muuten täydellinen URL, johon lomake lähetetään, ensisijaisena (esim. https://xxxx.sibforms.com/serve/… Brevolle, https://formspree.io/f/xxxx Formspreelle)'
+        label: Vastaanotto-URL
       autocomplete:
+        hint: 'Kertoo selaimelle, mitä tallennettuja tietoja ehdotetaan kentän täyttämiseen'
         label: Automaattinen täydennys
         options:
           city: Kaupunki
@@ -556,10 +640,13 @@ admin:
           one: Kenttä
           other: Kentät
       label: Lomake
+      maxlength:
+        hint: 'Vain syöttökentille ja tekstialueille (esim. 500)'
+        label: Merkkien enimmäismäärä
       name:
-        hint: 'Lomakkeen mukana lähetettävä tunniste: Netlify ryhmittelee sillä lähetykset ja nimeää sarakkeet. Se on tarkoituksella jaettu kaikkien kielten kesken. Jos se jätetään tyhjäksi, se johdetaan otsikosta tai lohkon sijainnista.'
+        hint: 'Lomakkeen mukana lähetettävä tunniste. Monikielisellä sivustolla sen on oltava sama kaikilla kielillä.'
         label: Nimi
-        pattern: 'Sisältää vain pieniä kirjaimia, numeroita, väliviivoja ja alaviivoja, ei välilyöntejä, aksentteja tai erikoismerkkejä.'
+        pattern: 'Sisältää vain kirjaimia, numeroita, väliviivoja ja alaviivoja, ei välilyöntejä, aksentteja tai erikoismerkkejä.'
       options:
         hint: Vain valituille kentille
         label:
@@ -591,6 +678,10 @@ admin:
         large: Suuri
         medium: Keskikokoinen
         small: Pieni
+    gtin:
+      hint: "Tuotteen viivakoodin alla oleva numero (EAN-13, UPC, EAN-8, ITF-14), julkaistaan rakenteisessa datassa: Google tunnistaa tuotteen sen avulla eri kaupoissa."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13 tai 14 numeroa ilman välilyöntejä"
     head_office:
       hint: "Paikka, jonka osoite ja yhteystiedot ovat organisaation. Jätä tyhjäksi ja täytä ne alla."
       label: "Pääkonttori"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Puhuttelu
     icon:
-      hint: 'Kuvakkeen nimi (esim. phone). Katso https://lucide.dev/ tai https://icons.getbootstrap.com/'
+      all: 'Kaikki'
+      choose: 'Valitse'
+      close: 'Sulje'
+      empty: 'Mikään kuvake ei vastaa hakua'
+      hint: 'Kuvakkeen nimi (esim. phone). Katso https://lucide.dev/ tai käyttämäsi kuvakekirjasto'
+      hint_picker: 'Asennetut kuvakkeet:'
       label: Kuvake
+      remove: 'Poista kuvake'
+      search: 'Hae nimellä tai avainsanalla (englanniksi)'
+      title: 'Valitse kuvake'
+      unknown: 'Yhdelläkään asennetulla kuvakkeella ei ole tätä nimeä'
     id:
       label: ID
     image:
@@ -673,6 +773,10 @@ admin:
     lang:
       hint: Syötä koodin kieli (esim. fr), jos se on eri kuin nykyisen sivun kieli
       label: Kieli
+    languages:
+      hint: "Kielet, joilla henkilö työskentelee, julkaistaan rakenteisessa datassa."
+      hint_organization: "Organisaation työkielet, julkaistaan rakenteisessa datassa. Tyhjänä: sivuston kielet."
+      label: "Kielet"
     lastname:
       label: Sukunimi
     layout:
@@ -698,8 +802,10 @@ admin:
         one: Linkki
         other: Linkit
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Täytä vain oletuskielellä. Dokumentaatio: https://llmstxt.org/'
+    llms_sections:
+      hint: "Näiden osien sivut lisätään tekstin perään Markdown-muodossa."
+      label: "Osat"
     location:
       label: Sijainti
     loop:
@@ -707,18 +813,28 @@ admin:
     map:
       label: Kartta
     markers:
-      hint: 'JSON-koordinaatit. esim. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'JSON-koordinaatit. esim. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Merkit
     name:
       label: Nimi
+    mpn:
+      hint: "Valmistajan tuotenumero (Manufacturer Part Number), julkaistaan rakenteisessa datassa."
+      label: "MPN"
     newsletter:
       form:
         label: Lomake
+    no_index:
+      hint: "Pyytää hakukoneita olemaan indeksoimatta tätä sivua ja seuraamatta sen linkkejä, ja jättää sen pois sivustokartasta ja sivuston hausta. Sivu pysyy verkossa."
+      label: "Älä indeksoi"
     notes:
       hint: 'To link a word in the text to a note, suffix it with "[\*]". Notes and "[\*]" are linked by their order.'
       label:
         one: Note
         other: Notes
+    number_of_employees:
+      hint: "Organisaation henkilöstömäärä, julkaistaan rakenteisessa datassa: luku (200) tai vaihteluväli (150-250)."
+      label: "Henkilöstömäärä"
+      pattern: "Luku (200) tai vaihteluväli (150-250)."
     offer:
       label:
         one: Tarjous
@@ -731,8 +847,11 @@ admin:
         end: Loppu
         start: Alku
     organization:
-      hint: "Organisaation tiedot rakenteisessa datassa. Nimi, logo ja some-profiilit tulevat sivustolta: sen otsikosta, ylätunnisteen logosta ja somevalikosta."
+      hint: "Miten organisaatio kuvataan rakenteisessa datassa: sen schema.org-tyyppi, hakukoneiden luettavissa oleva logo, sen profiilit muilla sivustoilla. Sen tunnistetiedot — virallinen nimi, pääkonttori, palkinnot… — asetetaan kohdassa Asetus › Organisaatio."
       label: "Organisaatio"
+    other_places:
+      hint: "Organisaation muut toimipaikat: niiden osoite lisätään pääkonttorin osoitteen perään."
+      label: "Muut toimipaikat"
     parent:
       label: Ylätason sivu
     pdf:
@@ -745,7 +864,7 @@ admin:
       label: Paikkamerkki
     poster:
       label: Poster
-      hint: Placehoster image for video
+      hint: "Videon esikatselukuva, myös sen pikkukuva hakutuloksissa."
     prefix:
       label: Etuliite
     press:
@@ -755,8 +874,14 @@ admin:
       hint: 'esim. 300000 (300 000 €)'
       label: Hinta
       sold: Myyntihinta
+    price_valid_until:
+      hint: "Hinnan viimeinen päivä, esimerkiksi kampanjan loppu: näytetään hinnan alla ja julkaistaan rakenteisessa datassa siihen asti."
+      label: "Hinta voimassa saakka"
     quote:
       label: Lainaus
+    rating:
+      hint: Arvio 1–5, desimaalit sallittu (esim. 4.5)
+      label: Arvio
     ratio:
       hint: Median kuvasuhde (1 = neliö)
       label: Kuvasuhde
@@ -836,22 +961,67 @@ admin:
       label: Vuokra?
     required:
       label: Vaadittu
+    return_category:
+      label: "Ehtojen tyyppi"
+      options:
+        MerchantReturnFiniteReturnWindow: "Rajattu palautusaika"
+        MerchantReturnUnlimitedWindow: "Rajaton palautusaika"
+        MerchantReturnNotPermitted: "Ei palautuksia"
+    return_days:
+      label: "Palautusaika päivinä"
+    return_fees:
+      label: "Palautuskulut"
+      options:
+        FreeReturn: "Maksuton"
+        ReturnFeesCustomerResponsibility: "Asiakas maksaa"
+        ReturnShippingFees: "Kiinteä palautusmaksu"
+    return_fees_amount:
+      hint: "Sivuston valuutassa."
+      label: "Palautusmaksun määrä"
+    return_methods:
+      label: "Palautustavat"
+      options:
+        ReturnByMail: "Postitse"
+        ReturnInStore: "Myymälässä"
+        ReturnAtKiosk: "Automaatissa tai noutopisteessä"
+    return_policy:
+      hint: "Verkossa myyvälle sivustolle: annetaan kerran kaikille tuotteille ja julkaistaan rakenteisessa datassa. Täytä tyyppi ja maat, kuvaava sivu tai molemmat."
+      label: "Palautusehdot"
+    return_refund:
+      label: "Hyvitys"
+      options:
+        FullRefund: "Täysi hyvitys"
+        ExchangeRefund: "Vaihto"
+        StoreCreditRefund: "Myymälähyvitys"
+    return_url:
+      hint: "Sivuston polku (/ehdot/) tai koko URL-osoite."
+      label: "Palautusehtojen sivu"
+    same_as:
+      hint: "Sivut, jotka kuvaavat organisaatiota muilla sivustoilla: Chambers- tai Legal 500 -profiili, Wikipedia, Wikidata… Ne auttavat hakukoneita tunnistamaan sen. Some-profiilit tulevat somevalikosta."
+      label:
+        one: "Ulkoinen profiili"
+        other: "Ulkoiset profiilit"
     schema_email:
       hint: "Sisällyttää sähköpostiosoitteet rakenteiseen dataan. Poista käytöstä rajoittaaksesi automaattista keräämistä."
       label: "Julkaistaanko sähköpostiosoitteet?"
     schema:
       hint: "Miten tämä sivu kuvaa itsensä rakenteisessa datassa."
       label: "Rakenteinen data"
+    schema_logo:
+      hint: "Hakukoneille, jos ylätunnisteen logo on SVG tai pieni: vähintään 112 × 112 px:n PNG tai JPG, joka erottuu hyvin valkoisella taustalla. Jätä tyhjäksi, niin käytetään ylätunnisteen logoa."
+      label: "Logo hakukoneille"
     schema_type:
       options:
         Organization: "Organisaatio (yleinen)"
         Corporation: "Yritys"
         LocalBusiness: "Paikallinen yritys"
         ProfessionalService: "Ammattipalvelu"
-        LegalService: "Lakipalvelu"
-        MedicalOrganization: "Terveydenhuollon organisaatio"
         EducationalOrganization: "Oppilaitos"
         NGO: "Kansalaisjärjestö / yhdistys"
+        GovernmentOrganization: "Viranomainen / julkinen organisaatio"
+        NewsMediaOrganization: "Uutismedia"
+        ResearchOrganization: "Tutkimuslaitos"
+        SportsOrganization: "Urheiluseura / urheilujärjestö"
         Place: "Paikka (yleinen)"
         LandmarksOrHistoricalBuildings: "Maamerkki tai historiallinen rakennus"
         TouristAttraction: "Nähtävyys"
@@ -886,6 +1056,38 @@ admin:
         selection: Manuaalinen valinta
         taxonomies: Suodata taksonomian mukaan
         toplevel: Ensimmäisen tason sivut
+    seo:
+      label: "SEO – Hakukoneoptimointi"
+      hint: "Valinnainen. Korvaa sivun otsikon, kuvauksen ja kuvan hakutuloksissa ja linkkien esikatseluissa muuttamatta itse sivua."
+      title:
+        label: "SEO-otsikko"
+        hint: "Selaimen välilehden, hakutulosten ja linkkien esikatselujen otsikko, jonka perään lisätään sivuston nimi: yhteensä noin 60 merkkiä. Jätä tyhjäksi, niin käytetään sivun otsikkoa."
+      description:
+        label: "SEO-kuvaus"
+        hint: "Otsikon alla näkyvä teksti hakutuloksissa ja linkkien esikatseluissa, noin 150–160 merkkiä. Jätä tyhjäksi, niin käytetään sivun kuvausta."
+      image:
+        label: "Jaettava kuva"
+        hint: "Kuva esikatseluissa sosiaalisessa mediassa ja viestisovelluksissa, rajattuna kokoon 1200 × 630 px. Jätä tyhjäksi, niin käytetään pääkuvaa."
+    shipping:
+      hint: "Verkossa myyvälle sivustolle: annetaan kerran kaikille tuotteille ja julkaistaan rakenteisessa datassa."
+      label: "Toimitus"
+    shipping_free_above:
+      hint: "Tilaussumma, josta alkaen toimitus on maksuton."
+      label: "Maksuton alkaen"
+    shipping_handling:
+      hint: "Ennen kuin tilaus lähtee: luku (1) tai väli (0-2)."
+      label: "Käsittelyaika päivinä"
+    shipping_price:
+      hint: "0 maksuttomalle toimitukselle."
+      label: "Hinta"
+    shipping_rates:
+      hint: "Yksi kohdetta kohden. Hinta ilman maita koskee kaikkia."
+      label:
+        one: "Toimitushinta"
+        other: "Toimitushinnat"
+    shipping_transit:
+      hint: "Luku (2) tai väli (2-4)."
+      label: "Kuljetusaika päivinä"
     show_more:
       hint: Näyttää painikkeen nähdäksesi lisää kohteita
       label: Näytä lisää?
@@ -894,6 +1096,12 @@ admin:
         Vain jos sinulla on jo tallennettuja paikkoja (tämä poistaa alla olevan
         merkin käytöstä)
       label: Näytä kaikki rekisteröidyt paikat?
+    sku:
+      hint: "Tuotteen sisäinen tunnus (Stock Keeping Unit), näytetään sivulla ja julkaistaan rakenteisessa datassa."
+      label: "SKU"
+    slogan:
+      hint: "Organisaation iskulause, julkaistaan rakenteisessa datassa."
+      label: "Iskulause"
     slug:
       hint:
         Jätä tyhjäksi, jos haluat automatisoida otsikon kanssa. **Ole varovainen
@@ -946,6 +1154,9 @@ admin:
       label: Summary
     surtitle:
       label: Alaotsikko
+    tax_id:
+      hint: "Organisaation verotunniste (Ranskassa SIREN-numero)."
+      label: "Verotunniste"
     text:
       label: Teksti
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: Verkko-osoite
     value:
       label: Arvo
+    vat_id:
+      hint: "ALV-tunniste, esim. FI12345678."
+      label: "ALV-tunniste"
     vertical_align:
       hint: Tekstin pystysuuntainen tasaus
       label: Pystytasaus
@@ -981,6 +1195,9 @@ admin:
         end: Loppu
         start: Alku
     video:
+      description:
+        label: "Kuvaus"
+        hint: "Mitä video käsittelee, hakukoneille."
       embed:
         label: Upotettu video
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Alusta
         hint: Alusta, jolla video sijaitsee
+      title:
+        label: "Otsikko"
+        hint: "Videon nimi, jonka ruudunlukijat lukevat ja hakukoneet näyttävät. Enintään 60 merkkiä."
+        pattern: "Enintään 60 merkkiä"
       webm:
         label: WEBM
         hint: Video (WEBM)
@@ -1027,6 +1248,8 @@ admin:
     blocks: Lohkot – Kunkin lohkotyypin oletusasettelu ja -ulkoasu
     credit: Tekijätiedot sivuston alaosassa
     footer: Tietopalkki sivuston alaosassa
+    llms: 'GEO – Sivuston hakemisto kielimalleille (llms.txt)'
+    llms_full: 'GEO – Sivuston koko teksti kielimalleille (llms-full.txt)'
     nav:
       footer:
         primary: "Alatunniste – Ensisijainen navigaatio"
@@ -1041,9 +1264,10 @@ admin:
       primary: Ensisijainen navigaatio
       secondary: Toissijainen navigaatio
       social: Sosiaalisen median navigaatio
-    schema: "Rakenteinen data – Organisaatio ja schema.org"
+    organization: "Organisaatio – Tunnistetiedot, toimipaikat ja palkinnot"
+    schema: "Rakenteinen data – schema.org"
     seo:
-      label: Yleinen SEO
+      label: 'SEO – Sivuston metatiedot hakukoneille'
       title: Verkkosivun nimi
   group:
     year: Vuosi

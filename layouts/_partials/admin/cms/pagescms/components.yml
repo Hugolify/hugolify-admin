@@ -1,0 +1,21 @@
+{{/*
+  The `components` of the Pages CMS config: every block type, written once,
+  that the block fields of the collections refer to by name. Gathered while
+  collection/convert.yml converts the collections (collection/component.html),
+  so called after admin/func/RemarshalCollections.html.
+
+  One remarshal per component, as RemarshalCollections does per collection:
+  remarshalled whole, the components would trip the YAML alias guard of Hugo.
+
+  Input  : Scratch — the store filled by collection/component.html
+  Output : the `components` key, or nothing when no collection has blocks
+*/}}
+{{- with .Get "components" }}
+  {{- $components := slice }}
+  {{- range $name, $definition := . }}
+    {{- $yaml := partial "admin/func/RemarshalYaml.html" (printf "components: %s" (dict $name $definition | jsonify)) | strings.TrimSpace }}
+    {{- $components = $components | append ($yaml | strings.TrimPrefix "components:" | strings.TrimPrefix "\n") }}
+  {{- end }}
+components:
+{{ delimit $components "\n" }}
+{{- end }}

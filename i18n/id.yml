@@ -169,6 +169,11 @@ admin:
       label:
         one: Tag
         other: Tag
+    menus:
+      _description: Semua menu
+      label:
+        one: Menu
+        other: Menu
     pages:
       _description: Semua halaman
       label:
@@ -308,6 +313,13 @@ admin:
       label:
         one: Tag
         other: Tag
+  field_groups:
+    content:
+      label: "Konten"
+    relations:
+      label: "Relasi"
+    seo:
+      label: "SEO"
   fields:
     address:
       city:
@@ -315,8 +327,8 @@ admin:
       country:
         label: Negara
       country_code:
-        hint: "Kode negara ISO 3166-1 alpha-2 (FR, ES, BE…), dipakai oleh data terstruktur. Kolom Negara tetap menjadi label yang ditampilkan."
-        label: "Kode negara"
+        hint: "Ditampilkan dalam bahasa halaman, dan dipublikasikan sebagai kode ISO (FR, ES, BE…) dalam data terstruktur."
+        label: "Negara"
         pattern: "Dua huruf, kode ISO 3166-1 alpha-2 (FR, ES, BE…)."
       label: Alamat
       street:
@@ -330,6 +342,16 @@ admin:
         center: Tengah
         end: Akhir
         start: Awal
+    alternate_name:
+      hint: "Nama lain badan usaha: yang lebih pendek, singkatan, nama sebelumnya. Mesin pencari dapat menampilkan salah satunya sebagai pengganti judul situs."
+      label:
+        one: "Nama alternatif"
+        other: "Nama alternatif"
+    area_served:
+      hint: "Tempat organisasi beroperasi, dipublikasikan apa adanya dalam data terstruktur: kode negara (FR, DE), wilayah, Worldwide…"
+      label:
+        one: "Wilayah layanan"
+        other: "Wilayah layanan"
     arguments:
       label:
         one: Argumen
@@ -348,6 +370,27 @@ admin:
       label: Penulis
     autoplay:
       label: Putar Otomatis
+    availability:
+      hint: "Ditampilkan di halaman dan dipublikasikan dalam data terstruktur. Kosong: tersedia."
+      label: "Ketersediaan"
+      options:
+        InStock: "Tersedia"
+        LimitedAvailability: "Stok terbatas"
+        MadeToOrder: "Dibuat sesuai pesanan"
+        PreOrder: "Pra-pesan"
+        PreSale: "Pra-jual"
+        BackOrder: "Menunggu stok"
+        OutOfStock: "Stok habis"
+        SoldOut: "Terjual habis"
+        Discontinued: "Tidak diproduksi lagi"
+    availability_starts:
+      hint: "Pra-pesan, pra-jual, atau menunggu stok: hari produk tersedia."
+      label: "Tersedia mulai"
+    awards:
+      hint: "Penghargaan dan peringkatnya (mis. Chambers Global 2026), dipublikasikan dalam data terstruktur."
+      label:
+        one: "Penghargaan"
+        other: "Penghargaan"
     background:
       label: Dengan latar belakang?
     background_color:
@@ -361,6 +404,9 @@ admin:
         other: Blok
     body:
       label: Isi
+    brand:
+      hint: "Merek produk, dipublikasikan dalam data terstruktur."
+      label: "Merek"
     breakpoints:
       hint: Ukuran layar
       label:
@@ -432,10 +478,21 @@ admin:
     column:
       hint: Jumlah kolom yang ditampilkan di desktop
       label: Kolom
+    condition:
+      hint: "Dipublikasikan dalam data terstruktur."
+      label: "Kondisi"
+      options:
+        NewCondition: "Baru"
+        RefurbishedCondition: "Rekondisi"
+        UsedCondition: "Bekas"
+        DamagedCondition: "Rusak"
     contact:
       label:
         one: Kontak
         other: Kontak
+    contact_page:
+      hint: "Halaman yang menampilkan lokasi: masing-masing dijelaskan di sana dalam data terstruktur. Kosongkan untuk memakai halaman /contact."
+      label: "Halaman kontak"
     contents:
       label: Konten
     controls:
@@ -447,6 +504,9 @@ admin:
         label: Lintang
       lng:
         label: Bujur
+    countries:
+      hint: "Negara tempat ini berlaku."
+      label: "Negara"
     credit:
       label: Kredit
     cta:
@@ -458,10 +518,19 @@ admin:
         one: Data
         other: Data
     date:
+      expiry:
+        hint: "Halaman hilang dari situs pada publikasi pertama setelah tanggal ini; untuk lowongan kerja, Google Jobs juga mengetahui kapan berakhirnya."
+        label: "Tanggal kedaluwarsa"
+      founded:
+        hint: "Tahun (1924) atau tanggal lengkap (1924-03-01)."
+        label: "Tanggal pendirian"
+        pattern: "Tahun (1924) atau tanggal (1924-03-01)."
       from: Dari
       label: Tanggal
       sale: Tanggal Penjualan
       to: Sampai
+    days_range:
+      pattern: "Jumlah hari (2) atau rentang (2-4)"
     description:
       hint:
         Ditampilkan di tab, hasil pencarian, dan di pratinjau SMS/Pesan/Jejaring Sosial
@@ -497,6 +566,17 @@ admin:
         other: Dokumen
     draft:
       label: Draf
+    education:
+      category:
+        label: Jenis
+        options:
+          certificate: Sertifikat
+          degree: Gelar
+      label:
+        one: Pendidikan
+        other: Pendidikan
+      school: Lembaga pendidikan
+      title: Nama
     email:
       label: Email
     embed:
@@ -525,7 +605,11 @@ admin:
       accept:
         hint: 'Hanya untuk bidang file (mis. .pdf, .doc, .docx)'
         label: Ekstensi yang diterima
+      action:
+        hint: 'Kosongkan untuk Netlify Forms atau URL pengiriman yang diatur untuk seluruh situs. Jika tidak, URL lengkap tujuan formulir ini, yang diutamakan (mis. https://xxxx.sibforms.com/serve/… untuk Brevo, https://formspree.io/f/xxxx untuk Formspree)'
+        label: URL tujuan
       autocomplete:
+        hint: 'Memberi tahu browser data tersimpan mana yang disarankan untuk mengisi bidang'
         label: Pelengkap Otomatis
         options:
           city: Kota
@@ -556,10 +640,13 @@ admin:
           one: Bidang
           other: Bidang
       label: Formulir
+      maxlength:
+        hint: 'Hanya untuk bidang isian dan area teks (mis. 500)'
+        label: Jumlah karakter maksimum
       name:
-        hint: 'Pengenal yang dikirim bersama formulir: Netlify memakainya untuk mengelompokkan kiriman dan menamai kolom. Sengaja dibagikan di semua bahasa. Jika dikosongkan, nilainya diambil dari label atau dari posisi blok.'
+        hint: 'Pengenal yang dikirim bersama formulir. Pada situs multibahasa, nilainya harus sama di semua bahasa.'
         label: Nama
-        pattern: 'Hanya berisi huruf kecil, angka, tanda hubung, dan garis bawah, tanpa spasi, aksen, atau karakter khusus'
+        pattern: 'Hanya berisi huruf, angka, tanda hubung, dan garis bawah, tanpa spasi, aksen, atau karakter khusus'
       options:
         hint: Hanya untuk bidang pilih
         label:
@@ -591,6 +678,10 @@ admin:
         large: Besar
         medium: Sedang
         small: Kecil
+    gtin:
+      hint: "Nomor di bawah barcode produk (EAN-13, UPC, EAN-8, ITF-14), dipublikasikan dalam data terstruktur: Google mengenali produk dengannya di berbagai toko."
+      label: "GTIN (EAN / UPC)"
+      pattern: "8, 12, 13, atau 14 digit, tanpa spasi"
     head_office:
       hint: "Tempat yang alamat dan kontaknya adalah milik badan usaha. Kosongkan untuk mengisinya di bawah."
       label: "Kantor pusat"
@@ -601,8 +692,17 @@ admin:
     honorific:
       label: Sebutan
     icon:
-      hint: 'Nama ikon (mis. phone). Lihat https://lucide.dev/ atau https://icons.getbootstrap.com/'
+      all: 'Semua'
+      choose: 'Pilih'
+      close: 'Tutup'
+      empty: 'Tidak ada ikon yang cocok dengan pencarian ini'
+      hint: 'Nama ikon (mis. phone). Lihat https://lucide.dev/ atau pustaka ikon yang Anda gunakan'
+      hint_picker: 'Ikon yang terpasang:'
       label: Ikon
+      remove: 'Hapus ikon'
+      search: 'Cari berdasarkan nama atau kata kunci (dalam bahasa Inggris)'
+      title: 'Pilih ikon'
+      unknown: 'Tidak ada ikon terpasang dengan nama ini'
     id:
       label: ID
     image:
@@ -677,6 +777,10 @@ admin:
     lang:
       hint: Masukkan kode bahasa (mis. fr) jika berbeda dari bahasa halaman saat ini
       label: Bahasa
+    languages:
+      hint: "Bahasa yang digunakan orang tersebut dalam bekerja, dipublikasikan dalam data terstruktur."
+      hint_organization: "Bahasa kerja badan usaha, dipublikasikan dalam data terstruktur. Jika kosong: bahasa situs."
+      label: "Bahasa"
     lastname:
       label: Nama belakang
     layout:
@@ -702,8 +806,10 @@ admin:
         one: Tautan
         other: Tautan
     llms:
-      label: LLMS
-      hint: 'Documentation: https://llmstxt.org/'
+      hint: 'Isi hanya dalam bahasa default. Dokumentasi: https://llmstxt.org/'
+    llms_sections:
+      hint: "Halaman dari bagian-bagian ini ditambahkan setelah teks, dalam format Markdown."
+      label: "Bagian"
     location:
       label: Lokasi
     loop:
@@ -713,16 +819,26 @@ admin:
     map:
       label: Peta
     markers:
-      hint: 'Koordinat JSON. mis. {"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}'
+      hint: 'Koordinat JSON. mis. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
       label: Penanda
+    mpn:
+      hint: "Nomor komponen produsen (Manufacturer Part Number), dipublikasikan dalam data terstruktur."
+      label: "MPN"
     newsletter:
       form:
         label: Formulir
+    no_index:
+      hint: "Meminta mesin pencari untuk tidak mengindeks halaman ini atau mengikuti tautannya, serta mengeluarkannya dari sitemap dan pencarian situs. Halaman tetap online."
+      label: "Jangan indeks"
     notes:
       hint: 'Untuk menautkan kata dalam teks ke catatan, tambahkan "[\*]" di belakangnya. Catatan dan "[\*]" ditautkan berdasarkan urutannya.'
       label:
         one: Catatan
         other: Catatan
+    number_of_employees:
+      hint: "Jumlah orang dalam badan usaha, dipublikasikan dalam data terstruktur: sebuah angka (200) atau rentang (150-250)."
+      label: "Jumlah karyawan"
+      pattern: "Sebuah angka (200) atau rentang (150-250)."
     offer:
       label:
         one: Penawaran
@@ -735,8 +851,11 @@ admin:
         end: Akhir
         start: Awal
     organization:
-      hint: "Identitas badan usaha dalam data terstruktur. Nama, logo, dan profil media sosial diambil dari situs: judulnya, logo header, dan menu media sosial."
+      hint: "Cara badan usaha dijelaskan dalam data terstruktur: tipe schema.org-nya, logo yang dapat dibaca mesin pencari, profilnya di situs lain. Identitasnya — nama resmi, kantor pusat, penghargaan… — diatur di Konfigurasi › Organisasi."
       label: "Organisasi"
+    other_places:
+      hint: "Lokasi lain badan usaha: alamatnya ditambahkan setelah alamat kantor pusat."
+      label: "Lokasi lain"
     parent:
       label: Halaman Induk
     pdf:
@@ -749,7 +868,7 @@ admin:
       label: Placeholder
     poster:
       label: Poster
-      hint: Gambar poster untuk video
+      hint: "Gambar sampul video, sekaligus thumbnail-nya di hasil penelusuran."
     prefix:
       label: Awalan
     press:
@@ -759,8 +878,14 @@ admin:
       hint: 'mis. 300000 (untuk 300.000 Rp)'
       label: Harga
       sold: Harga Jual
+    price_valid_until:
+      hint: "Hari terakhir harga, misalnya akhir promosi: ditampilkan di bawah harga dan dipublikasikan dalam data terstruktur hingga saat itu."
+      label: "Harga berlaku hingga"
     quote:
       label: Kutipan
+    rating:
+      hint: Penilaian dari 1 sampai 5, boleh desimal (mis. 4.5)
+      label: Penilaian
     ratio:
       hint: Rasio aspek media (1 = persegi)
       label: Rasio
@@ -840,22 +965,67 @@ admin:
       label: Sewa?
     required:
       label: Wajib
+    return_category:
+      label: "Jenis kebijakan"
+      options:
+        MerchantReturnFiniteReturnWindow: "Pengembalian dalam jumlah hari tertentu"
+        MerchantReturnUnlimitedWindow: "Pengembalian tanpa batas waktu"
+        MerchantReturnNotPermitted: "Tidak menerima pengembalian"
+    return_days:
+      label: "Batas waktu pengembalian, dalam hari"
+    return_fees:
+      label: "Biaya pengembalian"
+      options:
+        FreeReturn: "Gratis"
+        ReturnFeesCustomerResponsibility: "Ditanggung pelanggan"
+        ReturnShippingFees: "Ongkos kirim pengembalian tetap"
+    return_fees_amount:
+      hint: "Dalam mata uang situs."
+      label: "Jumlah ongkos kirim pengembalian"
+    return_methods:
+      label: "Cara pengembalian"
+      options:
+        ReturnByMail: "Melalui pos"
+        ReturnInStore: "Di toko"
+        ReturnAtKiosk: "Di kios atau titik pengambilan"
+    return_policy:
+      hint: "Untuk situs yang berjualan online: diisi sekali untuk semua produk, dipublikasikan dalam data terstruktur. Isi jenis dan negaranya, halaman yang menjelaskannya, atau keduanya."
+      label: "Kebijakan pengembalian"
+    return_refund:
+      label: "Pengembalian dana"
+      options:
+        FullRefund: "Pengembalian dana penuh"
+        ExchangeRefund: "Penukaran"
+        StoreCreditRefund: "Kredit toko"
+    return_url:
+      hint: "Jalur situs (/ketentuan/) atau URL lengkap."
+      label: "Halaman kebijakan pengembalian"
+    same_as:
+      hint: "Halaman yang menjelaskan badan usaha di situs lain: profil Chambers atau Legal 500, Wikipedia, Wikidata… Membantu mesin pencari mengenalinya. Profil media sosial diambil dari menu media sosial."
+      label:
+        one: "Profil eksternal"
+        other: "Profil eksternal"
     schema_email:
       hint: "Menyertakan alamat email dalam data terstruktur. Matikan untuk membatasi pengumpulan otomatis."
       label: "Publikasikan alamat email?"
     schema:
       hint: "Bagaimana halaman ini menggambarkan dirinya dalam data terstruktur."
       label: "Data terstruktur"
+    schema_logo:
+      hint: "Untuk mesin pencari, jika logo header berupa SVG atau berukuran kecil: PNG atau JPG minimal 112 × 112 px yang terbaca jelas di latar putih. Kosongkan untuk memakai logo header."
+      label: "Logo untuk mesin pencari"
     schema_type:
       options:
         Organization: "Organisasi (umum)"
         Corporation: "Perusahaan"
         LocalBusiness: "Bisnis lokal"
         ProfessionalService: "Layanan profesional"
-        LegalService: "Layanan hukum"
-        MedicalOrganization: "Organisasi medis"
         EducationalOrganization: "Lembaga pendidikan"
         NGO: "LSM / organisasi nirlaba"
+        GovernmentOrganization: "Instansi pemerintah"
+        NewsMediaOrganization: "Media berita / pers"
+        ResearchOrganization: "Lembaga penelitian"
+        SportsOrganization: "Klub / organisasi olahraga"
         Place: "Tempat (umum)"
         LandmarksOrHistoricalBuildings: "Landmark atau bangunan bersejarah"
         TouristAttraction: "Objek wisata"
@@ -890,12 +1060,50 @@ admin:
         selection: Pilihan manual
         taxonomies: Filter berdasarkan taksonomi
         toplevel: Halaman tingkat pertama
+    seo:
+      label: "SEO – Optimasi mesin pencari"
+      hint: "Opsional. Menggantikan judul, deskripsi, dan gambar halaman di hasil pencarian dan pratinjau tautan, tanpa mengubah halaman itu sendiri."
+      title:
+        label: "Judul SEO"
+        hint: "Judul tab browser, hasil pencarian, dan pratinjau tautan, diikuti nama situs: sekitar 60 karakter secara keseluruhan. Biarkan kosong untuk memakai judul halaman."
+      description:
+        label: "Deskripsi SEO"
+        hint: "Teks di bawah judul pada hasil pencarian dan pratinjau tautan, sekitar 150–160 karakter. Biarkan kosong untuk memakai deskripsi halaman."
+      image:
+        label: "Gambar berbagi"
+        hint: "Gambar pratinjau di jejaring sosial dan aplikasi pesan, dipotong menjadi 1200 × 630 px. Biarkan kosong untuk memakai gambar utama."
+    shipping:
+      hint: "Untuk situs yang berjualan online: diisi sekali untuk semua produk, dipublikasikan dalam data terstruktur."
+      label: "Pengiriman"
+    shipping_free_above:
+      hint: "Jumlah pesanan yang membuat pengiriman gratis."
+      label: "Gratis mulai dari"
+    shipping_handling:
+      hint: "Sebelum pesanan dikirim: angka (1) atau rentang (0-2)."
+      label: "Waktu penanganan, dalam hari"
+    shipping_price:
+      hint: "0 untuk pengiriman gratis."
+      label: "Harga"
+    shipping_rates:
+      hint: "Satu per tujuan. Tarif tanpa negara berlaku di mana saja."
+      label:
+        one: "Tarif pengiriman"
+        other: "Tarif pengiriman"
+    shipping_transit:
+      hint: "Angka (2) atau rentang (2-4)."
+      label: "Waktu pengiriman, dalam hari"
     show_more:
       hint: Menampilkan tombol untuk melihat lebih banyak item
       label: Tampilkan lebih banyak?
     show_places:
       hint: Hanya jika Anda memiliki tempat yang sudah disimpan (ini akan menonaktifkan penanda di bawah)
       label: Tampilkan semua tempat terdaftar?
+    sku:
+      hint: "Kode internal produk (Stock Keeping Unit), ditampilkan di halaman dan dipublikasikan dalam data terstruktur."
+      label: "SKU"
+    slogan:
+      hint: "Slogan badan usaha, dipublikasikan dalam data terstruktur."
+      label: "Slogan"
     slug:
       hint: Biarkan kosong untuk mengotomatiskan dengan judul. **Hati-hati dengan dampak SEO.**
       label: Slug
@@ -946,6 +1154,9 @@ admin:
       label: Ringkasan
     surtitle:
       label: Judul Atas
+    tax_id:
+      hint: "Nomor identifikasi pajak badan usaha (di Prancis: nomor SIREN)."
+      label: "Nomor pajak"
     text:
       label: Teks
     theme:
@@ -973,6 +1184,9 @@ admin:
       label: URL
     value:
       label: Nilai
+    vat_id:
+      hint: "Nomor PPN, mis. FR12345678901."
+      label: "Nomor PPN"
     vertical_align:
       hint: Penjajaran vertikal teks
       label: Penjajaran vertikal
@@ -981,6 +1195,9 @@ admin:
         end: Akhir
         start: Awal
     video:
+      description:
+        label: "Deskripsi"
+        hint: "Tentang apa video ini, untuk mesin pencari."
       embed:
         label: Video embed
       id:
@@ -997,6 +1214,10 @@ admin:
       platform:
         label: Platform
         hint: Platform tempat video berada
+      title:
+        label: "Judul"
+        hint: "Nama video, dibacakan oleh pembaca layar dan ditampilkan oleh mesin pencari. Maksimal 60 karakter."
+        pattern: "Maksimal 60 karakter"
       webm:
         label: WEBM
         hint: File video WEBM
@@ -1027,6 +1248,8 @@ admin:
     blocks: Blok – Tata letak dan tampilan bawaan setiap jenis blok
     credit: Kredit di bagian bawah situs
     footer: Teks informasi di bagian bawah situs
+    llms: 'GEO – Indeks situs untuk model bahasa (llms.txt)'
+    llms_full: 'GEO – Teks lengkap situs untuk model bahasa (llms-full.txt)'
     nav:
       footer:
         primary: "Footer – Navigasi Utama"
@@ -1041,9 +1264,10 @@ admin:
       primary: Navigasi Utama
       secondary: Navigasi Sekunder
       social: Navigasi Sosial
-    schema: "Data terstruktur – Organisasi dan schema.org"
+    organization: "Organisasi – Identitas, lokasi, dan penghargaan"
+    schema: "Data terstruktur – schema.org"
     seo:
-      label: SEO Global
+      label: 'SEO – Metadata situs untuk mesin pencari'
       title: Nama Situs Web
   group:
     year: Tahun

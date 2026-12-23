@@ -1,0 +1,167 @@
+{{/* 
+  Partial to generate a relation widget
+  
+  - collection (string)
+  - display_fields (array)
+  - filters (array)
+  - hidden (boolean)
+  - hint (string)
+  - i18n (boolean or string)
+  - label (string) required
+  - label_singular (string)
+  - name (string) required
+  - nameOverride (string)
+  - multiple (boolean)
+  - required (boolean)
+  - search_fields (array)
+  - value_field (array) required
+*/}}
+
+{{- $cms := site.Params.admin.cms }}
+
+{{- $collection := .collection | default false }}
+{{- $display_fields := .display_fields | default false }}
+{{- $dropdown_threshold := .dropdown_threshold | default 1 }}
+{{- $filters := .filters | default false }}
+{{- $hidden := .hidden | default false }}
+{{- $hint := .hint | default false }}
+{{- $i18n := .i18n | default true }}
+{{- $label := .label | default "nolabel" }}
+{{- $label_singular := .label_singular | default false }}
+{{- $multiple := .multiple | default true }}
+{{- $name := .name | default "noname" }}
+{{- $nameOverride := .nameOverride | default false }}
+{{- $required := .required | default false }}
+{{- $search_fields := .search_fields | default false }}
+{{- $value_field := .value_field | default false }}
+
+{{/* CloudCannon */}}
+{{ if eq $cms "cloudcannon" }}
+
+'{{ $name }}': {
+  label: '{{ $label }}',
+  type: '{{ cond $multiple "multiselect" "select" }}',
+  options: {
+    {{ with $value_field }}
+    {{ $value_key := replace (substr $value_field 2 -2) `slug` `filename_without_ext` }}
+    value_key: [{{ $value_key }}],
+    {{ end }}
+    values: 'collections.{{ $collection }}'
+  }
+}
+
+{{/* Pages CMS
+  Pages CMS has no token for the slug: `{slug}` reads a field of that name,
+  missing from the entries, and an option without a value is dropped, so the
+  list would stay empty. fields/relation.yml already gives `{{title}}` to the
+  relations of a taxonomy or of a nested collection; the others are picked
+  after the way the theme reads them. The items and parent of the selected
+  blocks are looked up as paths (blocks/templates/selected/GetItemPage.html
+  in the theme): they store `{path}`, the file in the repository, as Hugo's
+  GetPage finds a page from it whatever its extension or language suffix.
+  Any other relation is a key resolved by func/GetRealContext.html, which
+  matches a title: it stores `{title}`, like the taxonomies. */}}
+{{ else if eq $cms "pagescms" }}
+
+{{- $value := substr $value_field 1 -1 }}
+{{- if eq $value "{slug}" }}
+  {{- $value = cond (in (slice "items" "parent") $name) "{path}" "{title}" }}
+{{- end }}
+{
+  label: '{{ $label }}',
+  {{ with $hint }}
+  description: '{{ . }}',
+  {{ end }}
+  name: '{{ $name }}',
+  type: 'reference',
+  options: {
+    collection: {{ $collection }},
+    {{ with $display_fields }}
+      {{ $labels := slice }}
+      {{ range . }}
+        {{ $labels = $labels | append (replace (printf `{%s}` .) `"` ``) }}
+      {{ end }}
+    label: "{{ delimit $labels `,` }}",
+    {{ end }}
+    image: "{image.src}",
+    {{ with $multiple }}
+    multiple: true,
+    {{ end }}
+    {{ with $search_fields }}
+    search: {{ delimit . "," }},
+    {{ end }}
+    value: '{{ $value }}'
+  },
+  required: {{ $required }}
+}
+
+{{/* Tina CMS */}}
+{{ else if eq $cms "tinacms" }}
+
+{
+  label: '{{ $label }}',
+  {{- with $hint }}
+  description: '{{ . }}',
+  {{- end }}
+  name: 'items_{{ $name }}',
+  nameOverride: '{{ $name }}',
+  {{/* List support https://github.com/tinacms/tinacms/issues/4641 */}}
+  {{- if $multiple }}
+  type: 'object',
+  list: true,
+  ui: {
+    itemProps: (item) => {
+      return { label: item?.item }
+    }
+  },
+  fields: [
+    {
+      name: 'item',
+      label: '{{ $label_singular | default "Item" }}',
+      type: 'reference',
+      collections: ['{{ $collection }}'],
+      required: {{ $required }}
+    }
+  ],
+  {{- else }}
+  type: 'reference',
+  collections: ['{{ $collection }}'],
+  required: {{ $required }}
+  {{- end }}
+}
+
+{{/* Decap, Netlify, Static, Sveltia CMS */}}
+{{ else }}
+
+{
+  label: '{{ $label }}',
+  {{ with $label_singular }}
+  label_singular: '{{ . }}',
+  {{ end }}
+  {{ with $hint }}
+  hint: '{{ . }}',
+  {{ end }}
+  name: '{{ $name }}',
+  widget: 'relation',
+  collection: '{{ $collection }}',
+  {{- with $display_fields }}
+  display_fields: {{ . }},
+  {{- end }}
+  {{- with $search_fields }}
+  search_fields: {{ . }},
+  {{- end }}
+  {{- with $value_field }}
+  value_field: '{{ . }}',
+  {{- end }}
+  {{- with $filters }}
+  filters: {{ . }},
+  {{- end }}
+  {{ with $multiple }}
+  multiple: true,
+  {{ end }}
+  dropdown_threshold: {{ $dropdown_threshold }},
+  required: {{ $required }},
+  i18n: {{ if or (eq $i18n true) (eq $i18n false) }}{{ $i18n }}{{ else }}'{{ $i18n }}'{{ end }}
+}
+
+{{ end }}

@@ -1,0 +1,17 @@
+{{- $subfields := slice "title" "url" "image_src" -}} 
+{{- $items := dict "items" (dict "name" "logos" "fields" $subfields "thumbnail" "src") -}}
+{{- $layouts := partial "admin/func/GetLayouts.html" (slice "grid" "carousel") -}}
+{{- $uiFields := site.Params.admin.fields.ui.fields | append (dict "layout" $layouts) "scrollsnap" -}}
+{{- if in $layouts "carousel" -}}
+  {{- $uiFields = $uiFields | append "carousel" -}}
+{{- end -}}
+{{- $ui := dict "ui" $uiFields -}}
+
+{{- $fields := slice 
+  "heading" 
+  $items 
+  $ui -}}
+
+{{- $fields = partial "admin/func/GetFields.html" (dict "block" . "fields" $fields) -}}
+
+{{- return $fields -}}

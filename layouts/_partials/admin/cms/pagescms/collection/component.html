@@ -1,0 +1,42 @@
+{{/*
+  A block type of Pages CMS turned into a component, written once under the
+  `components` of the config (cms/pagescms/components.yml) and referred to by
+  name from every block field that offers it. Called by collection/fields.html.
+
+  Why
+  ---
+  Every collection with blocks carries the whole `blocks` field, some 280 kB of
+  JSON, the same in each of them. Hosted Pages CMS keeps the parsed config as
+  one JSON row of Cloudflare D1, which holds 2 MB at most: past seven or so
+  collections with blocks, the config could not be stored. Written once, the
+  block types weigh what one collection did.
+
+  How
+  ---
+  A component is a field without `name`, with `type` or `component`: the block
+  type keeps its keys, `name` aside, and gets `type: object`, what Pages CMS
+  gives a block type with fields once resolved. The block type becomes
+  `{ name, component }`; Pages CMS merges the component back into it.
+
+  The same definition always gets the same component, named after the block
+  type (`hero`), or `hero-2` for a block type of the same name defined
+  otherwise elsewhere, by a module or a site: see admin/func/ShareDefinition.html.
+
+  Input  : dict
+    variant (map)     the block type, as collection/fields.html rebuilt it
+    store   (Scratch) `components` (name: definition) and `hashes` (hash: name)
+  Output : map — `{ name, component }`
+*/}}
+{{- $variant := .variant -}}
+{{- $store := .store -}}
+
+{{- $definition := dict "type" "object" -}}
+{{- range $key, $value := $variant -}}
+  {{- if ne $key "name" -}}
+    {{- $definition = merge $definition (dict $key $value) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $component := partial "admin/func/ShareDefinition.html" (dict "name" $variant.name "definition" $definition "key" "components" "store" $store) -}}
+
+{{- return dict "name" $variant.name "component" $component -}}

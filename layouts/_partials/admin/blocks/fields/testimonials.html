@@ -1,0 +1,21 @@
+{{- $subfields := slice "quote" "rating" "author" -}}
+{{/* The photo of the author, unless the site takes it out of the author fields:
+  Sveltia CMS rejects a thumbnail that names no Image subfield */}}
+{{- $author := partial "admin/func/GetFields.html" (dict "field" "author" "fields" (slice "image_simple")) -}}
+{{- $thumbnail := cond (in $author "image_simple") "author.image.src" false -}}
+{{- $items := dict "items" (dict "name" "testimonials" "fields" $subfields "thumbnail" $thumbnail) -}}
+{{- $layouts := partial "admin/func/GetLayouts.html" (slice "grid" "carousel") -}}
+{{- $uiFields := site.Params.admin.fields.ui.fields | append (dict "layout" $layouts) "scrollsnap" -}}
+{{- if in $layouts "carousel" -}}
+  {{- $uiFields = $uiFields | append "carousel" -}}
+{{- end -}}
+{{- $ui := dict "ui" $uiFields -}}
+
+{{- $fields := slice 
+  "heading" 
+  $items 
+  $ui -}}
+  
+{{- $fields = partial "admin/func/GetFields.html" (dict "block" . "fields" $fields) -}}
+
+{{- return $fields -}}

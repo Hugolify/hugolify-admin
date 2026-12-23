@@ -1,0 +1,23 @@
+{{- $fields := slice "organization" -}}
+{{- if site.Params.admin.collections.pages.enable -}}
+  {{- $fields = $fields | append "contact_page" -}}
+{{- end -}}
+{{- $fields = $fields | append "schema_email" -}}
+{{- /* What a shop sells under, said once for all its products: only with the
+       products section. */ -}}
+{{- if site.Params.admin.collections.products.enable -}}
+  {{- $fields = $fields | append "return_policy" "shipping" -}}
+{{- end -}}
+{
+  label: '{{ i18n "admin.files.schema" }}',
+  name: 'schema',
+  file: 'data/schema.yml',
+  {{/* Not translated, unlike most files of the collection: how the
+       organization is described in schema.org terms, one @id for every
+       language. Its identity is in data/organization.yml, see
+       admin/datas/organization.yml; what varies, the description and the
+       slogan, in data/seo.yml. Decap keys it by language all the same, as it
+       ignores i18n at the file level: the theme reads both shapes, see
+       func/GetUntranslatedData.html. */}}
+  {{- partial "admin/fields/_fields.yml" $fields -}}
+}

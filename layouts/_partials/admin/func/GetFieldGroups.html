@@ -1,0 +1,146 @@
+{{/*
+  The fields of an entry split into groups, shown as tabs by a CMS that has
+  them: Sveltia CMS and its `field_groups` (5.12 or later), the only one so
+  far. Called by the converter of that CMS on the fields of every entry (a
+  folder collection, its index file, a file of a files collection), once they
+  are converted: only their `name` is read.
+
+  Why
+  ---
+  An entry mixes what an editor writes and publishes (draft, date, title,
+  description, image, hero, body, blocks, weight) with what it relates to
+  (its taxonomies: categories, tags, authors…) and with its SEO (seo, slug,
+  noIndex), which comes last, below every block.
+
+  How
+  ---
+  `admin.field_groups` lists the groups in the order of the tabs, and
+  `admin.collections.{collection}.field_groups` replaces the list for one
+  collection, `false` leaving it without groups. A group takes fields by
+  their key in the front matter (`noIndex`, not the partial name
+  `no_index`). With `taxonomies: true` it takes every field that fills a
+  taxonomy, the test of func/GetFieldsCollection.html (`isset
+  site.Taxonomies`), so the relations a module adds (categories, tags,
+  persons_expertises…) need no name here. With `others: true` it takes every
+  field the other groups leave, such as the fields a site or a module adds.
+  A field goes to the last group listing it, else to the last group taking
+  the taxonomies when it fills one, else to the last group taking the
+  others, else to the first group.
+
+  A tab is not worth a click for one or two fields: a group holding fewer
+  fields than its `min_fields` gives them to the group taking the others,
+  where they keep their place in the list of fields of the entry. A group
+  left without fields is left out, and an entry left with a single
+  group keeps its plain fields: the data files of the config and menus
+  collections stay as they were. A group takes its `label`, else
+  `admin.field_groups.{name}.label`, else its name, and passes `readonly` and
+  `hidden` on. `field_groups: false` turns the groups off.
+
+  Order of the keys
+  -----------------
+  Sveltia CMS saves the fields group after group, and a group keeps the order
+  of the list of fields of the entry, whatever the order of its own `fields`.
+  The default groups follow that order: the content opens every list
+  (id, isIndex, isPage, draft, date, title…) and the SEO closes it. Only the
+  taxonomies of a Relations tab written before a content field move below
+  the content, once per entry, at its first save (`body` is the content of
+  the file, not a key). Hugo reads the keys in any order.
+
+  The definition is shared, the syntax is not: a CMS that gains groups calls
+  this helper from its own converter, in cms/{cms}/, and writes the groups its
+  way. The fields keep the syntax of their CMS.
+
+  Input  : dict
+    fields     (slice)  the fields of an entry, maps with a `name`
+    collection (string) the key of its collection under admin.collections
+  Output : slice of groups (name, label, fields, readonly, hidden), or false
+           when the entry keeps its fields
+*/}}
+{{- $fields := .fields -}}
+{{- $groups := site.Params.admin.field_groups -}}
+{{- with .collection -}}
+  {{- $params := index site.Params.admin.collections . -}}
+  {{- if and (reflect.IsMap $params) (isset $params "field_groups") -}}
+    {{- $groups = $params.field_groups -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := false -}}
+
+{{- if reflect.IsSlice $groups -}}
+  {{- /* The group of the fields no group lists or takes as taxonomies */ -}}
+  {{- $others := 0 -}}
+  {{- range $index, $group := $groups -}}
+    {{- if $group.others -}}
+      {{- $others = $index -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* The index of the group of each field */ -}}
+  {{- $targets := slice -}}
+  {{- range $fields -}}
+    {{- $name := .name -}}
+    {{- $target := $others -}}
+    {{- $listed := false -}}
+    {{- range $index, $group := $groups -}}
+      {{- if and $name $group.fields (in $group.fields $name) -}}
+        {{- $target = $index -}}
+        {{- $listed = true -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and $name (not $listed) (isset site.Taxonomies $name) -}}
+      {{- range $index, $group := $groups -}}
+        {{- if $group.taxonomies -}}
+          {{- $target = $index -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $targets = $targets | append $target -}}
+  {{- end -}}
+
+  {{- /* A group holding fewer fields than its min_fields gives them to the others */ -}}
+  {{- range $index, $group := $groups -}}
+    {{- with $group.min_fields -}}
+      {{- $min := int . -}}
+      {{- $count := 0 -}}
+      {{- range $targets -}}
+        {{- if eq . $index -}}
+          {{- $count = add $count 1 -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if and (gt $count 0) (lt $count $min) (ne $index $others) -}}
+        {{- $moved := slice -}}
+        {{- range $targets -}}
+          {{- $moved = $moved | append (cond (eq . $index) $others .) -}}
+        {{- end -}}
+        {{- $targets = $moved -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $built := slice -}}
+  {{- range $index, $group := $groups -}}
+    {{- $kept := slice -}}
+    {{- range $i, $field := $fields -}}
+      {{- if eq (index $targets $i) $index -}}
+        {{- $kept = $kept | append $field -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- with $kept -}}
+      {{- $label := $group.label | default (i18n (printf "admin.field_groups.%s.label" $group.name)) | default $group.name -}}
+      {{- $tab := dict "name" $group.name "label" $label "fields" . -}}
+      {{- range $option := slice "readonly" "hidden" -}}
+        {{- with index $group $option -}}
+          {{- $tab = merge $tab (dict $option .) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $built = $built | append $tab -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if gt (len $built) 1 -}}
+    {{- $out = $built -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $out -}}

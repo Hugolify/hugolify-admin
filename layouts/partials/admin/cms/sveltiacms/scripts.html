@@ -1,5 +1,0 @@
-<!-- Sveltia CMS -->
-{{- $version := site.Params.admin.version | default false -}}
-<script src="https://unpkg.com/@sveltia/cms{{- if $version }}@{{ $version }}{{- end }}/dist/sveltia-cms.js"></script>
-<!-- Custom widget/shortcodes/previews… -->
-{{ partial "admin/cms/sveltiacms/custom.html" }}
