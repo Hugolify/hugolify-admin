@@ -324,8 +324,8 @@ params:
     # Shortcodes
     shortcodes:
       # Set shortcodes available to markdown editor, all shortcodes https://www.hugolify.io/docs/shortcodes/
-        - abbr
       enable:
+        - abbr
         - alert
         - alert-block
         - badge
