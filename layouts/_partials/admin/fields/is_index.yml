@@ -10,11 +10,11 @@
   {{- $name = dict "name" "is_index" "nameOverride" "isIndex" }}
 {{- end }}
 
-{{- $args := dict 
+{{- $args := merge $name (dict 
   "label" "is index"
   "default" true
   "hidden" true
-  -}}
+  ) -}}
 
 {{ partial "admin/widgets/boolean.js" $args }}
 
