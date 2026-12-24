@@ -135,8 +135,26 @@
   {{ with $modes }}
   modes: {{ . }},
   {{ end }}
-  {{- if and (ne $editorComponents true) (templates.Exists (print "_partials/admin/cms/" $cms "/shortcodes.js")) }}
+  {{- /* `true` lists the code block and the enabled shortcodes, leaving out
+       the CMS's own image: the `figure` shortcode inserts images, with their
+       legend and credit, and Sveltia CMS saves a captioned image as HTML,
+       which Hugo drops unless the site allows raw HTML. Sorted by label, the
+       order Decap CMS gives its menu when the option is left out */}}
+  {{- if templates.Exists (print "_partials/admin/cms/" $cms "/shortcodes.js") }}
+    {{- if eq $editorComponents true }}
+      {{- $items := slice (dict "name" "code-block" "label" "Code Block") }}
+      {{- range partial "admin/func/GetShortcodes.html" "decapcms" }}
+        {{- $label := i18n (printf "admin.shortcodes.%s.label" (replace . "-" "_")) | default . }}
+        {{- $items = $items | append (dict "name" . "label" $label) }}
+      {{- end }}
+      {{- $components := slice }}
+      {{- range sort $items "label" }}
+        {{- $components = $components | append .name }}
+      {{- end }}
+  editor_components: {{ jsonify $components }},
+    {{- else }}
   editor_components: {{ if not $editorComponents }}[]{{ else }}{{ $editorComponents }}{{ end }},
+    {{- end }}
   {{- end }}
   required: {{ $required }},
   {{ with $pattern }}
