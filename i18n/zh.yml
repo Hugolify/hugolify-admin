@@ -1122,9 +1122,11 @@ admin:
         _id: Twitch ID
         label: Twitch
       twitter:
-        _id: Twitter ID
         label: Twitter/X
         hint: 用户名
+      x:
+        _id: X ID
+        user: 用户名
       youtube:
         _id: Youtube ID
         label: Youtube
@@ -1294,8 +1296,8 @@ admin:
       label: 图标
     map:
       label: 地图
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

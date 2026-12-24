@@ -1116,9 +1116,11 @@ admin:
         _id: Twitch ID
         label: Twitch
       twitter:
-        _id: Twitter ID
         label: Twitter/X
         hint: Username
+      x:
+        _id: X ID
+        user: Username
       youtube:
         _id: Youtube ID
         label: Youtube
@@ -1300,8 +1302,8 @@ admin:
       label: Language (span)
     twitch:
       label: Twitch
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     video:
       label: Video
     vimeo:

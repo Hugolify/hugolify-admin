@@ -20,6 +20,9 @@
 {{- $buttons := .buttons | default false }}
 {{- $default := .default | default "" }}
 {{- $editorComponents := .editor_components }}
+{{- if findRE `\btwitter\b` (printf "%v" $editorComponents) }}
+  {{- warnf "hugolify-admin: editor_components lists `twitter`, renamed `x` in v2" }}
+{{- end }}
 {{- $hidden := .hidden | default false }}
 {{- $hint := .hint | default false }}
 {{- $i18n := .i18n | default true }}

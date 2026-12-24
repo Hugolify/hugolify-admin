@@ -1122,9 +1122,11 @@ admin:
         _id: Twitch azonosító
         label: Twitch
       twitter:
-        _id: Twitter azonosító
         label: Twitter/X
         hint: Felhasználónév
+      x:
+        _id: X azonosító
+        user: Felhasználónév
       youtube:
         _id: Youtube azonosító
         label: Youtube
@@ -1294,8 +1296,8 @@ admin:
       label: Ikon
     map:
       label: Térkép
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

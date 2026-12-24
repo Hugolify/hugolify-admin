@@ -42,6 +42,9 @@
 {{- if not (reflect.IsSlice $enabled) -}}
   {{- $enabled = slice -}}
 {{- end -}}
+{{- if in $enabled "twitter" -}}
+  {{- warnf "hugolify-admin: admin.shortcodes.enable lists `twitter`, renamed `x` in v2" -}}
+{{- end -}}
 
 {{- $names := slice -}}
 {{- if eq $offered true -}}

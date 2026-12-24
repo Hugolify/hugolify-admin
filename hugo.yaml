@@ -339,9 +339,9 @@ params:
         - qr
         - span_lang
         - twitch
-        - twitter
         - video
         - vimeo
+        - x
         - youtube
 
     # Widgets

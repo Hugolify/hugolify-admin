@@ -1123,8 +1123,10 @@ admin:
         label: Twitch
       twitter:
         hint: Käyttäjänimi
-        _id: Twitter ID
         label: Twitter/X
+      x:
+        _id: X ID
+        user: Käyttäjänimi
       youtube:
         _id: Youtube ID
         label: Youtube
@@ -1294,8 +1296,8 @@ admin:
       label: Kuvake
     map:
       label: Kartta
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

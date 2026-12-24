@@ -1122,9 +1122,11 @@ admin:
         _id: Twitch ID
         label: Twitch
       twitter:
-        _id: Twitter ID
         label: Twitter/X
         hint: 사용자 이름
+      x:
+        _id: X ID
+        user: 사용자 이름
       youtube:
         _id: Youtube ID
         label: Youtube
@@ -1294,8 +1296,8 @@ admin:
       label: 아이콘
     map:
       label: 지도
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

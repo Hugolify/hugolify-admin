@@ -1112,9 +1112,11 @@ admin:
         _id: Twitch ID
         label: Twitch
       twitter:
-        _id: Twitter ID
         label: Twitter/X
         hint: Nom d’utilisateur
+      x:
+        _id: X ID
+        user: Nom d’utilisateur
       youtube:
         _id: Youtube ID
         label: Youtube
@@ -1294,8 +1296,8 @@ admin:
       label: "Langue (span)"
     twitch:
       label: Twitch
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     video:
       label: Vidéo
     vimeo:

@@ -1122,9 +1122,11 @@ admin:
         _id: ट्विच आईडी
         label: Twitch
       twitter:
-        _id: ट्विटर आईडी
         label: ट्विटर/X
         hint: उपयोगकर्ता नाम
+      x:
+        _id: X आईडी
+        user: उपयोगकर्ता नाम
       youtube:
         _id: यूट्यूब आईडी
         label: Youtube
@@ -1298,8 +1300,8 @@ admin:
       label: Span lang
     twitch:
       label: Twitch
-    twitter:
-      label: ट्विटर / X
+    x:
+      label: X (ट्विटर)
     video:
       label: Video
     vimeo:

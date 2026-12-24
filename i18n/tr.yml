@@ -1122,9 +1122,11 @@ admin:
         _id: Twitch Kimliği
         label: Twitch
       twitter:
-        _id: Twitter Kimliği
         label: Twitter/X
         hint: Kullanıcı adı
+      x:
+        _id: X Kimliği
+        user: Kullanıcı adı
       youtube:
         _id: Youtube Kimliği
         label: Youtube
@@ -1294,8 +1296,8 @@ admin:
       label: Simge
     map:
       label: Harita
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

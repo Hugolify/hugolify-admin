@@ -1122,9 +1122,11 @@ admin:
         _id: ID Twitch
         label: Twitch
       twitter:
-        _id: ID Twitter
         label: Twitter/X
         hint: Nama Pengguna
+      x:
+        _id: ID X
+        user: Nama Pengguna
       youtube:
         _id: ID Youtube
         label: Youtube
@@ -1294,8 +1296,8 @@ admin:
       label: Ikon
     map:
       label: Peta
-    twitter:
-      label: Twitter / X
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:
