@@ -1296,6 +1296,11 @@ admin:
       label: Ikona
     map:
       label: Mapa
+    menus:
+      formatting:
+        label: Formatowanie
+      media:
+        label: Multimedia
     x:
       label: X (Twitter)
     span_lang:

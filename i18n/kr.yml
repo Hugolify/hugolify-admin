@@ -1296,6 +1296,11 @@ admin:
       label: 아이콘
     map:
       label: 지도
+    menus:
+      formatting:
+        label: 서식
+      media:
+        label: 미디어
     x:
       label: X (Twitter)
     span_lang:

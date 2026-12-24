@@ -1296,6 +1296,11 @@ admin:
       label: Icon
     map:
       label: Map
+    menus:
+      formatting:
+        label: Formatting
+      media:
+        label: Media
     qr:
       label: QR code
     span_lang:

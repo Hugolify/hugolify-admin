@@ -1,0 +1,60 @@
+{{/*
+  The menus of the rich text toolbar of Sveltia CMS (5.13 or later), from
+  `admin.shortcodes.menus`, written once under `field_defaults`: every RichText
+  and Markdown field gets them. Each menu, in the order of the list:
+
+  - name  (string) its label is admin.shortcodes.menus.{name}.label
+  - label (string) replaces that label
+  - icon  (string) a Material Symbols name, shown in place of the label
+  - items (slice)  shortcodes, and the built-in items of Sveltia CMS (image,
+          table, hr, more, an inline button such as code), in their order
+
+  An item is written only if Sveltia CMS can place it, and only once: a
+  built-in item, or a shortcode the admin registers (func/GetShortcodes.html).
+  Sveltia CMS would log a warning about any other one for every RichText field
+  of the config. A name that is neither gets a build warning, a shortcode that
+  is not enabled is left out quietly. A menu left with fewer than 2 items is not
+  written, and its items stay under Insert. A field offering none of the items
+  of a menu does not show it, without a warning since the menus come from the
+  field defaults.
+*/}}
+{{- $menus := site.Params.admin.shortcodes.menus -}}
+{{- if reflect.IsSlice $menus -}}
+  {{- $builtin := slice "bold" "italic" "underline" "strikethrough" "code" "link" "image" "table" "hr" "more" -}}
+  {{- $registered := partial "admin/func/GetShortcodes.html" "decapcms" -}}
+  {{- $placed := slice -}}
+  {{- $written := slice -}}
+  {{- range $menus -}}
+    {{- $items := slice -}}
+    {{- if reflect.IsSlice .items -}}
+      {{- range .items -}}
+        {{- if or (in $builtin .) (in $registered .) -}}
+          {{- if not (or (in $placed .) (in $items .)) -}}
+            {{- $items = $items | append . -}}
+          {{- end -}}
+        {{- else if not (templates.Exists (printf "_partials/admin/cms/decapcms/shortcodes/%s.js" .)) -}}
+          {{- warnf "hugolify-admin: admin.shortcodes.menus lists %q, neither a shortcode nor an item of the Sveltia CMS toolbar" . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $name := .name | default "" -}}
+    {{- $label := .label | default (i18n (printf "admin.shortcodes.menus.%s.label" $name)) | default (humanize $name) -}}
+    {{- if not $label -}}
+      {{- warnf "hugolify-admin: a menu of admin.shortcodes.menus has neither a name nor a label" -}}
+    {{- else if ge (len $items) 2 -}}
+      {{- $menu := dict "label" $label "items" $items -}}
+      {{- with .icon -}}
+        {{- $menu = merge $menu (dict "icon" .) -}}
+      {{- end -}}
+      {{- $written = $written | append $menu -}}
+      {{- range $items -}}
+        {{- $placed = $placed | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $written }}
+field_defaults:
+  richtext:
+    toolbar_menus: {{ jsonify . }}
+  {{- end }}
+{{- end -}}

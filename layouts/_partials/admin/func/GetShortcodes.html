@@ -1,0 +1,29 @@
+{{/*
+  GetShortcodes
+  =============
+  The shortcodes a CMS offers in its rich text editor: those of
+  `admin.shortcodes.enable` that have a component in `admin/cms/{cms}/shortcodes/`,
+  in the order of the list.
+
+  Sveltia CMS registers the components of Decap CMS, so both read the `decapcms`
+  ones: cms/decapcms/shortcodes.js registers them, cms/sveltiacms/toolbar_menus.yml
+  places them in the menus of the toolbar, which warn about a component that is
+  not registered.
+
+  Input  : string, the folder of the components (`decapcms`)
+  Output : slice of shortcode names
+*/}}
+{{- $cms := . -}}
+{{- $names := slice -}}
+{{- $enabled := site.Params.admin.shortcodes.enable | default false -}}
+{{- if reflect.IsSlice $enabled -}}
+  {{- if in $enabled "twitter" -}}
+    {{- warnf "hugolify-admin: admin.shortcodes.enable lists `twitter`, renamed `x` in v2" -}}
+  {{- end -}}
+  {{- range $enabled -}}
+    {{- if templates.Exists (printf "_partials/admin/cms/%s/shortcodes/%s.js" $cms .) -}}
+      {{- $names = $names | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $names -}}

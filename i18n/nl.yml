@@ -1296,6 +1296,11 @@ admin:
       label: Pictogram
     map:
       label: Kaart
+    menus:
+      formatting:
+        label: Opmaak
+      media:
+        label: Media
     x:
       label: X (Twitter)
     span_lang:

@@ -1296,6 +1296,11 @@ admin:
       label: Kuvake
     map:
       label: Kartta
+    menus:
+      formatting:
+        label: Muotoilu
+      media:
+        label: Media
     x:
       label: X (Twitter)
     span_lang:

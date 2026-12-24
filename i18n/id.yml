@@ -1296,6 +1296,11 @@ admin:
       label: Ikon
     map:
       label: Peta
+    menus:
+      formatting:
+        label: Pemformatan
+      media:
+        label: Media
     x:
       label: X (Twitter)
     span_lang:

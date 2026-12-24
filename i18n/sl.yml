@@ -1296,6 +1296,11 @@ admin:
       label: Ikona
     map:
       label: Zemljevid
+    menus:
+      formatting:
+        label: Oblikovanje
+      media:
+        label: Mediji
     x:
       label: X (Twitter)
     span_lang:

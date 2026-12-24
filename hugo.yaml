@@ -343,6 +343,17 @@ params:
         - vimeo
         - x
         - youtube
+      # Menus of the rich text toolbar, in their order, for a CMS that has them
+      # (Sveltia CMS 5.13+). Items: shortcodes and built-in items (image, table,
+      # hr…). A shortcode that is not enabled is left out, and a menu left with
+      # fewer than 2 items too: its items stay under Insert. A label comes from
+      # `label`, else admin.shortcodes.menus.<name>.label; `icon` (Material
+      # Symbols) shows in its place. false: no menus
+      menus:
+        - name: media
+          items: [figure, video, youtube, vimeo, dailymotion, twitch, x, map, qr]
+        - name: formatting
+          items: [alert, alert-block, badge, blockquote, details, icon, span_lang]
 
     # Widgets
     widgets:

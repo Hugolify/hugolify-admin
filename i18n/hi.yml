@@ -1296,6 +1296,11 @@ admin:
       label: आइकन
     map:
       label: मानचित्र
+    menus:
+      formatting:
+        label: फ़ॉर्मेटिंग
+      media:
+        label: मीडिया
     span_lang:
       label: Span lang
     twitch:

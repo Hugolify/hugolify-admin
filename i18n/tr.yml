@@ -1296,6 +1296,11 @@ admin:
       label: Simge
     map:
       label: Harita
+    menus:
+      formatting:
+        label: Biçimlendirme
+      media:
+        label: Medya
     x:
       label: X (Twitter)
     span_lang:
