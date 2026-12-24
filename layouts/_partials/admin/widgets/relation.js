@@ -51,21 +51,25 @@
 }
 
 {{/* Pages CMS
-  Pages CMS has no token for the slug: `{slug}` reads a field of that name,
-  missing from the entries, and an option without a value is dropped, so the
-  list would stay empty. fields/relation.yml already gives `{{title}}` to the
-  relations of a taxonomy or of a nested collection; the others are picked
-  after the way the theme reads them. The items and parent of the selected
-  blocks are looked up as paths (blocks/templates/selected/GetItemPage.html
-  in the theme): they store `{path}`, the file in the repository, as Hugo's
-  GetPage finds a page from it whatever its extension or language suffix.
-  Any other relation is a key resolved by func/GetRealContext.html, which
-  matches a title: it stores `{title}`, like the taxonomies. */}}
+  `{slug}` reads a field of that name in Pages CMS, missing from the entries,
+  and an option without a value is dropped. The slug the other CMS store is
+  `{basename}` there (Pages CMS 3.8.0): the file name without its extension
+  and language suffix, or the folder of an `_index.md`, the `view.node` of
+  the collection (collection/config/view.yml).
+  A nested collection stores `{path}` instead, the file in the repository,
+  which Hugo's GetPage resolves whatever the language suffix: `{basename}`
+  keeps the last folder alone, and the pages collection spans the whole
+  content folder, Pages CMS having no `isPage` filter, so a page can share
+  its name with a post. GetPage fails the build on such an ambiguous name
+  (blocks/templates/selected/GetItemPage.html in the theme). Only the items
+  and parent of the selected blocks get there: the other relations of a
+  nested collection, and those of a taxonomy, store `{{title}}`
+  (fields/relation.yml). */}}
 {{ else if eq $cms "pagescms" }}
 
 {{- $value := substr $value_field 1 -1 }}
 {{- if eq $value "{slug}" }}
-  {{- $value = cond (in (slice "items" "parent") $name) "{path}" "{title}" }}
+  {{- $value = cond (gt (partial "admin/func/GetNestedDepth.html" $collection) 1) "{path}" "{basename}" }}
 {{- end }}
 {
   label: '{{ $label }}',
