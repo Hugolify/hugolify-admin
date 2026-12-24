@@ -818,8 +818,14 @@ admin:
       label: Namn
     map:
       label: Karta
+    map_markers:
+      hint: 'Var och en med sin position och rutan som öppnas vid klick. De ersätter blockets position.'
+      label_singular: 'Markör'
+    marker_hidden:
+      hint: 'Kartan centreras på den första markören och visar ingen.'
+      label: 'Dölj markörerna'
     markers:
-      hint: 'JSON-koordinater. t.ex. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON-koordinater. t.ex. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Markörer
     mpn:
       hint: "Tillverkarens artikelnummer (Manufacturer Part Number), publicerat i de strukturerade data."
@@ -1244,6 +1250,7 @@ admin:
         "100": Den sista
     year: År
     zoom:
+      hint: 'Med en enda markör, från 1 till 20. Tom: 15.'
       label: Zoom
   files:
     banner: Informationsbanner högst upp på webbplatsen

@@ -1,11 +1,13 @@
-{{- $args := dict 
+{{/* The zoom of the map block and shortcode: no default, so that an empty
+     field leaves the theme's own (15, 16 with the markers hidden) */}}
+{{- $args := dict
   "label" (i18n "admin.fields.zoom.label")
+  "hint" (i18n "admin.fields.zoom.hint")
   "name" "zoom"
   "i18n" "duplicate"
   "max" 20
   "min" 1
   "step" 1
-  "default" 13
   -}}
 
 {{ partial "admin/widgets/number.js" $args }}

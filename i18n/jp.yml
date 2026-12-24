@@ -818,8 +818,14 @@ admin:
       label: 名前
     map:
       label: 地図
+    map_markers:
+      hint: 'それぞれに位置とクリックで開くポップアップがあります。ブロックの位置の代わりに使われます。'
+      label_singular: 'マーカー'
+    marker_hidden:
+      hint: '地図は最初のマーカーを中心に表示し、マーカーは表示しません。'
+      label: 'マーカーを非表示'
     markers:
-      hint: 'JSON 座標。例: [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON 座標。例: [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: マーカー
     mpn:
       hint: "メーカー型番（Manufacturer Part Number）。構造化データに掲載されます。"
@@ -1244,6 +1250,7 @@ admin:
         "100": 最後
     year: 年
     zoom:
+      hint: 'マーカーが1つの場合、1〜20。空欄: 15。'
       label: ズーム
   files:
     banner: サイト上部の情報バナー

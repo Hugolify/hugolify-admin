@@ -818,8 +818,14 @@ admin:
       label: 이름
     map:
       label: 지도
+    map_markers:
+      hint: '각 마커에 위치와 클릭하면 열리는 팝업이 있습니다. 블록의 위치를 대신합니다.'
+      label_singular: '마커'
+    marker_hidden:
+      hint: '지도가 첫 번째 마커를 중심으로 표시되며 마커는 표시하지 않습니다.'
+      label: '마커 숨기기'
     markers:
-      hint: 'JSON 좌표. 예: [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON 좌표. 예: [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: 마커
     mpn:
       hint: "제조업체 부품 번호(Manufacturer Part Number)로, 구조화된 데이터에 게시됩니다."
@@ -1244,6 +1250,7 @@ admin:
         "100": 마지막
     year: 년
     zoom:
+      hint: '마커가 하나일 때, 1~20. 비워 두면: 15.'
       label: 줌
   files:
     banner: 사이트 상단의 정보 배너

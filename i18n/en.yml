@@ -812,8 +812,14 @@ admin:
       label: Name
     map:
       label: Map
+    map_markers:
+      hint: 'Each with its position and the popup opened by a click. They replace the position of the block.'
+      label_singular: 'Marker'
+    marker_hidden:
+      hint: 'The map centres on the first marker and shows none.'
+      label: 'Hide the markers'
     markers:
-      hint: 'JSON coordinates. e.g. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON coordinates. e.g. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Markers
     mpn:
       hint: "Manufacturer Part Number, the maker’s reference for the product, published in the structured data."
@@ -1244,6 +1250,7 @@ admin:
         "100": The last
     year: Year
     zoom:
+      hint: 'With a single marker, from 1 to 20. Empty: 15.'
       label: Zoom
   files:
     banner: Header – Information banner at the top of the site

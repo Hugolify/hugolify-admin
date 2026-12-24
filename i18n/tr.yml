@@ -818,8 +818,14 @@ admin:
       label: İsim
     map:
       label: Harita
+    map_markers:
+      hint: 'Her biri kendi konumu ve tıklayınca açılan balonuyla. Bloğun konumunun yerini alırlar.'
+      label_singular: 'İşaretçi'
+    marker_hidden:
+      hint: 'Harita ilk işaretçiye ortalanır ve hiçbirini göstermez.'
+      label: 'İşaretçileri gizle'
     markers:
-      hint: 'JSON koordinatları. örn. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON koordinatları. örn. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: İşaretçiler
     mpn:
       hint: "Üreticinin parça numarası (Manufacturer Part Number), yapılandırılmış verilerde yayımlanır."
@@ -1244,6 +1250,7 @@ admin:
         "100": Son
     year: Yıl
     zoom:
+      hint: 'Tek işaretçiyle, 1 ile 20 arası. Boş: 15.'
       label: Yakınlaştır
   files:
     banner: Sitenin üst kısmındaki bilgi afişi

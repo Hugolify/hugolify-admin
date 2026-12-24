@@ -806,16 +806,22 @@ admin:
       label: Lieu
     loop:
       label: Boucle
-    name:
-      label: Nom
     map:
       label: Carte
+    map_markers:
+      hint: 'Chacun avec sa position et la bulle ouverte au clic. Ils remplacent la position du bloc.'
+      label_singular: 'Marqueur'
+    marker_hidden:
+      hint: 'La carte se centre sur le premier marqueur et n’en affiche aucun.'
+      label: 'Masquer les marqueurs'
     markers:
-      hint: 'Coordonnées JSON. p. ex. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'Coordonnées JSON. p. ex. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Marqueurs
     mpn:
       hint: "Référence fabricant du produit (Manufacturer Part Number), publiée dans les données structurées."
       label: "MPN"
+    name:
+      label: Nom
     newsletter:
       form:
         label: Formulaire
@@ -1238,6 +1244,7 @@ admin:
         "100": Le dernier
     year: Année
     zoom:
+      hint: 'Avec un seul marqueur, de 1 à 20. Vide : 15.'
       label: Zoom
   files:
     banner: Header – Bannière d’information en haut du site

@@ -1,0 +1,7 @@
+{{- $args := dict
+  "label" (i18n "admin.fields.marker_hidden.label" | default "Hide the markers")
+  "hint" (i18n "admin.fields.marker_hidden.hint" | default "The map centres on the first marker and shows none.")
+  "name" "marker_hidden"
+  -}}
+
+{{ partial "admin/widgets/boolean.js" $args }}

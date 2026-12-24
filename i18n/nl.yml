@@ -818,8 +818,14 @@ admin:
       label: Naam
     map:
       label: Kaart
+    map_markers:
+      hint: 'Elk met een eigen positie en de pop-up die bij een klik opent. Ze vervangen de positie van het blok.'
+      label_singular: 'Markering'
+    marker_hidden:
+      hint: 'De kaart centreert op de eerste markering en toont er geen.'
+      label: 'Markeringen verbergen'
     markers:
-      hint: 'JSON-coördinaten. bv. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON-coördinaten. bv. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Markeringen
     mpn:
       hint: "Artikelnummer van de fabrikant (Manufacturer Part Number), gepubliceerd in de gestructureerde gegevens."
@@ -1244,6 +1250,7 @@ admin:
         "100": De laatste
     year: Jaar
     zoom:
+      hint: 'Bij één markering, van 1 tot 20. Leeg: 15.'
       label: Zoom
   files:
     banner: Informatiebanner bovenaan de site

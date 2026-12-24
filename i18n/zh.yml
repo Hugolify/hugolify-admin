@@ -818,8 +818,14 @@ admin:
       label: 名称
     map:
       label: 地图
+    map_markers:
+      hint: '每个标记都有自己的位置和点击后打开的弹窗。它们取代区块的位置。'
+      label_singular: '标记'
+    marker_hidden:
+      hint: '地图以第一个标记为中心，不显示任何标记。'
+      label: '隐藏标记'
     markers:
-      hint: 'JSON 坐标。例如： [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON 坐标。例如： [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: 标记
     mpn:
       hint: "制造商零件编号（Manufacturer Part Number），发布在结构化数据中。"
@@ -1244,6 +1250,7 @@ admin:
         "100": 最后
     year: 年份
     zoom:
+      hint: '仅一个标记时，1 至 20。留空：15。'
       label: 缩放
   files:
     banner: 网站顶部的信息横幅

@@ -818,8 +818,14 @@ admin:
       label: Nome
     map:
       label: Mappa
+    map_markers:
+      hint: 'Ciascuno con la sua posizione e il popup che si apre al clic. Sostituiscono la posizione del blocco.'
+      label_singular: 'Marcatore'
+    marker_hidden:
+      hint: 'La mappa si centra sul primo marcatore e non ne mostra nessuno.'
+      label: 'Nascondi i marcatori'
     markers:
-      hint: 'Coordinate JSON. es. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'Coordinate JSON. es. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Marcatori
     mpn:
       hint: "Codice del produttore (Manufacturer Part Number), pubblicato nei dati strutturati."
@@ -1244,6 +1250,7 @@ admin:
         "100": L’ultimo
     year: Anno
     zoom:
+      hint: 'Con un solo marcatore, da 1 a 20. Vuoto: 15.'
       label: Zoom
   files:
     banner: Banner informativo nella parte superiore del sito

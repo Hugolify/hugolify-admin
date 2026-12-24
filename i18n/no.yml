@@ -818,8 +818,14 @@ admin:
       label: Navn
     map:
       label: Kart
+    map_markers:
+      hint: 'Hver med sin posisjon og boblen som åpnes ved klikk. De erstatter blokkens posisjon.'
+      label_singular: 'Markør'
+    marker_hidden:
+      hint: 'Kartet sentreres på den første markøren og viser ingen.'
+      label: 'Skjul markørene'
     markers:
-      hint: 'JSON-koordinater. f.eks. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON-koordinater. f.eks. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Markører
     mpn:
       hint: "Produsentens varenummer (Manufacturer Part Number), publisert i de strukturerte dataene."
@@ -1244,6 +1250,7 @@ admin:
         "100": Den siste
     year: År
     zoom:
+      hint: 'Med én markør, fra 1 til 20. Tom: 15.'
       label: Zoom
   files:
     banner: Informasjonsbanner øverst på siden

@@ -30,6 +30,9 @@
   - self-closing, for a shortcode reading .Inner such as Hugo's qr:
     {{< qr text="…" />}}
   - otherwise named arguments: {{< blank_link text="…" link="…" >}}
+  - between backticks, an argument whose value holds double quotes of its own,
+    such as the JSON of the map markers, which the editor pastes in place:
+    {{< map markers=`` >}}
 
   Input  : the `editor_components` of the field
   Output : slice of { label, source }
@@ -37,6 +40,7 @@
 {{- $offered := . -}}
 {{- $positional := slice "dailymotion" "twitch" -}}
 {{- $selfClosing := slice "qr" -}}
+{{- $backticks := slice "markers" -}}
 
 {{- $enabled := site.Params.admin.shortcodes.enable | default slice -}}
 {{- if not (reflect.IsSlice $enabled) -}}
@@ -93,7 +97,7 @@
           {{- $args = $args | append (printf "%s=%t" $field.name $value) -}}
         {{- else -}}
           {{- $value = print $value -}}
-          {{- $quote := cond (strings.Contains $value `"`) "`" `"` -}}
+          {{- $quote := cond (or (strings.Contains $value `"`) (in $backticks $field.name)) "`" `"` -}}
           {{- $args = $args | append (printf "%s=%s%s%s" $field.name $quote $value $quote) -}}
         {{- end -}}
       {{- end -}}

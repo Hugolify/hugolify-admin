@@ -1,0 +1,32 @@
+{{/* The markers of the map block: a list, each entry with its pin (location,
+     or coordinates where the CMS has no map widget, see func/GetPinField.html)
+     and the title, text and cta of its popup, as hugolify-theme reads them in
+     func/GetMarkersFromList.html. Named apart from markers.yml, the JSON string
+     of the map shortcode. CloudCannon names the structure of the list after
+     the file, `_structures.map_markers`, and widgets/list.js points the list at
+     `_structures.{name}`: the file name goes in `name` there too */}}
+{{- $name := dict "name" "markers" }}
+{{- if in (slice "cloudcannon" "tinacms") site.Params.admin.cms }}
+  {{- $name = dict "name" "map_markers" "nameOverride" "markers" }}
+{{- end }}
+
+{{- $pin := partial "admin/func/GetPinField.html" -}}
+
+{{- $fields := slice
+  $pin
+  "title"
+  "text_markdown"
+  "cta" -}}
+{{- $fields = partial "admin/func/GetFields.html" (dict "field" . "fields" $fields) -}}
+
+{{- $args := dict
+  "label" (i18n "admin.fields.markers.label" | default "Markers")
+  "label_singular" (i18n "admin.fields.map_markers.label_singular" | default "Marker")
+  "hint" (i18n "admin.fields.map_markers.hint" | default "Each with its position and the popup opened by a click. They replace the position of the block.")
+  "summary" "{{title}}"
+  "fields" $fields
+  -}}
+
+{{- $args = merge $args $name }}
+
+{{ partial "admin/widgets/list.js" $args }}
