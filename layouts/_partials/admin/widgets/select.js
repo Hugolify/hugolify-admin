@@ -14,10 +14,13 @@
   - options (array or object) required
   - required (boolean)
   - toggle (map) Decap and Sveltia CMS only: option value → names of the
-    sibling fields shown for it, the others listed being hidden (see the
-    select_toggle widgets in cms/decapcms/widgets/ and cms/sveltiacms/widgets/).
-    The empty key ('') applies while the field has no value. Ignored with
-    `multiple`.
+    sibling fields shown for it, the others listed being hidden. The empty
+    key ('') applies while the field has no value and no default. Ignored
+    with `multiple`. Decap CMS hides them with its select_toggle widget
+    (cms/decapcms/widgets/select_toggle.js), which keeps their values;
+    Sveltia CMS gets a plain select and the native `condition` of each
+    sibling (cms/sveltiacms/collection/conditions.html), which leaves a
+    hidden field out of the file on save.
 */}}
 
 {{- $cms := site.Params.admin.cms }}

@@ -4,8 +4,9 @@
   collection, and by itself through every option that holds fields (`fields`,
   `types`, `files`, `index_file`, `field`), so a list of variable types is
   found at any depth. The seo field becomes a SEO field on the way (seo.html),
-  and the fields of an entry are split into tabs, its `field_groups`, after
-  the groups shared by every CMS (admin/func/GetFieldGroups.html).
+  the toggle of a select the condition of its siblings (conditions.html), and
+  the fields of an entry are split into tabs, its `field_groups`, after the
+  groups shared by every CMS (admin/func/GetFieldGroups.html).
 
   Why
   ---
@@ -104,5 +105,10 @@
   {{- end -}}
   {{- $items = $items | append $item -}}
 {{- end -}}
+
+{{- /* The toggle of a select becomes the condition of its siblings, see
+  conditions.html. Before the caller splits the fields of an entry into tabs
+  or shares a list of types, which then hold the conditions */ -}}
+{{- $items = partial "admin/cms/sveltiacms/collection/conditions.html" $items -}}
 
 {{- return $items -}}

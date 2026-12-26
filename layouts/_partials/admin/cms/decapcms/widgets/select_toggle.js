@@ -1,6 +1,7 @@
 {{- /* select_toggle: a select field that shows or hides its sibling fields
-  depending on its value, the Decap CMS counterpart of
-  cms/sveltiacms/widgets/select_toggle.js. The data stays flat: the select
+  depending on its value. Sveltia CMS has it natively: its config turns the
+  same map into the `condition` of the siblings, see
+  cms/sveltiacms/collection/conditions.html. The data stays flat: the select
   stores its own value, the sibling fields keep their own keys and values.
 
   Field options, on top of the select ones:
@@ -14,7 +15,8 @@
   `for="<name>-field-<n>"`. Found that way, the hidden fields follow the select
   when a list item moves, and each locale pane hides its own.
 
-  Hiding is visual only: a hidden field keeps its value. */ -}}
+  Hiding is visual only: a hidden field keeps its value, where Sveltia CMS
+  leaves it out of the file on save. */ -}}
 (function () {
   var h = window.h;
   var select = CMS.getWidget('select');
