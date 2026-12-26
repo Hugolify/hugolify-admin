@@ -1,3 +1,7 @@
+{{- /* The structures the inputs point at, noted by admin/fields/_range.yml and
+     written last, see cms/cloudcannon/fields/arrays-and-objects.js. Emptied
+     first: hugo.Store outlives a rebuild of hugo server */}}
+{{- hugo.Store.Set "hugolify-admin-cloudcannon-structures" (dict) }}
 {{- $fields := partial "admin/func/GetCloudcannonInputsAndStructures.html" . }}
 
 {{/* Config */}}

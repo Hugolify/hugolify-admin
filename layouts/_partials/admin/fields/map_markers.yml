@@ -2,11 +2,10 @@
      or coordinates where the CMS has no map widget, see func/GetPinField.html)
      and the title, text and cta of its popup, as hugolify-theme reads them in
      func/GetMarkersFromList.html. Named apart from markers.yml, the JSON string
-     of the map shortcode. CloudCannon names the structure of the list after
-     the file, `_structures.map_markers`, and widgets/list.js points the list at
-     `_structures.{name}`: the file name goes in `name` there too */}}
+     of the map shortcode: Tina CMS gets the file name, like the other fields
+     named apart from their key */}}
 {{- $name := dict "name" "markers" }}
-{{- if in (slice "cloudcannon" "tinacms") site.Params.admin.cms }}
+{{- if eq site.Params.admin.cms "tinacms" }}
   {{- $name = dict "name" "map_markers" "nameOverride" "markers" }}
 {{- end }}
 

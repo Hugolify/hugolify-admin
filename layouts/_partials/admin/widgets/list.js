@@ -73,7 +73,7 @@
     {{ end }}
   ],
   options: {
-    structures: '_structures.{{ $name }}',
+    structures: '_structures.{{ partial "admin/func/GetCloudcannonStructureName.html" (dict "name" $name "fields" $fields) }}',
     {{ with $min }}
     min_items: {{ . }},
     {{ end }}

@@ -1,0 +1,15 @@
+{{/*
+  GetCloudcannonStructureName
+  ===========================
+  The key of the CloudCannon structure a list or an object points at, its
+  `options.structures` in widgets/list.js and object.js: the name of the
+  field and a hash of its sub-fields. Two fields of one name may ask for
+  different sub-fields (the ui of each block, the links of a menu and their
+  sublinks, the image of a page and of a hero): each gets its own structure,
+  and fields alike share one. cms/cloudcannon/fields/arrays-and-objects.js
+  writes the structure under that key.
+
+  Input  : dict — name (string), fields (slice)
+  Output : string — e.g. ui_3f2a1c9b
+*/}}
+{{- return (printf "%s_%s" .name (substr (md5 (jsonify .fields)) 0 8)) -}}
