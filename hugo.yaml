@@ -104,6 +104,13 @@ params:
         min_fields: 3
       - name: seo
         fields: [seo, slug, noIndex]
+    # Filters of the entry list of every collection. `taxonomies: true` gives
+    # a filter on each taxonomy of the collection (categories, tags, authors…),
+    # listing the values of its entries (Sveltia CMS 5.22+, the other CMS
+    # leave it out). admin.collections.<name>.view_filters replaces the list
+    # for a collection. false: no filters
+    view_filters:
+      - taxonomies: true
 
     # CMS
     cloudcannon:

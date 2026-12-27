@@ -1,8 +1,18 @@
-{{/* A pattern keeps its type: a boolean matches a boolean field */}}
-{{ $view_filters := (index site.Params.admin.collections .).view_filters }}
-{{ if $view_filters }}
+{{/*
+  A pattern keeps its type: a boolean matches a boolean field. A filter
+  without a pattern, which Sveltia CMS turns into a pick among the values of
+  the field, is left out, as `taxonomies: true`: Decap CMS needs a label and
+  a pattern. See admin/func/GetViewFilters.html.
+*/}}
+{{- $view_filters := slice -}}
+{{- range partial "admin/func/GetViewFilters.html" . -}}
+  {{- if and .label (isset . "pattern") -}}
+    {{- $view_filters = $view_filters | append . -}}
+  {{- end -}}
+{{- end -}}
+{{ with $view_filters }}
 view_filters: [
-  {{ range $view_filters }}
+  {{ range . }}
     {
       label: {{ .label | jsonify }},
       field: {{ .field | jsonify }},

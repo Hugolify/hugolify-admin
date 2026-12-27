@@ -6,7 +6,9 @@
   found at any depth. The seo field becomes a SEO field on the way (seo.html),
   the toggle of a select the condition of its siblings (conditions.html), and
   the fields of an entry are split into tabs, its `field_groups`, after the
-  groups shared by every CMS (admin/func/GetFieldGroups.html).
+  groups shared by every CMS (admin/func/GetFieldGroups.html). And
+  `taxonomies: true` in the view filters of a collection becomes a filter on
+  each of its taxonomies.
 
   Why
   ---
@@ -78,6 +80,54 @@
         {{- end -}}
       {{- end -}}
       {{- $item = merge $item (dict $key $value) -}}
+    {{- end -}}
+
+    {{- /* `taxonomies: true` in the view filters of a collection becomes a
+      filter on each field of the entry that fills a taxonomy (the test of
+      admin/func/GetFieldsCollection.html), in the order of the fields, which
+      lets the editor pick among the values of the entries. Only the field
+      types Sveltia CMS can filter that way, any other being a configuration
+      error, and not a field the list already filters without a pattern. A
+      collection left without filters loses the option */ -}}
+    {{- if and $entries (reflect.IsSlice $item.view_filters) -}}
+      {{- $fields := slice -}}
+      {{- if reflect.IsSlice $item.fields -}}
+        {{- $fields = $item.fields -}}
+      {{- end -}}
+      {{- range $item.field_groups -}}
+        {{- $fields = $fields | append .fields -}}
+      {{- end -}}
+      {{- $filtered := slice -}}
+      {{- range $item.view_filters -}}
+        {{- if and .field (not (isset . "pattern")) -}}
+          {{- $filtered = $filtered | append .field -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $filters := slice -}}
+      {{- range $item.view_filters -}}
+        {{- if .taxonomies -}}
+          {{- range $fields -}}
+            {{- if and (reflect.IsMap .) .name (isset site.Taxonomies .name) (not (in $filtered .name)) -}}
+              {{- if or (in (slice "relation" "select" "string" "boolean") .widget) (and (eq .widget "list") (not (or .fields .types .field))) -}}
+                {{- $filters = $filters | append (dict "field" .name) -}}
+                {{- $filtered = $filtered | append .name -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $filters = $filters | append . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $rebuilt := dict -}}
+      {{- range $key, $value := $item -}}
+        {{- if ne $key "view_filters" -}}
+          {{- $rebuilt = merge $rebuilt (dict $key $value) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- with $filters -}}
+        {{- $rebuilt = merge $rebuilt (dict "view_filters" .) -}}
+      {{- end -}}
+      {{- $item = $rebuilt -}}
     {{- end -}}
 
     {{- /* The seo field becomes a SEO field, see seo.html */ -}}
