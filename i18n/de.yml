@@ -320,6 +320,8 @@ admin:
       label: "Zuordnungen"
     seo:
       label: "SEO"
+    ui:
+      label: "Darstellung"
   fields:
     address:
       city:

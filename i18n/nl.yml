@@ -320,6 +320,8 @@ admin:
       label: "Relaties"
     seo:
       label: "SEO"
+    ui:
+      label: "Weergave"
   fields:
     address:
       city:

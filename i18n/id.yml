@@ -320,6 +320,8 @@ admin:
       label: "Relasi"
     seo:
       label: "SEO"
+    ui:
+      label: "Tampilan"
   fields:
     address:
       city:

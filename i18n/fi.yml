@@ -322,6 +322,8 @@ admin:
       label: "Suhteet"
     seo:
       label: "SEO"
+    ui:
+      label: "Ulkoasu"
   fields:
     address:
       city:

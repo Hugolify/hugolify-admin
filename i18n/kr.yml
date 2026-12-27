@@ -320,6 +320,8 @@ admin:
       label: "관계"
     seo:
       label: "SEO"
+    ui:
+      label: "모양"
   fields:
     address:
       city:

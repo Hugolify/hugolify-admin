@@ -320,6 +320,8 @@ admin:
       label: "Hozzárendelések"
     seo:
       label: "SEO"
+    ui:
+      label: "Megjelenés"
   fields:
     address:
       city:

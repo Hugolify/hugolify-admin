@@ -320,6 +320,8 @@ admin:
       label: "İlişkiler"
     seo:
       label: "SEO"
+    ui:
+      label: "Görünüm"
   fields:
     address:
       city:

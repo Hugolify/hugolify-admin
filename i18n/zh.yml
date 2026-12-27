@@ -320,6 +320,8 @@ admin:
       label: "关联"
     seo:
       label: "SEO"
+    ui:
+      label: "外观"
   fields:
     address:
       city:

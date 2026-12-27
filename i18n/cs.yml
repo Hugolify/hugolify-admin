@@ -320,6 +320,8 @@ admin:
       label: "Vazby"
     seo:
       label: "SEO"
+    ui:
+      label: "Vzhled"
   fields:
     address:
       city:

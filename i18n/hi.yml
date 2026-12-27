@@ -320,6 +320,8 @@ admin:
       label: "संबंध"
     seo:
       label: "SEO"
+    ui:
+      label: "रूप"
   fields:
     address:
       city:

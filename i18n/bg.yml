@@ -320,6 +320,8 @@ admin:
       label: "Релации"
     seo:
       label: "SEO"
+    ui:
+      label: "Облик"
   fields:
     address:
       city:

@@ -322,6 +322,8 @@ admin:
       label: "Relations"
     seo:
       label: "Référencement"
+    ui:
+      label: "Apparence"
   fields:
     address:
       city:

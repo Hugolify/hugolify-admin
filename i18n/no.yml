@@ -320,6 +320,8 @@ admin:
       label: "Relasjoner"
     seo:
       label: "SEO"
+    ui:
+      label: "Utseende"
   fields:
     address:
       city:

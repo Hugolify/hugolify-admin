@@ -320,6 +320,8 @@ admin:
       label: "Relationer"
     seo:
       label: "SEO"
+    ui:
+      label: "Utseende"
   fields:
     address:
       city:

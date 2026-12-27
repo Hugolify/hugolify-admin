@@ -6,9 +6,11 @@
   found at any depth. The seo field becomes a SEO field on the way (seo.html),
   the toggle of a select the condition of its siblings (conditions.html), and
   the fields of an entry are split into tabs, its `field_groups`, after the
-  groups shared by every CMS (admin/func/GetFieldGroups.html). And
-  `taxonomies: true` in the view filters of a collection becomes a filter on
-  each of its taxonomies.
+  groups shared by every CMS (admin/func/GetFieldGroups.html). So are the
+  fields of a block type, and of the items of a List field within one, after
+  admin.blocks.field_groups: the content first, then the `ui` of the block.
+  And `taxonomies: true` in the view filters of a collection becomes a filter
+  on each of its taxonomies.
 
   Why
   ---
@@ -45,12 +47,17 @@
     entries    (boolean) true when the items are entries: collections, the
                          files of a collection, its index file
     entry      (boolean) true when the items are the fields of an entry
+    types      (boolean) true when the items are variable types: block types
+    block      (boolean) true when the items are fields within a block type,
+                         at any depth
   Output : slice — the same list, rebuilt
 */}}
 {{- $store := .store -}}
 {{- $collection := .collection -}}
 {{- $entries := .entries | default false -}}
 {{- $entry := .entry | default false -}}
+{{- $types := .types | default false -}}
+{{- $block := .block | default false -}}
 {{- $lists := slice "fields" "types" "files" -}}
 {{- $single := slice "field" "index_file" -}}
 {{- /* Object fields of an entry whose subfields are written once */ -}}
@@ -59,14 +66,18 @@
 {{- $items := slice -}}
 {{- range .fields -}}
   {{- $item := . -}}
+  {{- $widget := "" -}}
   {{- if reflect.IsMap . -}}
+    {{- $widget = .widget -}}
     {{- $item = dict -}}
     {{- range $key, $value := . -}}
       {{- $args := dict
         "store" $store
         "collection" $collection
         "entries" (in (slice "files" "index_file") $key)
-        "entry" (and $entries (eq $key "fields")) -}}
+        "entry" (and $entries (eq $key "fields"))
+        "types" (eq $key "types")
+        "block" (or $block $types) -}}
       {{- if and (in $lists $key) (reflect.IsSlice $value) -}}
         {{- $value = partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" $value)) -}}
       {{- else if and (in $single $key) (reflect.IsMap $value) -}}
@@ -75,6 +86,16 @@
       {{- /* The fields of an entry shown as tabs, see GetFieldGroups.html */ -}}
       {{- if and $args.entry (reflect.IsSlice $value) -}}
         {{- with partial "admin/func/GetFieldGroups.html" (dict "fields" $value "collection" $collection) -}}
+          {{- $key = "field_groups" -}}
+          {{- $value = . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- /* The fields of a block type, and those of the items of a List
+        field within one, shown as tabs (Sveltia CMS 5.24+), see
+        field_groups.html. Not those of an Object field (heading, ui,
+        author…), too small to split */ -}}
+      {{- if and (eq $key "fields") (reflect.IsSlice $value) (or $types (and $block (eq $widget "list"))) -}}
+        {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $value) -}}
           {{- $key = "field_groups" -}}
           {{- $value = . -}}
         {{- end -}}
@@ -143,7 +164,8 @@
     {{- if and (in (slice "list" "object") $item.widget) (reflect.IsSlice $item.types) $item.types -}}
       {{- $includable := true -}}
       {{- range $item.types -}}
-        {{- if not (and (reflect.IsMap .) (eq .widget "object") (reflect.IsSlice .fields)) -}}
+        {{- /* Sveltia CMS turns the tabs of a type back into its fields first */ -}}
+        {{- if not (and (reflect.IsMap .) (eq .widget "object") (or (reflect.IsSlice .fields) (reflect.IsSlice .field_groups))) -}}
           {{- $includable = false -}}
         {{- end -}}
       {{- end -}}

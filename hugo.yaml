@@ -205,7 +205,16 @@ params:
         - timeline
         - title
         - video
-      
+      # Tabs of a block, and of the items of a list within one (pushes), for a
+      # CMS that has them (Sveltia CMS 5.24+): the same rules as
+      # admin.field_groups. Fields without a `ui` keep a single form.
+      # false: no tabs
+      field_groups:
+        - name: content
+          others: true
+        - name: ui
+          fields: [ui]
+
       alert:
         icon:
           material_icons: warning_amber

@@ -320,6 +320,8 @@ admin:
       label: "Powiązania"
     seo:
       label: "SEO"
+    ui:
+      label: "Wygląd"
   fields:
     address:
       city:
