@@ -24,7 +24,8 @@
     older than that partial. It also names the site in the search preview.
   - No `required: false`: Sveltia CMS would hide the group behind an Add
     checkbox, and the bars with it. It saves nothing as long as it is empty.
-    `collapsed: auto` folds it once a property is filled in.
+    `collapsed: auto` folds it once a property is filled in, but not in the
+    SEO tab of an entry, which already names it (collection/field_groups.html).
   - `admin.fields.seo.use_ai: true` adds the button that writes the title and
     the description with AI (Sveltia CMS 5.12 or later). `admin.fields.seo`
     may also be a list of fields (func/GetFields.html), hence the map test.

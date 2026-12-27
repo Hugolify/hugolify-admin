@@ -86,9 +86,9 @@
       {{- else if and (in $single $key) (reflect.IsMap $value) -}}
         {{- $value = index (partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" (slice $value)))) 0 -}}
       {{- end -}}
-      {{- /* The fields of an entry shown as tabs, see GetFieldGroups.html */ -}}
+      {{- /* The fields of an entry shown as tabs, see field_groups.html */ -}}
       {{- if and $args.entry (reflect.IsSlice $value) -}}
-        {{- with partial "admin/func/GetFieldGroups.html" (dict "fields" $value "collection" $collection) -}}
+        {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $value "collection" $collection) -}}
           {{- $key = "field_groups" -}}
           {{- $value = . -}}
         {{- end -}}
@@ -98,7 +98,7 @@
         field_groups.html. Not those of an Object field (heading, ui,
         author…), too small to split */ -}}
       {{- if and (eq $key "fields") (reflect.IsSlice $value) (or $types (and $block (eq $widget "list"))) -}}
-        {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $value) -}}
+        {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $value "block" true) -}}
           {{- $key = "field_groups" -}}
           {{- $value = . -}}
         {{- end -}}
