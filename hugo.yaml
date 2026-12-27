@@ -315,6 +315,14 @@ params:
           - medium
           - large
           - full
+      hero:
+        # Tabs of the hero, for a CMS that has them (Sveltia CMS 5.24+): the
+        # same rules as admin.blocks.field_groups. false: no tabs
+        field_groups:
+          - name: content
+            others: true
+          - name: ui
+            fields: [ui]
       layout:
         # Sibling fields a block shows with some layouts only, the others listed
         # being hidden (Decap and Sveltia CMS): choosing a layout reveals the

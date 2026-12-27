@@ -60,11 +60,19 @@
   them from 5.24 on. With the default groups, a field list without a `ui`
   keeps its plain fields.
 
+  Fields
+  ------
+  An Object field built like a block, the hero, takes its groups from
+  `admin.fields.{field}.field_groups`, next to the `fields` that replace its
+  subfields (func/GetFields.html): with `field: hero`. Unset or `false`, the
+  field keeps its subfields.
+
   Input  : dict
     fields     (slice)   the fields of an entry, maps with a `name`
     collection (string)  the key of its collection under admin.collections
     block      (boolean) true for the fields of a block type, or of the items
                          of a list within one
+    field      (string)  the name of an Object field, for its own groups
   Output : slice of groups (name, label, fields, readonly, hidden), or false
            when the entry keeps its fields
 */}}
@@ -72,6 +80,13 @@
 {{- $groups := site.Params.admin.field_groups -}}
 {{- if .block -}}
   {{- $groups = site.Params.admin.blocks.field_groups -}}
+{{- else if .field -}}
+  {{- $groups = false -}}
+  {{- with index site.Params.admin.fields .field -}}
+    {{- if reflect.IsMap . -}}
+      {{- $groups = .field_groups -}}
+    {{- end -}}
+  {{- end -}}
 {{- else -}}
   {{- with .collection -}}
     {{- $params := index site.Params.admin.collections . -}}

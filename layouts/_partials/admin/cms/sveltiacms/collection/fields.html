@@ -36,7 +36,10 @@
   The subfields of a shared object of an entry (`$shared`: the hero) go to the
   store the same way, and the object keeps its own options with an include:
   `fields: [{ include: hero }]`. Only at the first level of an entry, so a
-  block type named `hero` stays whole in the block types.
+  block type named `hero` stays whole in the block types. With tabs, set by
+  admin.fields.hero.field_groups, each tab includes its own fieldset:
+  `field_groups: [{ name: content, fields: [{ include: hero }] },
+  { name: ui, fields: [{ include: hero-ui }] }]`.
 
   Input  : dict
     fields     (slice)   collections, files, fields or variable types
@@ -157,8 +160,30 @@
     {{- end -}}
 
     {{- if and $entry (eq $item.widget "object") (in $shared $item.name) (reflect.IsSlice $item.fields) $item.fields -}}
-      {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $item.name "definition" $item.fields "key" "fieldsets" "store" $store) -}}
-      {{- $item = merge $item (dict "fields" (slice (dict "include" $fieldset))) -}}
+      {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $item.fields "field" $item.name) -}}
+        {{- /* The tabs of the hero, after admin.fields.hero.field_groups,
+          each including a fieldset of its own: `hero` for the first,
+          `hero-ui` for the `ui` */ -}}
+        {{- $groups := slice -}}
+        {{- range $index, $group := . -}}
+          {{- $name := $item.name -}}
+          {{- if gt $index 0 -}}
+            {{- $name = printf "%s-%s" $item.name $group.name -}}
+          {{- end -}}
+          {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $name "definition" $group.fields "key" "fieldsets" "store" $store) -}}
+          {{- $groups = $groups | append (merge $group (dict "fields" (slice (dict "include" $fieldset)))) -}}
+        {{- end -}}
+        {{- $rebuilt := dict -}}
+        {{- range $key, $value := $item -}}
+          {{- if ne $key "fields" -}}
+            {{- $rebuilt = merge $rebuilt (dict $key $value) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $item = merge $rebuilt (dict "field_groups" $groups) -}}
+      {{- else -}}
+        {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $item.name "definition" $item.fields "key" "fieldsets" "store" $store) -}}
+        {{- $item = merge $item (dict "fields" (slice (dict "include" $fieldset))) -}}
+      {{- end -}}
     {{- end -}}
 
     {{- if and (in (slice "list" "object") $item.widget) (reflect.IsSlice $item.types) $item.types -}}

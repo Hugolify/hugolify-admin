@@ -1,19 +1,26 @@
 {{/*
   The tabs of a block type or of the items of a List field within one, after
-  admin.blocks.field_groups (Sveltia CMS 5.24+): see
+  admin.blocks.field_groups, or of an Object field built like a block, the
+  hero, after admin.fields.{field}.field_groups (Sveltia CMS 5.24+): see
   admin/func/GetFieldGroups.html. Called by collection/fields.html.
 
-  A tab holding a single object, the `ui` of a block, shows it
+  A tab holding a single object, the `ui` of a block or of the hero, shows it
   unfolded: the tab already keeps it out of the way, folded it would take one
   more click.
 
   Input  : dict
-    fields (slice) the fields, converted
+    fields (slice)  the fields, converted
+    field  (string) the name of the Object field, for its own groups; left
+                    out for a block
   Output : slice of groups (name, label, fields…), or false when the fields
            stay as they are
 */}}
+{{- $args := dict "fields" .fields "block" true -}}
+{{- with .field -}}
+  {{- $args = dict "fields" $.fields "field" . -}}
+{{- end -}}
 {{- $out := false -}}
-{{- with partial "admin/func/GetFieldGroups.html" (dict "fields" .fields "block" true) -}}
+{{- with partial "admin/func/GetFieldGroups.html" $args -}}
   {{- $out = slice -}}
   {{- range . -}}
     {{- $group := . -}}
