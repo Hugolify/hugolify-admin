@@ -61,5 +61,5 @@ slug:
   the subfields of their hero, gathered in the store by
   collection/convert.yml, then written once as fieldsets */}}
 {{- $store := newScratch }}
-{{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true "store" $store) }}
+{{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true "groups" true "store" $store) }}
 {{ partial "admin/cms/sveltiacms/fieldsets.yml" $store }}
