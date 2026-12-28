@@ -325,9 +325,9 @@ params:
             fields: [ui]
       layout:
         # Sibling fields a block shows with some layouts only, the others listed
-        # being hidden (Decap and Sveltia CMS): choosing a layout reveals the
-        # fields that override the defaults of data/blocks.yml. A site's map is
-        # merged key by key into this one, false shows every field.
+        # being hidden (Decap, Sveltia CMS and CloudCannon): choosing a layout
+        # reveals the fields that override the defaults of data/blocks.yml. A
+        # site's map is merged key by key into this one, false shows every field.
         # Left empty, the layout is the default of the block type, which the
         # form can't tell: both stay shown, as Sveltia CMS drops a hidden
         # field from the file on save.

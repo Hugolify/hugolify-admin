@@ -1,0 +1,152 @@
+{{/*
+  Turns the `toggle` of a select (see widgets/select.js) into the `hidden_if`
+  expression of the sibling inputs it shows. Called by cms/cloudcannon/inputs.js
+  on every `_inputs` map it writes: the root one, a structure's, a snippet's.
+
+  A select with a toggle map (option value → sibling input names) loses the
+  map, and each sibling listed in it gets the expression that hides it: its
+  select holds none of the values listed for it, and is not empty when the
+  empty key ('') lists it. The select writes that key from its default, see
+  its CloudCannon branch. A sibling listed under no value keeps no expression.
+
+    source: { type: select, toggle: { '': [items], selection: [items],
+                                      taxonomies: [tags] } }
+    items: {}
+    tags: {}
+
+  becomes
+
+    source: { type: select }
+    items: { hidden_if: 'source && source != "selection"' }
+    tags: { hidden_if: 'source != "taxonomies"' }
+
+  A bare name reads a sibling, an input of the same object:
+  https://cloudcannon.com/documentation/developer-articles/hide-or-disable-an-input-with-an-expression/
+  Like the Decap CMS widget, and unlike Sveltia CMS, a hidden input keeps its
+  value in the file. So a sibling also hides while its own select is hidden:
+  fees_amount, shown by fees, gets the expression of fees before its own.
+
+  A sibling that already has a hidden_if keeps it, with a warning. A sibling
+  missing from the map gets nothing: an entry of its own would configure a
+  key the level doesn't have.
+
+  Input  : map — the inputs of one level, keyed by name
+  Output : map — the same inputs
+*/}}
+{{- $inputs := . -}}
+
+{{- /* name → expression, from every select of the level */ -}}
+{{- $expressions := dict -}}
+{{- $selectOf := dict -}}
+{{- $selects := false -}}
+{{- range $field, $input := $inputs -}}
+  {{- if and (reflect.IsMap $input) (reflect.IsMap $input.toggle) -}}
+    {{- $selects = true -}}
+    {{- $toggle := $input.toggle -}}
+    {{- $options := slice -}}
+    {{- with $input.options -}}
+      {{- $options = .values | default slice -}}
+    {{- end -}}
+    {{- $shownEmpty := index $toggle "" | default slice -}}
+
+    {{- /* The select as the expression reads it: a key that is not a valid
+      name, such as one with a dash, through get() */ -}}
+    {{- $ref := $field -}}
+    {{- if not (findRE `^[A-Za-z_$][A-Za-z0-9_$]*$` $field) -}}
+      {{- $ref = printf "get(%s)" ($field | jsonify) -}}
+    {{- end -}}
+
+    {{- /* The sibling names, from every value */ -}}
+    {{- $names := slice -}}
+    {{- range $toggle -}}
+      {{- range . -}}
+        {{- if not (in $names .) -}}
+          {{- $names = $names | append . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- range $name := $names -}}
+      {{- /* The values that show it, typed as their option */ -}}
+      {{- $values := slice -}}
+      {{- range $key, $shown := $toggle -}}
+        {{- if and (ne $key "") (in $shown $name) -}}
+          {{- $value := $key -}}
+          {{- range $options -}}
+            {{- if and (reflect.IsMap .) (eq (string .value) $key) -}}
+              {{- $value = .value -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $values = $values | append ($value | jsonify) -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- /* Hidden while the select holds another value */ -}}
+      {{- $expression := "" -}}
+      {{- if eq (len $values) 1 -}}
+        {{- $expression = printf "%s != %s" $ref (index $values 0) -}}
+      {{- else if $values -}}
+        {{- $expression = printf "!includes([%s], %s)" (delimit $values ", ") $ref -}}
+      {{- end -}}
+      {{- /* An empty select shows it: hidden only once the select holds a value */ -}}
+      {{- if in $shownEmpty $name -}}
+        {{- $expression = cond (eq $expression "") $ref (printf "%s && %s" $ref $expression) -}}
+      {{- end -}}
+
+      {{- with $expression -}}
+        {{- if isset $expressions $name -}}
+          {{- warnf "hugolify-admin: %q is shown by two selects of the same level, the first one decides" $name -}}
+        {{- else -}}
+          {{- $expressions = merge $expressions (dict $name .) -}}
+          {{- $selectOf = merge $selectOf (dict $name $field) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $selects -}}
+  {{- return $inputs -}}
+{{- end -}}
+
+{{- /* A select hidden by another one keeps its value, so what it shows hides
+  with it: the return fees of a policy that takes no returns hide their
+  amount. Three levels at most */ -}}
+{{- $own := $expressions -}}
+{{- range seq 3 -}}
+  {{- $next := dict -}}
+  {{- range $name, $expression := $own -}}
+    {{- with index $expressions (index $selectOf $name) -}}
+      {{- $expression = printf "%s || %s" . $expression -}}
+    {{- end -}}
+    {{- $next = merge $next (dict $name $expression) -}}
+  {{- end -}}
+  {{- $expressions = $next -}}
+{{- end -}}
+
+{{- $items := dict -}}
+{{- range $name, $input := $inputs -}}
+  {{- $item := $input -}}
+  {{- if reflect.IsMap $input -}}
+    {{- /* The select: the map goes */ -}}
+    {{- if reflect.IsMap $input.toggle -}}
+      {{- $item = dict -}}
+      {{- range $key, $value := $input -}}
+        {{- if ne $key "toggle" -}}
+          {{- $item = merge $item (dict $key $value) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- /* A sibling it shows */ -}}
+    {{- with index $expressions $name -}}
+      {{- if isset $item "hidden_if" -}}
+        {{- warnf "hugolify-admin: %q already has a hidden_if, its select does not change it" $name -}}
+      {{- else -}}
+        {{- $item = merge $item (dict "hidden_if" .) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = merge $items (dict $name $item) -}}
+{{- end -}}
+
+{{- return $items -}}

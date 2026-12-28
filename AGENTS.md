@@ -139,7 +139,7 @@ Other important params: `branch`, `git`, `repo`, `media.*`, `auth.*`, `blocks.en
 3. Document accepted params in a comment at the top (see `string.js` for reference)
 
 ### New custom widget
-A widget the CMS doesn't ship, written in JS for Decap and Sveltia CMS (`icon`), or for one of them when the other has a native option (`select_toggle`, Decap CMS only: Sveltia CMS turns its `toggle` into the `condition` of the sibling fields, in `cms/sveltiacms/collection/conditions.html`). Its files all carry its name, so nothing new appears at the top of `_partials/admin/`:
+A widget the CMS doesn't ship, written in JS for Decap and Sveltia CMS (`icon`), or for one of them when the other has a native option (`select_toggle`, Decap CMS only: Sveltia CMS turns its `toggle` into the `condition` of the sibling fields, in `cms/sveltiacms/collection/conditions.html`, and CloudCannon into their `hidden_if`, in `cms/cloudcannon/fields/conditions.html`). Its files all carry its name, so nothing new appears at the top of `_partials/admin/`:
 1. The config: `widgets/{name}.js`, or a branch of an existing widget (`select.js` writes `select_toggle` when a field has `toggle`). Other CMS get a built-in widget instead, so the front matter keeps one shape
 2. One component per CMS: `cms/{cms}/widgets/{name}.js`, listed in `cms/{cms}/widgets.js`
 3. Only when the widget needs more (`icon` does, `select_toggle` doesn't):
