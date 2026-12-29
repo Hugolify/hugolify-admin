@@ -1283,6 +1283,8 @@ admin:
   group:
     year: Tahun
   shortcodes:
+    abbr:
+      label: Singkatan
     alert:
       label: Peringatan
     alert_block:

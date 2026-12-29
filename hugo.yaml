@@ -355,6 +355,7 @@ params:
     shortcodes:
       # Set shortcodes available to markdown editor, all shortcodes https://www.hugolify.io/docs/shortcodes/
       enable:
+        - abbr
         - alert
         - alert-block
         - badge
@@ -383,7 +384,7 @@ params:
         - name: media
           items: [figure, video, youtube, vimeo, dailymotion, twitch, x, map, qr]
         - name: formatting
-          items: [alert, alert-block, badge, blockquote, details, icon, span_lang]
+          items: [abbr, alert, alert-block, badge, blockquote, details, icon, span_lang]
 
     # Widgets
     widgets:

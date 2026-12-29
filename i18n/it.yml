@@ -1283,6 +1283,8 @@ admin:
   group:
     year: Anno
   shortcodes:
+    abbr:
+      label: Abbreviazione
     alert:
       label: Avviso
     alert_block:

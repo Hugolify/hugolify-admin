@@ -1283,6 +1283,8 @@ admin:
   group:
     year: Rok
   shortcodes:
+    abbr:
+      label: Skrót
     alert:
       label: Alert
     alert_block:

@@ -1283,6 +1283,8 @@ admin:
   group:
     year: वर्ष
   shortcodes:
+    abbr:
+      label: संक्षिप्त
     alert:
       label: चेतावनी
     alert_block:

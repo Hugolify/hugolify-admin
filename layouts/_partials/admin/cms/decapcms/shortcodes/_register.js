@@ -9,6 +9,17 @@
     - positional (bool)    optional  — positional arg like {{< twitch 123 >}}
     - selfClosing (bool)   optional  — self-closed like {{< qr text="..." />}}, required by
                                        shortcodes that use .Inner (e.g. Hugo's built-in qr)
+    - inline     (bool)    optional  — shortcode used within a sentence: its pattern stays on one
+                                       line, without the [\s\S] that makes Sveltia handle it as
+                                       a block in a paragraph of its own. Named args only.
+    - mode       (string)  optional  — Sveltia editing mode: "block" (default), "dialog" (compact
+                                       inline chip that opens a dialog when clicked) or "inline"
+                                       (in-text control; requires exactly one field). Ignored
+                                       by Decap CMS, which doesn't support these options.
+    - summary    (string)  optional  — Sveltia placeholder template for the "dialog" mode chip,
+                                       e.g. "{{text}}". Falls back to the first String/Text
+                                       field value, then to the component label. Ignored by
+                                       Decap CMS.
 
   Fields are auto-loaded from admin/shortcodes/fields/{shortcode}.html.
   Field names and widget types are auto-extracted via GetDecapFieldMeta.html.
@@ -20,6 +31,9 @@
 {{- $paired := .paired | default false -}}
 {{- $positional := .positional | default false -}}
 {{- $selfClosing := .selfClosing | default false -}}
+{{- $inline := .inline | default false -}}
+{{- $mode := .mode -}}
+{{- $summary := .summary -}}
 
 {{- /* Load the field key list from the shortcode's fields definition file. */ -}}
 {{- $fieldKeys := partialCached (printf "admin/shortcodes/fields/%s.html" $shortcode) $shortcode $shortcode -}}
@@ -48,6 +62,8 @@
 CMS.registerEditorComponent({
   id: '{{ $shortcode }}',
   label: '{{ $label }}',
+  {{ if $mode }}mode: '{{ $mode }}',{{ end }}
+  {{ if $summary }}summary: '{{ $summary }}',{{ end }}
   {{/* Render each field widget definition for the CMS editor form. */}}
   fields: [
     {{- range $fieldKeys }}
@@ -57,12 +73,15 @@ CMS.registerEditorComponent({
 
   {{/* Pattern to detect and parse the shortcode in the markdown editor.
          - Default:    captures all named args as a single group: {{< name (...) >}} or {{< name (...) />}}
+         - Inline:     same as default, within a line:           {{< name (...) >}}
          - Positional: captures a single word value:             {{< name (\S+) >}}
          - Paired:     captures named args + inner content:      {{< name (...) >}}...{{< /name >}} */}}
   {{- if $paired }}
   pattern: /{{ print "{{< " $shortcode "(?=[\\s>])([\\s\\S]*?)>}}([\\s\\S]*?){{< \\/" $shortcode " >}}" | safeHTML }}/,
   {{- else if $positional }}
   pattern: /{{ print "{{< " $shortcode " (\\S+) >}}" | safeHTML }}/,
+  {{- else if $inline }}
+  pattern: /{{ print "{{< " $shortcode "(?=[\\s>])(.*?)\\/?>}}" | safeHTML }}/,
   {{- else }}
   pattern: /{{ print "{{< " $shortcode "(?=[\\s>])([\\s\\S]*?)\\/?>}}" | safeHTML }}/,
   {{- end }}

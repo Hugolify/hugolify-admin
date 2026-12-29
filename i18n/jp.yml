@@ -1283,6 +1283,8 @@ admin:
   group:
     year: 年
   shortcodes:
+    abbr:
+      label: 略語
     alert:
       label: アラート
     alert_block:

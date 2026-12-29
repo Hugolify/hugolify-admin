@@ -1283,6 +1283,8 @@ admin:
   group:
     year: Jaar
   shortcodes:
+    abbr:
+      label: Afkorting
     alert:
       label: Waarschuwing
     alert_block:
