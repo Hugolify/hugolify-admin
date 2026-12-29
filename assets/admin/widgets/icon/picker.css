@@ -5,14 +5,14 @@
  */
 .hugolify-icons,
 .hugolify-icon-field {
-  --hugolify-icons-fg: var(--sui-primary-foreground-color, #313d3e);
-  --hugolify-icons-muted: var(--sui-secondary-foreground-color, #798291);
-  --hugolify-icons-bg: var(--sui-primary-background-color, #fff);
-  --hugolify-icons-hover: var(--sui-hover-background-color, #f3f4f6);
-  --hugolify-icons-border: var(--sui-primary-border-color, #dfdfe3);
-  --hugolify-icons-accent: var(--sui-primary-accent-color, #3a69c7);
-  --hugolify-icons-on-accent: var(--sui-primary-accent-color-inverted, #fff);
-  --hugolify-icons-warning: var(--sui-error-foreground-color, #d9534f);
+  --hugolify-icons-fg: var(--sui-color-text, #313d3e);
+  --hugolify-icons-muted: var(--sui-color-text-secondary, #798291);
+  --hugolify-icons-bg: var(--sui-color-background-content, #fff);
+  --hugolify-icons-hover: var(--sui-color-background-hover, #f3f4f6);
+  --hugolify-icons-border: var(--sui-control-border-color, #dfdfe3);
+  --hugolify-icons-accent: var(--sui-color-accent, #3a69c7);
+  --hugolify-icons-on-accent: var(--sui-color-on-accent, #fff);
+  --hugolify-icons-warning: var(--sui-color-error-text, #d9534f);
 }
 .hugolify-icons {
   box-sizing: border-box;
@@ -28,7 +28,7 @@
   color: var(--hugolify-icons-fg);
   font: inherit;
   /* the dialog sits in <body>, outside the CMS's own root, which sets the font */
-  font-family: var(--sui-font-family-default, inherit);
+  font-family: var(--sui-font-family-body, inherit);
   font-size: 14px;
   box-shadow: 0 16px 48px rgb(0 0 0 / 0.3);
 }
