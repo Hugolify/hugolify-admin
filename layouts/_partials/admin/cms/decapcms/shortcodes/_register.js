@@ -11,7 +11,9 @@
                                        shortcodes that use .Inner (e.g. Hugo's built-in qr)
     - inline     (bool)    optional  — shortcode used within a sentence: its pattern stays on one
                                        line, without the [\s\S] that makes Sveltia handle it as
-                                       a block in a paragraph of its own. Named args only.
+                                       a block in a paragraph of its own. Named args only. One
+                                       with an argument that is not a field stays plain text, as
+                                       saving it from the form would drop that argument.
     - mode       (string)  optional  — Sveltia editing mode: "block" (default), "dialog" (compact
                                        inline chip that opens a dialog when clicked) or "inline"
                                        (in-text control; requires exactly one field). Ignored
@@ -73,7 +75,7 @@ CMS.registerEditorComponent({
 
   {{/* Pattern to detect and parse the shortcode in the markdown editor.
          - Default:    captures all named args as a single group: {{< name (...) >}} or {{< name (...) />}}
-         - Inline:     same as default, within a line:           {{< name (...) >}}
+         - Inline:     same as default, known fields only:       {{< name (...) >}}
          - Positional: captures a single word value:             {{< name (\S+) >}}
          - Paired:     captures named args + inner content:      {{< name (...) >}}...{{< /name >}} */}}
   {{- if $paired }}
@@ -81,7 +83,9 @@ CMS.registerEditorComponent({
   {{- else if $positional }}
   pattern: /{{ print "{{< " $shortcode " (\\S+) >}}" | safeHTML }}/,
   {{- else if $inline }}
-  pattern: /{{ print "{{< " $shortcode "(?=[\\s>])(.*?)\\/?>}}" | safeHTML }}/,
+  {{- $names := slice -}}
+  {{- range $fieldMetas }}{{ $names = $names | append .name }}{{ end }}
+  pattern: /{{ print "{{< " $shortcode "((?:\\s+(?:" (delimit $names "|") ")=(?:`[^`]*`|\"[^\"]*\"|[^\\s\"`>]+))*)\\s*\\/?>}}" | safeHTML }}/,
   {{- else }}
   pattern: /{{ print "{{< " $shortcode "(?=[\\s>])([\\s\\S]*?)\\/?>}}" | safeHTML }}/,
   {{- end }}

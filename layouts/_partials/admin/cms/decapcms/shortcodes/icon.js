@@ -13,5 +13,8 @@
 {{ partial "admin/cms/decapcms/shortcodes/_register.js" (dict
   "shortcode" "icon"
   "label" (i18n "admin.shortcodes.icon.label" | default "Icon")
+  "inline" true
+  "mode" "dialog"
+  "summary" "{{icon}}"
   "preview" $preview
 ) }}
