@@ -320,6 +320,8 @@ admin:
       label: "Hozzárendelések"
     seo:
       label: "SEO"
+    ui:
+      label: "Megjelenés"
   fields:
     address:
       city:
@@ -818,8 +820,14 @@ admin:
       label: Név
     map:
       label: Térkép
+    map_markers:
+      hint: 'Mindegyik a saját helyével és a kattintásra megnyíló buborékkal. A blokk helyét váltják fel.'
+      label_singular: 'Jelölő'
+    marker_hidden:
+      hint: 'A térkép az első jelölőre áll középre, és egyet sem mutat.'
+      label: 'Jelölők elrejtése'
     markers:
-      hint: 'JSON-koordináták. pl. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON-koordináták. pl. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Jelölők
     mpn:
       hint: "A gyártó cikkszáma (Manufacturer Part Number), a strukturált adatokban közzétéve."
@@ -1122,9 +1130,11 @@ admin:
         _id: Twitch azonosító
         label: Twitch
       twitter:
-        _id: Twitter azonosító
         label: Twitter/X
         hint: Felhasználónév
+      x:
+        _id: X azonosító
+        user: Felhasználónév
       youtube:
         _id: Youtube azonosító
         label: Youtube
@@ -1242,6 +1252,7 @@ admin:
         "100": Az utolsó
     year: Év
     zoom:
+      hint: 'Egyetlen jelölőnél, 1 és 20 között. Üresen: 15.'
       label: Nagyítás
   files:
     banner: Információs banner az oldal tetején
@@ -1296,8 +1307,13 @@ admin:
       label: Ikon
     map:
       label: Térkép
-    twitter:
-      label: Twitter / X
+    menus:
+      formatting:
+        label: Formázás
+      media:
+        label: Média
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

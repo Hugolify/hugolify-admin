@@ -320,6 +320,8 @@ admin:
       label: "Powiązania"
     seo:
       label: "SEO"
+    ui:
+      label: "Wygląd"
   fields:
     address:
       city:
@@ -818,8 +820,14 @@ admin:
       label: Nazwa
     map:
       label: Mapa
+    map_markers:
+      hint: 'Każdy z własną pozycją i okienkiem otwieranym kliknięciem. Zastępują pozycję bloku.'
+      label_singular: 'Znacznik'
+    marker_hidden:
+      hint: 'Mapa wyśrodkowuje się na pierwszym znaczniku i nie pokazuje żadnego.'
+      label: 'Ukryj znaczniki'
     markers:
-      hint: 'Współrzędne JSON. np. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'Współrzędne JSON. np. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Znaczniki
     mpn:
       hint: "Numer katalogowy producenta (Manufacturer Part Number), publikowany w danych strukturalnych."
@@ -1122,9 +1130,11 @@ admin:
         _id: ID Twitch
         label: Twitch
       twitter:
-        _id: ID Twitter
         label: Twitter/X
         hint: Nazwa użytkownika
+      x:
+        _id: ID X
+        user: Nazwa użytkownika
       youtube:
         _id: ID Youtube
         label: Youtube
@@ -1242,6 +1252,7 @@ admin:
         "100": Ostatni
     year: Rok
     zoom:
+      hint: 'Przy jednym znaczniku, od 1 do 20. Puste: 15.'
       label: Powiększenie
   files:
     banner: Baner informacyjny u góry strony
@@ -1296,8 +1307,13 @@ admin:
       label: Ikona
     map:
       label: Mapa
-    twitter:
-      label: Twitter / X
+    menus:
+      formatting:
+        label: Formatowanie
+      media:
+        label: Multimedia
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

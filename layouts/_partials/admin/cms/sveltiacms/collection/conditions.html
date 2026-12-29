@@ -1,0 +1,124 @@
+{{/*
+  Turns the `toggle` of a select (see widgets/select.js) into the native
+  `condition` of the sibling fields it shows, for Sveltia CMS 5.18 and later.
+  Called by collection/fields.html on every list of fields it rebuilds.
+
+  A select with a toggle map (option value → sibling field names) becomes a
+  plain select, and each sibling listed in the map gets the condition that
+  shows it: the values listed for it, and an empty select when the field
+  shows it then. As the select_toggle widget of Decap CMS reads the map, an
+  empty select stands for its default, or for the empty key ('') without
+  one. A sibling listed under no value keeps no condition.
+
+    - { name: source, widget: select_toggle, default: selection,
+        toggle: { selection: [items], taxonomies: [tags] } }
+    - { name: items }
+    - { name: tags }
+
+  becomes
+
+    - { name: source, widget: select, default: selection }
+    - { name: items, condition: { any: [{ field: source, eq: selection },
+                                        { field: source, empty: true }] } }
+    - { name: tags, condition: { field: source, eq: taxonomies } }
+
+  Unlike the Decap CMS widget, a hidden field is left out of the file when the
+  entry is saved: https://sveltiacms.app/docs/conditional-fields
+
+  A sibling that already has a condition keeps it, with a warning: rules can't
+  be nested, so two conditions can't always be combined.
+
+  Input  : slice — the fields of one level
+  Output : slice — the same fields
+*/}}
+{{- $fields := . -}}
+
+{{- /* name → condition, from every select of the level */ -}}
+{{- $conditions := dict -}}
+{{- range $fields -}}
+  {{- if and (reflect.IsMap .) (reflect.IsMap .toggle) .name -}}
+    {{- $field := .name -}}
+    {{- $toggle := .toggle -}}
+    {{- $options := .options | default slice -}}
+    {{- $shownEmpty := index $toggle (.default | default "" | string) | default slice -}}
+
+    {{- /* The sibling names, in the order of the map */ -}}
+    {{- $names := slice -}}
+    {{- range $toggle -}}
+      {{- range . -}}
+        {{- if not (in $names .) -}}
+          {{- $names = $names | append . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- range $name := $names -}}
+      {{- /* The values that show it, typed as their option */ -}}
+      {{- $values := slice -}}
+      {{- range $key, $shown := $toggle -}}
+        {{- if and (ne $key "") (in $shown $name) -}}
+          {{- $value := $key -}}
+          {{- range $options -}}
+            {{- if and (reflect.IsMap .) (eq (string .value) $key) -}}
+              {{- $value = .value -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $values = $values | append $value -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $rules := slice -}}
+      {{- if eq (len $values) 1 -}}
+        {{- $rules = $rules | append (dict "field" $field "eq" (index $values 0)) -}}
+      {{- else if $values -}}
+        {{- $rules = $rules | append (dict "field" $field "in" $values) -}}
+      {{- end -}}
+      {{- if in $shownEmpty $name -}}
+        {{- $rules = $rules | append (dict "field" $field "empty" true) -}}
+      {{- end -}}
+
+      {{- with $rules -}}
+        {{- $condition := cond (eq (len .) 1) (index . 0) (dict "any" .) -}}
+        {{- if isset $conditions $name -}}
+          {{- warnf "hugolify-admin: %q is shown by two selects of the same level, the first one decides" $name -}}
+        {{- else -}}
+          {{- $conditions = merge $conditions (dict $name $condition) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $conditions -}}
+  {{- return $fields -}}
+{{- end -}}
+
+{{- $items := slice -}}
+{{- range $fields -}}
+  {{- $item := . -}}
+  {{- if reflect.IsMap . -}}
+    {{- /* The select: the map goes, the built-in widget comes back */ -}}
+    {{- if reflect.IsMap .toggle -}}
+      {{- $item = dict -}}
+      {{- range $key, $value := . -}}
+        {{- if ne $key "toggle" -}}
+          {{- $item = merge $item (dict $key $value) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if eq $item.widget "select_toggle" -}}
+        {{- $item = merge $item (dict "widget" "select") -}}
+      {{- end -}}
+    {{- end -}}
+    {{- /* A sibling it shows */ -}}
+    {{- with and $item.name (index $conditions $item.name) -}}
+      {{- if isset $item "condition" -}}
+        {{- warnf "hugolify-admin: %q already has a condition, its select does not change it" $item.name -}}
+      {{- else -}}
+        {{- $item = merge $item (dict "condition" .) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+
+{{- return $items -}}

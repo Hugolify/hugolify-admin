@@ -54,9 +54,12 @@ slug:
   clean_accents: false
   sanitize_replacement: "-"
 
+{{- /* The menus of the rich text toolbar, for every RichText field */}}
+{{ partial "admin/cms/sveltiacms/toolbar_menus.yml" . }}
+
 {{- /* The lists of variable types of the collections (the block types) and
   the subfields of their hero, gathered in the store by
   collection/convert.yml, then written once as fieldsets */}}
 {{- $store := newScratch }}
-{{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true "store" $store) }}
+{{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true "groups" true "store" $store) }}
 {{ partial "admin/cms/sveltiacms/fieldsets.yml" $store }}

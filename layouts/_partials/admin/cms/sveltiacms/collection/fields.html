@@ -4,8 +4,13 @@
   collection, and by itself through every option that holds fields (`fields`,
   `types`, `files`, `index_file`, `field`), so a list of variable types is
   found at any depth. The seo field becomes a SEO field on the way (seo.html),
-  and the fields of an entry are split into tabs, its `field_groups`, after
-  the groups shared by every CMS (admin/func/GetFieldGroups.html).
+  the toggle of a select the condition of its siblings (conditions.html), and
+  the fields of an entry are split into tabs, its `field_groups`, after the
+  groups shared by every CMS (admin/func/GetFieldGroups.html). So are the
+  fields of a block type, and of the items of a List field within one, after
+  admin.blocks.field_groups: the content first, then the `ui` of the block.
+  And `taxonomies: true` in the view filters of a collection becomes a filter
+  on each of its taxonomies.
 
   Why
   ---
@@ -31,7 +36,10 @@
   The subfields of a shared object of an entry (`$shared`: the hero) go to the
   store the same way, and the object keeps its own options with an include:
   `fields: [{ include: hero }]`. Only at the first level of an entry, so a
-  block type named `hero` stays whole in the block types.
+  block type named `hero` stays whole in the block types. With tabs, set by
+  admin.fields.hero.field_groups, each tab includes its own fieldset:
+  `field_groups: [{ name: content, fields: [{ include: hero }] },
+  { name: ui, fields: [{ include: hero-ui }] }]`.
 
   Input  : dict
     fields     (slice)   collections, files, fields or variable types
@@ -42,12 +50,17 @@
     entries    (boolean) true when the items are entries: collections, the
                          files of a collection, its index file
     entry      (boolean) true when the items are the fields of an entry
+    types      (boolean) true when the items are variable types: block types
+    block      (boolean) true when the items are fields within a block type,
+                         at any depth
   Output : slice — the same list, rebuilt
 */}}
 {{- $store := .store -}}
 {{- $collection := .collection -}}
 {{- $entries := .entries | default false -}}
 {{- $entry := .entry | default false -}}
+{{- $types := .types | default false -}}
+{{- $block := .block | default false -}}
 {{- $lists := slice "fields" "types" "files" -}}
 {{- $single := slice "field" "index_file" -}}
 {{- /* Object fields of an entry whose subfields are written once */ -}}
@@ -56,27 +69,89 @@
 {{- $items := slice -}}
 {{- range .fields -}}
   {{- $item := . -}}
+  {{- $widget := "" -}}
   {{- if reflect.IsMap . -}}
+    {{- $widget = .widget -}}
     {{- $item = dict -}}
     {{- range $key, $value := . -}}
       {{- $args := dict
         "store" $store
         "collection" $collection
         "entries" (in (slice "files" "index_file") $key)
-        "entry" (and $entries (eq $key "fields")) -}}
+        "entry" (and $entries (eq $key "fields"))
+        "types" (eq $key "types")
+        "block" (or $block $types) -}}
       {{- if and (in $lists $key) (reflect.IsSlice $value) -}}
         {{- $value = partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" $value)) -}}
       {{- else if and (in $single $key) (reflect.IsMap $value) -}}
         {{- $value = index (partial "admin/cms/sveltiacms/collection/fields.html" (merge $args (dict "fields" (slice $value)))) 0 -}}
       {{- end -}}
-      {{- /* The fields of an entry shown as tabs, see GetFieldGroups.html */ -}}
+      {{- /* The fields of an entry shown as tabs, see field_groups.html */ -}}
       {{- if and $args.entry (reflect.IsSlice $value) -}}
-        {{- with partial "admin/func/GetFieldGroups.html" (dict "fields" $value "collection" $collection) -}}
+        {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $value "collection" $collection) -}}
+          {{- $key = "field_groups" -}}
+          {{- $value = . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- /* The fields of a block type, and those of the items of a List
+        field within one, shown as tabs (Sveltia CMS 5.24+), see
+        field_groups.html. Not those of an Object field (heading, ui,
+        author…), too small to split */ -}}
+      {{- if and (eq $key "fields") (reflect.IsSlice $value) (or $types (and $block (eq $widget "list"))) -}}
+        {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $value "block" true) -}}
           {{- $key = "field_groups" -}}
           {{- $value = . -}}
         {{- end -}}
       {{- end -}}
       {{- $item = merge $item (dict $key $value) -}}
+    {{- end -}}
+
+    {{- /* `taxonomies: true` in the view filters of a collection becomes a
+      filter on each field of the entry that fills a taxonomy (the test of
+      admin/func/GetFieldsCollection.html), in the order of the fields, which
+      lets the editor pick among the values of the entries. Only the field
+      types Sveltia CMS can filter that way, any other being a configuration
+      error, and not a field the list already filters without a pattern. A
+      collection left without filters loses the option */ -}}
+    {{- if and $entries (reflect.IsSlice $item.view_filters) -}}
+      {{- $fields := slice -}}
+      {{- if reflect.IsSlice $item.fields -}}
+        {{- $fields = $item.fields -}}
+      {{- end -}}
+      {{- range $item.field_groups -}}
+        {{- $fields = $fields | append .fields -}}
+      {{- end -}}
+      {{- $filtered := slice -}}
+      {{- range $item.view_filters -}}
+        {{- if and .field (not (isset . "pattern")) -}}
+          {{- $filtered = $filtered | append .field -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $filters := slice -}}
+      {{- range $item.view_filters -}}
+        {{- if .taxonomies -}}
+          {{- range $fields -}}
+            {{- if and (reflect.IsMap .) .name (isset site.Taxonomies .name) (not (in $filtered .name)) -}}
+              {{- if or (in (slice "relation" "select" "string" "boolean") .widget) (and (eq .widget "list") (not (or .fields .types .field))) -}}
+                {{- $filters = $filters | append (dict "field" .name) -}}
+                {{- $filtered = $filtered | append .name -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $filters = $filters | append . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $rebuilt := dict -}}
+      {{- range $key, $value := $item -}}
+        {{- if ne $key "view_filters" -}}
+          {{- $rebuilt = merge $rebuilt (dict $key $value) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- with $filters -}}
+        {{- $rebuilt = merge $rebuilt (dict "view_filters" .) -}}
+      {{- end -}}
+      {{- $item = $rebuilt -}}
     {{- end -}}
 
     {{- /* The seo field becomes a SEO field, see seo.html */ -}}
@@ -85,14 +160,37 @@
     {{- end -}}
 
     {{- if and $entry (eq $item.widget "object") (in $shared $item.name) (reflect.IsSlice $item.fields) $item.fields -}}
-      {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $item.name "definition" $item.fields "key" "fieldsets" "store" $store) -}}
-      {{- $item = merge $item (dict "fields" (slice (dict "include" $fieldset))) -}}
+      {{- with partial "admin/cms/sveltiacms/collection/field_groups.html" (dict "fields" $item.fields "field" $item.name) -}}
+        {{- /* The tabs of the hero, after admin.fields.hero.field_groups,
+          each including a fieldset of its own: `hero` for the first,
+          `hero-ui` for the `ui` */ -}}
+        {{- $groups := slice -}}
+        {{- range $index, $group := . -}}
+          {{- $name := $item.name -}}
+          {{- if gt $index 0 -}}
+            {{- $name = printf "%s-%s" $item.name $group.name -}}
+          {{- end -}}
+          {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $name "definition" $group.fields "key" "fieldsets" "store" $store) -}}
+          {{- $groups = $groups | append (merge $group (dict "fields" (slice (dict "include" $fieldset)))) -}}
+        {{- end -}}
+        {{- $rebuilt := dict -}}
+        {{- range $key, $value := $item -}}
+          {{- if ne $key "fields" -}}
+            {{- $rebuilt = merge $rebuilt (dict $key $value) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $item = merge $rebuilt (dict "field_groups" $groups) -}}
+      {{- else -}}
+        {{- $fieldset := partial "admin/func/ShareDefinition.html" (dict "name" $item.name "definition" $item.fields "key" "fieldsets" "store" $store) -}}
+        {{- $item = merge $item (dict "fields" (slice (dict "include" $fieldset))) -}}
+      {{- end -}}
     {{- end -}}
 
     {{- if and (in (slice "list" "object") $item.widget) (reflect.IsSlice $item.types) $item.types -}}
       {{- $includable := true -}}
       {{- range $item.types -}}
-        {{- if not (and (reflect.IsMap .) (eq .widget "object") (reflect.IsSlice .fields)) -}}
+        {{- /* Sveltia CMS turns the tabs of a type back into its fields first */ -}}
+        {{- if not (and (reflect.IsMap .) (eq .widget "object") (or (reflect.IsSlice .fields) (reflect.IsSlice .field_groups))) -}}
           {{- $includable = false -}}
         {{- end -}}
       {{- end -}}
@@ -104,5 +202,10 @@
   {{- end -}}
   {{- $items = $items | append $item -}}
 {{- end -}}
+
+{{- /* The toggle of a select becomes the condition of its siblings, see
+  conditions.html. Before the caller splits the fields of an entry into tabs
+  or shares a list of types, which then hold the conditions */ -}}
+{{- $items = partial "admin/cms/sveltiacms/collection/conditions.html" $items -}}
 
 {{- return $items -}}

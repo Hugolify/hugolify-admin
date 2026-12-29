@@ -1,6 +1,8 @@
-{{- $fields := slice 
-  "markers" -}}
-  
+{{- $fields := slice
+  "markers"
+  "zoom"
+  "marker_hidden" -}}
+
 {{- $fields = partial "admin/func/GetFields.html" (dict "shortcode" . "fields" $fields) -}}
 
 {{- return $fields -}}

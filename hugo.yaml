@@ -104,6 +104,13 @@ params:
         min_fields: 3
       - name: seo
         fields: [seo, slug, noIndex]
+    # Filters of the entry list of every collection. `taxonomies: true` gives
+    # a filter on each taxonomy of the collection (categories, tags, authors…),
+    # listing the values of its entries (Sveltia CMS 5.22+, the other CMS
+    # leave it out). admin.collections.<name>.view_filters replaces the list
+    # for a collection. false: no filters
+    view_filters:
+      - taxonomies: true
 
     # CMS
     cloudcannon:
@@ -198,7 +205,16 @@ params:
         - timeline
         - title
         - video
-      
+      # Tabs of a block, and of the items of a list within one (pushes), for a
+      # CMS that has them (Sveltia CMS 5.24+): the same rules as
+      # admin.field_groups. Fields without a `ui` keep a single form.
+      # false: no tabs
+      field_groups:
+        - name: content
+          others: true
+        - name: ui
+          fields: [ui]
+
       alert:
         icon:
           material_icons: warning_amber
@@ -299,12 +315,26 @@ params:
           - medium
           - large
           - full
+      hero:
+        # Tabs of the hero, for a CMS that has them (Sveltia CMS 5.24+): the
+        # same rules as admin.blocks.field_groups. false: no tabs
+        field_groups:
+          - name: content
+            others: true
+          - name: ui
+            fields: [ui]
       layout:
         # Sibling fields a block shows with some layouts only, the others listed
-        # being hidden (Decap and Sveltia CMS): choosing a layout reveals the
-        # fields that override the defaults of data/blocks.yml. A site's map is
-        # merged key by key into this one, false shows every field.
+        # being hidden (Decap, Sveltia CMS and CloudCannon): choosing a layout
+        # reveals the fields that override the defaults of data/blocks.yml. A
+        # site's map is merged key by key into this one, false shows every field.
+        # Left empty, the layout is the default of the block type, which the
+        # form can't tell: both stay shown, as Sveltia CMS drops a hidden
+        # field from the file on save.
         toggle:
+          '':
+            - carousel
+            - scrollsnap
           carousel:
             - carousel
           grid:
@@ -340,10 +370,21 @@ params:
         - qr
         - span_lang
         - twitch
-        - twitter
         - video
         - vimeo
+        - x
         - youtube
+      # Menus of the rich text toolbar, in their order, for a CMS that has them
+      # (Sveltia CMS 5.13+). Items: shortcodes and built-in items (image, table,
+      # hr…). A shortcode that is not enabled is left out, and a menu left with
+      # fewer than 2 items too: its items stay under Insert. A label comes from
+      # `label`, else admin.shortcodes.menus.<name>.label; `icon` (Material
+      # Symbols) shows in its place. false: no menus
+      menus:
+        - name: media
+          items: [figure, video, youtube, vimeo, dailymotion, twitch, x, map, qr]
+        - name: formatting
+          items: [alert, alert-block, badge, blockquote, details, icon, span_lang]
 
     # Widgets
     widgets:

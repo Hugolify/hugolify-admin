@@ -9,7 +9,9 @@ hugolify_map: {
     icon: map,
     shortcode_name: map,
     named_args: [
-      { editor_key: markers, type: string }
+      { editor_key: markers, type: string },
+      { editor_key: zoom, type: number, optional: true },
+      { editor_key: marker_hidden, type: boolean, optional: true }
     ]
   },
   {{- with $fields }}

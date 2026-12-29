@@ -1,5 +1,16 @@
-{{/* Static CMS takes an object, and a `name` on each filter, derived from its label */}}
-{{- with (index site.Params.admin.collections .).view_filters }}
+{{/*
+  Static CMS takes an object, and a `name` on each filter, derived from its
+  label. A filter without a pattern, which Sveltia CMS turns into a pick among
+  the values of the field, is left out, as `taxonomies: true`. See
+  admin/func/GetViewFilters.html.
+*/}}
+{{- $view_filters := slice -}}
+{{- range partial "admin/func/GetViewFilters.html" . -}}
+  {{- if and .label (isset . "pattern") -}}
+    {{- $view_filters = $view_filters | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- with $view_filters }}
 view_filters: {
   filters: [
     {{- range . }}

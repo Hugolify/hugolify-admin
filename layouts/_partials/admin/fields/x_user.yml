@@ -1,0 +1,6 @@
+{{- $args := dict
+  "label" (i18n "admin.fields.socials.x.user" | default "Username")
+  "name" "user"
+  -}}
+
+{{ partial "admin/widgets/string.js" $args }}

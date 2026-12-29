@@ -1,1 +1,31 @@
-{{ partial "admin/cms/decapcms/collection/config/view_filters.yml" . }}
+{{/*
+  A pattern keeps its type: a boolean matches a boolean field. A filter with a
+  `field` and no pattern lets the editor pick among the values the entries
+  have for that field (Sveltia CMS 5.22+): authors, categories, tags. Its
+  label is then optional, the label of the field by default. The field has to
+  be a Boolean, Relation, Select, String or simple List field, or Sveltia CMS
+  reports a configuration error.
+
+  `taxonomies: true` is written as is: collection/fields.html, which knows the
+  fields of the entry, turns it into a filter on each field filling a
+  taxonomy. See admin/func/GetViewFilters.html.
+*/}}
+{{- with partial "admin/func/GetViewFilters.html" . }}
+view_filters: [
+  {{- range . }}
+  {{- if .taxonomies }}
+  { taxonomies: true },
+  {{- else }}
+  {
+    field: {{ .field | jsonify }}
+    {{- with .label }},
+    label: {{ . | jsonify }}
+    {{- end }}
+    {{- if isset . "pattern" }},
+    pattern: {{ .pattern | jsonify }}
+    {{- end }}
+  },
+  {{- end }}
+  {{- end }}
+],
+{{- end -}}

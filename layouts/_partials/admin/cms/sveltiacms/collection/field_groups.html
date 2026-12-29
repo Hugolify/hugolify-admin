@@ -1,0 +1,40 @@
+{{/*
+  The tabs of the fields of an entry, after admin.field_groups (Sveltia CMS
+  5.12+), of a block type or of the items of a List field within one, after
+  admin.blocks.field_groups, or of an Object field built like a block, the
+  hero, after admin.fields.{field}.field_groups (Sveltia CMS 5.24+): see
+  admin/func/GetFieldGroups.html. Called by collection/fields.html.
+
+  A folded field shows unfolded in a tab holding it alone, such as the `ui` of
+  a block or of the hero, or in a tab of its own name, such as the seo field
+  in the SEO tab: the tab already keeps it out of the way and names it, folded
+  it would take one more click. Without tabs it stays folded.
+
+  Input  : dict, that of GetFieldGroups.html
+    fields     (slice)   the fields, converted
+    collection (string)  the key of the collection, for the fields of an entry
+    block      (boolean) true for the fields of a block type, or of the items
+                         of a list within one
+    field      (string)  the name of the Object field, for its own groups
+  Output : slice of groups (name, label, fields…), or false when the fields
+           stay as they are
+*/}}
+{{- $out := false -}}
+{{- with partial "admin/func/GetFieldGroups.html" . -}}
+  {{- $out = slice -}}
+  {{- range $group := . -}}
+    {{- $single := eq (len .fields) 1 -}}
+    {{- $fields := slice -}}
+    {{- range .fields -}}
+      {{- $field := . -}}
+      {{- if and (reflect.IsMap .) .collapsed -}}
+        {{- if or (and $single (eq .widget "object")) (eq .name $group.name) -}}
+          {{- $field = merge . (dict "collapsed" false) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $fields = $fields | append $field -}}
+    {{- end -}}
+    {{- $out = $out | append (merge $group (dict "fields" $fields)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

@@ -320,6 +320,8 @@ admin:
       label: "Relacije"
     seo:
       label: "SEO"
+    ui:
+      label: "Videz"
   fields:
     address:
       city:
@@ -818,8 +820,14 @@ admin:
       label: Ime
     map:
       label: Zemljevid
+    map_markers:
+      hint: 'Vsaka s svojim položajem in oblačkom, ki se odpre ob kliku. Nadomestijo položaj bloka.'
+      label_singular: 'Oznaka'
+    marker_hidden:
+      hint: 'Zemljevid se usredini na prvo oznako in ne prikaže nobene.'
+      label: 'Skrij oznake'
     markers:
-      hint: 'Koordinate JSON. npr. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'Koordinate JSON. npr. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Oznake
     mpn:
       hint: "Številka izdelka proizvajalca (Manufacturer Part Number), objavljena v strukturiranih podatkih."
@@ -1122,9 +1130,11 @@ admin:
         _id: Twitch ID
         label: Twitch
       twitter:
-        _id: Twitter ID
         label: Twitter/X
         hint: Uporabniško ime
+      x:
+        _id: X ID
+        user: Uporabniško ime
       youtube:
         _id: Youtube ID
         label: Youtube
@@ -1242,6 +1252,7 @@ admin:
         "100": Zadnji
     year: Leto
     zoom:
+      hint: 'Z eno oznako, od 1 do 20. Prazno: 15.'
       label: Povečava
   files:
     banner: Informacijski pasica na vrhu strani
@@ -1296,8 +1307,13 @@ admin:
       label: Ikona
     map:
       label: Zemljevid
-    twitter:
-      label: Twitter / X
+    menus:
+      formatting:
+        label: Oblikovanje
+      media:
+        label: Mediji
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

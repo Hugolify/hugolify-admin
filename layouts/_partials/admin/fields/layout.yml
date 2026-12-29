@@ -22,11 +22,11 @@
   -}}
 
 {{- /* Sibling fields that only apply to some layouts, from
-  params.admin.fields.layout.toggle (Decap and Sveltia CMS, see the toggle
-  option of widgets/select.js): choosing a layout reveals the fields that
-  override the defaults of data/blocks.yml. Only in the form of a block, which
-  passes its layouts, and only for the layouts it offers: the blocks data file,
-  where those defaults are set, shows every field */}}
+  params.admin.fields.layout.toggle (Decap, Sveltia CMS and CloudCannon, see
+  the toggle option of widgets/select.js): choosing a layout reveals the
+  fields that override the defaults of data/blocks.yml. Only in the form of a
+  block, which passes its layouts, and only for the layouts it offers: the
+  blocks data file, where those defaults are set, shows every field */}}
 {{- $toggle := dict }}
 {{- with and $ownLayouts site.Params.admin.fields }}
   {{- with index . "layout" }}

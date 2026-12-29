@@ -322,6 +322,8 @@ admin:
       label: "Suhteet"
     seo:
       label: "SEO"
+    ui:
+      label: "Ulkoasu"
   fields:
     address:
       city:
@@ -812,8 +814,14 @@ admin:
       label: Silmukka
     map:
       label: Kartta
+    map_markers:
+      hint: 'Kukin omalla sijainnillaan ja napsautuksella avautuvalla ponnahdusikkunalla. Ne korvaavat lohkon sijainnin.'
+      label_singular: 'Merkki'
+    marker_hidden:
+      hint: 'Kartta keskittyy ensimmäiseen merkkiin eikä näytä yhtään merkkiä.'
+      label: 'Piilota merkit'
     markers:
-      hint: 'JSON-koordinaatit. esim. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'JSON-koordinaatit. esim. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Merkit
     name:
       label: Nimi
@@ -1123,8 +1131,10 @@ admin:
         label: Twitch
       twitter:
         hint: Käyttäjänimi
-        _id: Twitter ID
         label: Twitter/X
+      x:
+        _id: X ID
+        user: Käyttäjänimi
       youtube:
         _id: Youtube ID
         label: Youtube
@@ -1242,6 +1252,7 @@ admin:
         "100": Viimeinen
     year: Vuosi
     zoom:
+      hint: 'Yhdellä merkillä, 1–20. Tyhjä: 15.'
       label: Lähennä
   files:
     banner: Tietopalkki sivuston yläosassa
@@ -1296,8 +1307,13 @@ admin:
       label: Kuvake
     map:
       label: Kartta
-    twitter:
-      label: Twitter / X
+    menus:
+      formatting:
+        label: Muotoilu
+      media:
+        label: Media
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

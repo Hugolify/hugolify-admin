@@ -3,8 +3,10 @@
 {{- $fields := slice 
   "heading" 
   "show_places" 
-  $pin 
-  "zoom" 
+  $pin
+  "map_markers"
+  "zoom"
+  "marker_hidden"
   "ui" -}}
 
 {{- $fields = partial "admin/func/GetFields.html" (dict "block" . "fields" $fields) -}}

@@ -1,7 +1,7 @@
-{{- $fields := slice 
-  "twitter_id" 
-  "twitter_username" -}}
-  
+{{- $fields := slice
+  "x_user"
+  "x_id" -}}
+
 {{- $fields = partial "admin/func/GetFields.html" (dict "shortcode" . "fields" $fields) -}}
 
 {{- return $fields -}}

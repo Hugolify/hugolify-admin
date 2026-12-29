@@ -17,8 +17,8 @@
 
 {{- $args = merge $args $name }}
 
-{{- /* Sibling fields shown for each source, hiding the others (Decap and
-  Sveltia CMS, see the toggle option of widgets/select.js). The block computes
+{{- /* Sibling fields shown for each source, hiding the others (Decap, Sveltia
+  CMS and CloudCannon, see the toggle option of widgets/select.js). The block computes
   them from its sources; params.admin.fields.selected_source.toggle lays a map
   over them, or false shows every field */}}
 {{- $toggle := false }}

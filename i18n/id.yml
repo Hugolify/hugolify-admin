@@ -320,6 +320,8 @@ admin:
       label: "Relasi"
     seo:
       label: "SEO"
+    ui:
+      label: "Tampilan"
   fields:
     address:
       city:
@@ -818,8 +820,14 @@ admin:
       label: Nama
     map:
       label: Peta
+    map_markers:
+      hint: 'Masing-masing dengan posisinya dan popup yang terbuka saat diklik. Menggantikan posisi blok.'
+      label_singular: 'Penanda'
+    marker_hidden:
+      hint: 'Peta berpusat pada penanda pertama dan tidak menampilkan satu pun.'
+      label: 'Sembunyikan penanda'
     markers:
-      hint: 'Koordinat JSON. mis. [{"coordinates":[44.8425666,-0.5737107]},{"coordinates":[45.8425666,1.5937107]},{"coordinates":[46.8425666,-0.5737107]}]'
+      hint: 'Koordinat JSON. mis. [{"coordinates":[44.8378,-0.5792],"title":"Bordeaux"},{"coordinates":[44.6586,-1.1689]}]'
       label: Penanda
     mpn:
       hint: "Nomor komponen produsen (Manufacturer Part Number), dipublikasikan dalam data terstruktur."
@@ -1122,9 +1130,11 @@ admin:
         _id: ID Twitch
         label: Twitch
       twitter:
-        _id: ID Twitter
         label: Twitter/X
         hint: Nama Pengguna
+      x:
+        _id: ID X
+        user: Nama Pengguna
       youtube:
         _id: ID Youtube
         label: Youtube
@@ -1242,6 +1252,7 @@ admin:
         "100": Yang terakhir
     year: Tahun
     zoom:
+      hint: 'Dengan satu penanda, dari 1 hingga 20. Kosong: 15.'
       label: Zoom
   files:
     banner: Spanduk informasi di bagian atas situs
@@ -1296,8 +1307,13 @@ admin:
       label: Ikon
     map:
       label: Peta
-    twitter:
-      label: Twitter / X
+    menus:
+      formatting:
+        label: Pemformatan
+      media:
+        label: Media
+    x:
+      label: X (Twitter)
     span_lang:
       label: Span lang
     twitch:

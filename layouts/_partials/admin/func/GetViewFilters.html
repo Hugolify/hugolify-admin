@@ -1,0 +1,44 @@
+{{/*
+  GetViewFilters
+  ==============
+  Returns the view filters of a collection: `admin.collections.{collection}.view_filters`
+  when the collection sets it, else `admin.view_filters`, the default of every
+  collection. `false` leaves the collection without filters.
+
+  An item is a filter (`label`, `field`, `pattern`), or `taxonomies: true`,
+  which stands for a filter on each field of the entry that fills a taxonomy
+  (categories, tags, authors…), the editor picking among the values the
+  entries have. Only a CMS that takes a filter without a pattern can write
+  those (Sveltia CMS 5.22+, in cms/sveltiacms/collection/fields.html, which
+  knows the fields); the others leave the item out.
+
+    admin:
+      view_filters:            # the default of every collection
+        - taxonomies: true
+      collections:
+        posts:
+          view_filters:        # replaces the default for the posts
+            - taxonomies: true
+            - label: Drafts
+              field: draft
+              pattern: true
+        pages:
+          view_filters: false  # no filters
+
+  Input  : string, the key of the collection under admin.collections
+  Output : slice of maps, empty when the collection has no filters
+*/}}
+{{- $filters := site.Params.admin.view_filters -}}
+{{- $params := index site.Params.admin.collections . -}}
+{{- if and (reflect.IsMap $params) (isset $params "view_filters") -}}
+  {{- $filters = $params.view_filters -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- if reflect.IsSlice $filters -}}
+  {{- range $filters -}}
+    {{- if reflect.IsMap . -}}
+      {{- $out = $out | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

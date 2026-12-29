@@ -15,6 +15,13 @@
     (Sveltia CMS). Decap, Netlify and Static CMS would reject an item without
     a name, so they get the order alone. A divider goes through the same
     remarshal as a collection, so it comes out with the same indentation.
+  - `groups`: a group of `admin.collection_groups` with a `heading` is written
+    under the root `collection_groups` key, which shows its collections under
+    that heading (Sveltia CMS 5.25+). The CMS lists the collections outside
+    any group first, then the groups, so a group without heading follows the
+    one before it after a divider: at the top of the list before the first
+    heading, else within the group of the last heading. Without headings, the
+    default, nothing changes.
   - `store`: a Scratch handed to every convert.yml call, where a CMS gathers
     what its collections share, for its config to write once after the list
     (Pages CMS: the block types, as components; Sveltia CMS: the lists of
@@ -45,25 +52,26 @@
   Usage
   -----
     {{ partial "admin/func/RemarshalCollections.html" . }}
-    {{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true) }}
+    {{ partial "admin/func/RemarshalCollections.html" (dict "dividers" true "groups" true) }}
     {{ partial "admin/func/RemarshalCollections.html" (dict "key" "content" "store" $store) }}
 
   Input  : page context, or a dict of options
-  Output : string — the key followed by one block YAML item per collection
+  Output : string — the key followed by one block YAML item per collection,
+           then `collection_groups` when a group has a heading (`groups`)
 */}}
 {{- $options := cond (reflect.IsMap .) . dict -}}
 {{- $key := $options.key | default "collections" -}}
 {{- $dividers := $options.dividers | default false -}}
+{{- $groups := $options.groups | default false -}}
 {{- $store := $options.store | default false -}}
 {{- $convert := print "admin/cms/" (site.Params.admin.cms | default "decapcms") "/collection/convert.yml" -}}
 {{- $converts := templates.Exists (printf "_partials/%s" $convert) -}}
 
-{{/* Raw (flow style) items, group after group */}}
-{{- $items := slice -}}
-{{- range $index, $group := partial "admin/func/GetCollections.html" . -}}
-  {{- if and $dividers (gt $index 0) -}}
-    {{- $items = $items | append "{ divider: true }" -}}
-  {{- end -}}
+{{/* Raw (flow style) items, group after group, in sections: the first one is
+     the list of collections, each next one a group with a heading */}}
+{{- $sections := slice (dict "heading" "" "items" (slice)) -}}
+{{- range $group := partial "admin/func/GetCollections.html" . -}}
+  {{- $items := slice -}}
   {{- range $group.collections -}}
     {{- $item := partial "admin/collections/collection.yml" . -}}
     {{- if $converts -}}
@@ -75,19 +83,63 @@
       {{- $items = $items | append $item -}}
     {{- end -}}
   {{- end -}}
+  {{- with $items -}}
+    {{- if and $groups $group.heading -}}
+      {{- $sections = $sections | append (dict "heading" $group.heading "items" .) -}}
+    {{- else -}}
+      {{- $last := index $sections (sub (len $sections) 1) -}}
+      {{- $merged := $last.items -}}
+      {{- if and $dividers $merged -}}
+        {{- $merged = $merged | append "{ divider: true }" -}}
+      {{- end -}}
+      {{- $merged = $merged | append . -}}
+      {{- $sections = first (sub (len $sections) 1) $sections | append (dict "heading" $last.heading "items" $merged) -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
-{{- $collections := slice -}}
-{{- range $items -}}
-  {{/* Keep the `collections: [...]` wrapper: it is what makes Hugo detect the
-       input as YAML (a bare `{...}` is read as JSON), and it makes the
-       remarshal'd output a ready-to-use block sequence item. */}}
-  {{- $raw := printf "%s: [%s]" $key . -}}
-  {{- $yaml := partial "admin/func/RemarshalYaml.html" $raw | strings.TrimSpace -}}
-  {{- with $yaml -}}
-    {{- $collections = $collections | append (. | strings.TrimPrefix (print $key ":") | strings.TrimPrefix "\n") -}}
+{{/* Each section as block YAML items */}}
+{{- $blocks := slice -}}
+{{- range $sections -}}
+  {{- $collections := slice -}}
+  {{- range .items -}}
+    {{/* Keep the `collections: [...]` wrapper: it is what makes Hugo detect the
+         input as YAML (a bare `{...}` is read as JSON), and it makes the
+         remarshal'd output a ready-to-use block sequence item. */}}
+    {{- $raw := printf "%s: [%s]" $key . -}}
+    {{- $yaml := partial "admin/func/RemarshalYaml.html" $raw | strings.TrimSpace -}}
+    {{- with $yaml -}}
+      {{- $collections = $collections | append (. | strings.TrimPrefix (print $key ":") | strings.TrimPrefix "\n") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $blocks = $blocks | append (delimit $collections "\n") -}}
+{{- end -}}
+
+{{- $out := printf "%s: []\n" $key -}}
+{{- with index $blocks 0 -}}
+  {{- $out = printf "%s:\n%s\n" $key . -}}
+{{- end -}}
+
+{{/* The groups with a heading, their collections indented under them. A name
+     is required, unique among the groups, and shown nowhere */}}
+{{- with after 1 $blocks -}}
+  {{- $out = print $out "collection_groups:\n" -}}
+  {{- $names := slice -}}
+  {{- range $index, $block := . -}}
+    {{- $section := index $sections (add $index 1) -}}
+    {{- $name := anchorize $section.heading | default (printf "group-%d" (add $index 1)) -}}
+    {{- if in $names $name -}}
+      {{- $name = printf "%s-%d" $name (add $index 1) -}}
+    {{- end -}}
+    {{- $names = $names | append $name -}}
+    {{- $lines := slice -}}
+    {{- range split $block "\n" -}}
+      {{- $lines = $lines | append (cond (eq . "") . (print "  " .)) -}}
+    {{- end -}}
+    {{- $json := dict "noHTMLEscape" true -}}
+    {{- $out = print $out (printf "- name: %s\n  label: %s\n  collections:\n%s\n" (jsonify $json $name) (jsonify $json $section.heading) (delimit $lines "\n")) -}}
   {{- end -}}
 {{- end -}}
 {{/* Returned, never printed: this is an `.html` template, so writing the YAML
      through an output action here would HTML-escape quotes and ampersands. */}}
-{{- return printf "%s:\n%s\n" $key (delimit $collections "\n") -}}
+{{- return $out -}}

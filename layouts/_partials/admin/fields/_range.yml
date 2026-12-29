@@ -4,6 +4,7 @@
        YAML. The first one wins. */}}
   {{- $keys := slice }}
   {{- range . }}
+    {{- $spec := . }}
     {{- $f := partial "admin/func/GetFieldNameValues.html" . }}
     {{- with $f.field }}
       {{- $file := print "admin/fields/" . ".yml" }}
@@ -24,6 +25,17 @@
                   {{- end }}
                 {{- end }}
                 "{{ $k }}": {{ $newV | jsonify }},
+                {{- /* A list or an object points at a structure, see
+                     func/GetCloudcannonStructureName.html: the field is noted under its
+                     key, and cms/cloudcannon/fields/arrays-and-objects.js writes the
+                     structures still missing once every input is out (a data file's, a
+                     nested field's) */}}
+                {{- with $v.options }}{{ with .structures }}
+                  {{- $structure := strings.TrimPrefix "_structures." . }}
+                  {{- if not (index (hugo.Store.Get "hugolify-admin-cloudcannon-structures" | default (dict)) $structure) }}
+                    {{- hugo.Store.SetInMap "hugolify-admin-cloudcannon-structures" $structure $spec }}
+                  {{- end }}
+                {{- end }}{{ end }}
               {{- end }}
             {{- end }}
           {{/* Others. A field that writes nothing is left out: a lone comma would break the list */}}

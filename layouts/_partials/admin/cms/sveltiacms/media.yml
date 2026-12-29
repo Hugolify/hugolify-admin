@@ -43,6 +43,15 @@ media_libraries:
   {{- if isset $media "providers" }}
   stock_assets:
     {{- $providers := $media.providers }}
+    {{- /* Sveltia CMS 5.21 dropped Unsplash and shows editors a warning while
+      it is listed: leave it out. A list left empty offers no stock photo */}}
+    {{- if and (reflect.IsSlice $providers) (in $providers "unsplash") }}
+      {{- warnf "hugolify-admin: admin.media.providers lists `unsplash`, no longer supported by Sveltia CMS since 5.21" }}
+      {{- $providers = complement (slice "unsplash") $providers }}
+      {{- if not $providers }}
+        {{- $providers = false }}
+      {{- end }}
+    {{- end }}
     {{- if eq $providers false }}
     providers: []
     {{- else }}

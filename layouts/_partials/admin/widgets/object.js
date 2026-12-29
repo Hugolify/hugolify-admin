@@ -58,7 +58,7 @@
     {{ end }}
   ],
   options: {
-    structures: '_structures.{{ $name }}',
+    structures: '_structures.{{ partial "admin/func/GetCloudcannonStructureName.html" (dict "name" $name "fields" $fields) }}',
     required: {{ $required }},
     subtype: 'object'
   },

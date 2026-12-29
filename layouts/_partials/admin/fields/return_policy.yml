@@ -1,8 +1,8 @@
 {{/* Return policy of a shop, in data/schema.yml: said once for every product
      the site offers, published by the theme on the organization as
      hasMerchantReturnPolicy — see func/GetSchemaReturnPolicy.html, which
-     reads it. Its category shows the fields that apply to it (Decap and
-     Sveltia CMS, see the toggle option of widgets/select.js). */}}
+     reads it. Its category shows the fields that apply to it (Decap, Sveltia
+     CMS and CloudCannon, see the toggle option of widgets/select.js). */}}
 {{- $fields := slice
   "return_category"
   "countries"
