@@ -1272,9 +1272,9 @@ admin:
   group:
     year: År
   shortcodes:
-
     abbr:
-      label: Förkortning    alert:
+      label: Förkortning
+    alert:
       label: Varning
     alert_block:
       label: Varningsblock

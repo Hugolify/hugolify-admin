@@ -1266,9 +1266,9 @@ admin:
   group:
     year: Année
   shortcodes:
-
     abbr:
-      label: Abréviation    alert:
+      label: Abréviation
+    alert:
       label: Alert
     alert_block:
       label: Bloc alert
