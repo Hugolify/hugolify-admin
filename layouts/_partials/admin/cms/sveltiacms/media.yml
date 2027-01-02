@@ -98,3 +98,10 @@ media_libraries:
   {{- end }}
   {{- end }}
 {{- end }}
+
+{{- /* What editors can do in the Asset Library, as Sveltia CMS reads it:
+  `rename: false` and `move: false` (5.27 or later) keep the paths of the
+  files, for the references it can't see in templates and stylesheets */}}
+{{- with $media.asset_library }}
+asset_library: {{ . | jsonify }}
+{{- end }}
